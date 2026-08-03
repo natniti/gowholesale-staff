@@ -46,6 +46,14 @@
     .s-out{background:linear-gradient(135deg,#E88A05 0%,#A35902 100%);color:#ffffff}
     .dash-layout{display:flex;height:calc(100vh - 49px);overflow:hidden}
     .dash-sidebar{width:185px;min-width:150px;border-right:1px solid #E8EDF2;background:#fff;overflow-y:auto;padding:12px 8px;flex-shrink:0}
+    @media(max-width:768px){
+      .dash-layout{flex-direction:column;height:auto;overflow:visible}
+      .dash-sidebar{width:100%;min-width:0;border-right:none;border-bottom:1px solid #E8EDF2;display:flex;overflow-x:auto;overflow-y:hidden;padding:10px 12px;gap:6px;-webkit-overflow-scrolling:touch}
+      .dash-sidebar h3{display:none}
+      .br-item{flex-shrink:0;margin-bottom:0;white-space:nowrap;padding:6px 12px;background:#F8FAFC;border-radius:20px}
+      .br-item.active{background:#EEF2FF}
+      .dash-main{overflow-y:visible}
+    }
     .dash-sidebar h3{font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;padding:0 6px}
     .br-item{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;color:#64748B;transition:all 0.15s;margin-bottom:2px}
     .br-item:hover{background:#F0F4F8;color:#1E293B}
@@ -389,7 +397,7 @@
           </div>
 
           <div style="font-size:11px;font-weight:700;color:#1E293B;margin-bottom:8px">ชั่วโมงทำงานเฉลี่ยตามตำแหน่ง</div>
-          <div id="perf-bars" style="display:flex;flex-direction:column;gap:8px"></div>
+          <div id="perf-bars" style="display:flex;flex-direction:column;gap:8px;min-height:0"></div>
 
           <div id="perf-stillin-list" style="border-top:1px dashed #E8EDF2;padding-top:10px;margin-top:12px;display:none">
             <div style="font-size:11px;font-weight:700;color:#D97706;margin-bottom:6px"><i class="ti ti-alert-circle" style="font-size:12px" aria-hidden="true"></i> ยังไม่ Check-out แยกตามแผนก (เผื่อลืม)</div>
@@ -599,6 +607,7 @@ var DC={'Fulfillment Manager':'#7C3AED','Section Manager':'#2563EB','Operation':
 var PW='O2O_2026';
 
 var logs=[]; var selSt=null; var camStr=null; var camTmr=null; var actBr=[]; var staffUnlocked=false;
+var todayAttendanceRaw=[]; var todayAttendanceLoaded=false;
 var lastDashCloudLogs=[]; var staffLoaded=false; var trendChartInstance=null;
 var trendMode='overview'; var compareBranches=[];
 var staff=[];
@@ -772,42 +781,52 @@ function selSF(uid){
 
 // ✅ ป้องกันการกด Check-out ก่อน Check-in: เช็คสถานะล่าสุดของวันนี้จาก Google Sheet
 // แล้วโชว์ปุ่มที่ทำได้จริงเท่านั้น (ถ้ายังไม่เช็คอิน จะซ่อนปุ่ม Check-out ไปเลย)
+// ✅ เช็คสถานะวันนี้แบบทันที ไม่ยิง fetch ใหม่ทุกครั้ง — ใช้ข้อมูลที่แคชไว้แล้วจาก refreshLogsFromCloud()
+// (เดิมยิง fetch รอบใหม่ทุกครั้งที่เลือกคน ทำให้หน้า Check-in/out ช้าลงอย่างเห็นได้ชัด นี่คือจุดที่ทำให้ระบบดูช้าลง)
 function checkTodayStatusAndSetButtons(uid){
   var ciBtn=document.getElementById('btn-ci'), coBtn=document.getElementById('btn-co'), hint=document.getElementById('c-status-hint');
-  ciBtn.style.display='none'; coBtn.style.display='none';
-  hint.style.display='block'; hint.textContent='⏳ กำลังเช็กสถานะวันนี้...';
 
-  fetch(SCRIPT_URL + '?type=attendance')
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      var mine = (data||[]).filter(function(r){ return String(r.uid||'').trim() === uid; });
-      mine.forEach(function(r){
-        var raw = String(r.time||'');
-        r._t = raw.indexOf(' ')>=0 ? raw.split(' ')[1] : raw;
-        r._out = String(r.status||'').toLowerCase().indexOf('out') >= 0;
-      });
-      mine.sort(function(a,b){ return timeToMinutes(a._t) - timeToMinutes(b._t); });
-      var last = mine.length ? mine[mine.length-1] : null;
-
-      if (last && !last._out){
-        // เช็คอินแล้ว ยังไม่เช็คเอาท์ → กดได้แค่ Check-out
-        coBtn.style.display='flex';
-        hint.style.display='block';
-        hint.style.color='#029664';
-        hint.textContent='✅ เช็คอินแล้วเมื่อ '+last._t+' วันนี้ — พร้อม Check-out';
-      } else {
-        // ยังไม่เช็คอินวันนี้ หรือเช็คเอาท์ไปแล้ว → กดได้แค่ Check-in
-        ciBtn.style.display='flex';
-        hint.style.color='#94A3B8';
-        hint.textContent = last ? ('เช็คเอาท์ไปแล้วเมื่อ '+last._t+' วันนี้ — เข้างานรอบใหม่ได้ที่นี่') : 'ยังไม่ได้ Check-in วันนี้';
-      }
-    })
-    .catch(function(){
-      // ถ้าเช็คสถานะไม่ได้ (เน็ตหลุด) เปิดทั้งสองปุ่มไว้ก่อน กันใช้งานไม่ได้เลย แต่เตือนให้ระวัง
-      ciBtn.style.display='flex'; coBtn.style.display='flex';
-      hint.style.color='#D97706';
-      hint.textContent='⚠️ เช็กสถานะวันนี้ไม่ได้ กรุณาตรวจสอบก่อนกดว่าถูกสถานะ';
+  function applyStatus(){
+    var mine = todayAttendanceRaw.filter(function(r){ return String(r.uid||'').trim() === uid; });
+    mine.forEach(function(r){
+      var raw = String(r.time||'');
+      r._t = raw.indexOf(' ')>=0 ? raw.split(' ')[1] : raw;
+      r._out = String(r.status||'').toLowerCase().indexOf('out') >= 0;
     });
+    mine.sort(function(a,b){ return timeToMinutes(a._t) - timeToMinutes(b._t); });
+    var last = mine.length ? mine[mine.length-1] : null;
+
+    if (last && !last._out){
+      ciBtn.style.display='none'; coBtn.style.display='flex';
+      hint.style.display='block'; hint.style.color='#029664';
+      hint.textContent='✅ เช็คอินแล้วเมื่อ '+last._t+' วันนี้ — พร้อม Check-out';
+    } else {
+      ciBtn.style.display='flex'; coBtn.style.display='none';
+      hint.style.display='block'; hint.style.color='#94A3B8';
+      hint.textContent = last ? ('เช็คเอาท์ไปแล้วเมื่อ '+last._t+' วันนี้ — เข้างานรอบใหม่ได้ที่นี่') : 'ยังไม่ได้ Check-in วันนี้';
+    }
+  }
+
+  if (todayAttendanceLoaded){
+    // มีข้อมูลแคชอยู่แล้ว → แสดงปุ่มได้ทันที ไม่ต้องรอเน็ตเลย
+    applyStatus();
+  } else {
+    // เผื่อกรณีเปิดหน้ามาเร็วมากจนข้อมูลยังโหลดไม่เสร็จ (ครั้งแรกสุดเท่านั้น) ค่อย fallback ไปรอโหลด
+    ciBtn.style.display='none'; coBtn.style.display='none';
+    hint.style.display='block'; hint.textContent='⏳ กำลังเช็กสถานะวันนี้...';
+    fetch(SCRIPT_URL + '?type=attendance')
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        todayAttendanceRaw = data || [];
+        todayAttendanceLoaded = true;
+        applyStatus();
+      })
+      .catch(function(){
+        ciBtn.style.display='flex'; coBtn.style.display='flex';
+        hint.style.color='#D97706';
+        hint.textContent='⚠️ เช็กสถานะวันนี้ไม่ได้ กรุณาตรวจสอบก่อนกดว่าถูกสถานะ';
+      });
+  }
 }
 function doCI(status) { if (selSt) doCIDirect(selSt, status); }
 
@@ -892,6 +911,10 @@ function refreshLogsFromCloud(){
   fetch(SCRIPT_URL + '?type=attendance')
     .then(function(r){ return r.json(); })
     .then(function(data){
+      // เก็บข้อมูลดิบทั้งหมดของวันนี้ไว้ใช้เช็คสถานะ Check-in/out แบบไม่ต้องยิง fetch ซ้ำ (เร็วขึ้นมาก)
+      todayAttendanceRaw = data || [];
+      todayAttendanceLoaded = true;
+
       var arr=(data||[]).slice(-30).reverse();
       logs = arr.map(function(r){
         var stRaw=String(r.status||'').toLowerCase();
