@@ -1255,10 +1255,15 @@ function renderDash(){
         var bOut = bl.filter(function(l){ return l.status === 'Check-out'; }).length;
         tIn += bIn; tOut += bOut;
 
-        // นับ "จำนวนคนจริง" ที่มาวันนี้ (ไม่นับซ้ำ แม้จะมีทั้งแถว check-in และ check-out ของคนเดียวกัน)
+        // นับ "จำนวนคนที่มาทำงานวันนี้" จากคนที่มี Check-in ของวันนี้เป็นหลัก (ไม่นับซ้ำ)
+        // ส่วนคนที่ Check-out ข้ามวัน (เข้างานเมื่อวาน แต่เพิ่งออกวันนี้) จะไม่ปนเข้าไปในตัวเลขนี้ แต่แยกโชว์ต่างหากด้านล่าง
         var bUniqueSet = {};
-        bl.forEach(function(l){ bUniqueSet[l.uid] = true; allUniqueUids[l.uid] = true; });
+        bl.forEach(function(l){ if(l.status==='Check-in'){ bUniqueSet[l.uid]=true; allUniqueUids[l.uid]=true; } });
         var bUniqueCount = Object.keys(bUniqueSet).length;
+
+        var bCrossDayOut = {};
+        bl.forEach(function(l){ if(l.status==='Check-out' && !bUniqueSet[l.uid]) bCrossDayOut[l.uid]=true; });
+        var bCrossDayCount = Object.keys(bCrossDayOut).length;
 
         if (bIn + bOut === 0 && actBr.indexOf(b) < 0) return;
 
@@ -1278,6 +1283,9 @@ function renderDash(){
         var attendText = totalReg > 0
           ? ('มาแล้ว '+bUniqueCount+'/'+totalReg+' คน • อัตราเข้างาน '+Math.round((bUniqueCount/totalReg)*100)+'%')
           : ('มาแล้ว '+bUniqueCount+' คน • ยังไม่มีข้อมูลพนักงานลงทะเบียนสาขานี้');
+        if (bCrossDayCount > 0) {
+          attendText += ' • +'+bCrossDayCount+' คน Check-out ข้ามวัน (เข้างานเมื่อวาน)';
+        }
         var card = document.createElement('div');
         card.className = 'br-card';
         card.onclick = function(){
