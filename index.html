@@ -82,6 +82,8 @@
     .tab.active{background:#fff;color:#667EEA;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
     .trend-mode-btn{border:none;background:transparent;font-size:11px;font-weight:600;color:#64748B;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
     .trend-mode-btn.active{background:#fff;color:#667EEA;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+    @keyframes ti-spin-kf{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    .ti-spin{display:inline-block;animation:ti-spin-kf 0.7s linear infinite}
     .collapse-btn{width:26px;height:26px;border-radius:7px;border:none;background:#F1F5F9;color:#64748B;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform 0.2s}
     .collapse-btn:hover{background:#E2E8F0}
     .collapse-btn.collapsed i{transform:rotate(-90deg)}
@@ -308,7 +310,8 @@
   <div class="topbar">
     <button class="back-btn" onclick="go('home')" aria-label="กลับ"><i class="ti ti-arrow-left" style="font-size:15px" aria-hidden="true"></i></button>
     <span class="topbar-title">Dashboard</span>
-    <button class="btn btn-sm btn-primary" style="margin-left:auto" onclick="openM('m-pw')"><i class="ti ti-download" style="font-size:12px" aria-hidden="true"></i> Export</button>
+    <button class="btn btn-sm" style="margin-left:auto" id="dash-refresh-btn" onclick="manualRefreshDash()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> Refresh</button>
+    <button class="btn btn-sm btn-primary" onclick="openM('m-pw')"><i class="ti ti-download" style="font-size:12px" aria-hidden="true"></i> Export</button>
   </div>
   <div class="dash-layout">
     <div class="dash-sidebar">
@@ -543,16 +546,8 @@
       </div>
       <div class="field">
         <label>ตำแหน่ง *</label>
-        <select id="r-ps" onchange="onPos()">
-          <option value="">-- เลือกตำแหน่ง --</option>
-          <option>Fulfillment Manager</option>
-          <option>Section Manager</option>
-          <option>Supervisor</option>
-          <option>Admin</option>
-          <option>Picker</option>
-          <option>Loader</option>
-          <option>Delivery Planner</option>
-          <option value="other">อื่นๆ กรอกเอง...</option>
+        <select id="r-ps" onchange="onPos()" disabled>
+          <option value="">-- เลือกแผนกก่อน --</option>
         </select>
         <input id="r-ps-c" placeholder="ระบุตำแหน่ง..." style="display:none;margin-top:6px">
       </div>
@@ -603,12 +598,25 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxa1oRkWLEaJDgzYauEEHx
 
 var BR=['ST01 ศรีนครินทร์','ST02 เชียงใหม่','ST03 อมตะ','ST04 พัทยา','ST05 พระราม 2','ST06 รังสิต','ST07 รามคำแหง','ST08 ภูเก็ต (ราไวย์)','ST09 เมืองภูเก็ต','ST10 เจริญราษฎร์','ST11 อุดรธานี','ST12 ขอนแก่น','ST13 หาดใหญ่','ST14 ระยอง'];
 var DEPTS=['Fulfillment Manager','Section Manager','Operation','Delivery','Support','Dry Food','Non Food','Fresh Food','Admin Store'];
+
+// 🗂️ แผนก → ตำแหน่ง (ตามไฟล์ที่ให้มา) — ใช้ทำ dropdown ตำแหน่งแบบ cascading ตามแผนกที่เลือกในหน้าลงทะเบียน
+var DEPT_POSITIONS = {
+  'Fulfillment Manager': ['Fulfillment Manager'],
+  'Section Manager': ['Section Manager'],
+  'Operation': ['Supervisor','Admin','Lead Picker','Picker'],
+  'Delivery': ['Supervisor','Admin','Delivery Planner','Lead Loader','Loader'],
+  'Support': ['Supervisor','Admin'],
+  'Dry Food': ['Dry Food'],
+  'Non Food': ['Non Food'],
+  'Fresh Food': ['Fresh Food'],
+  'Admin Store': ['Admin Store']
+};
 var DC={'Fulfillment Manager':'#7C3AED','Section Manager':'#2563EB','Operation':'#667EEA','Delivery':'#DC2626','Support':'#D97706','Dry Food':'#059669','Non Food':'#9333EA','Fresh Food':'#0891B2','Admin Store':'#64748B'};
 var PW='O2O_2026';
 
 var logs=[]; var selSt=null; var camStr=null; var camTmr=null; var actBr=[]; var staffUnlocked=false;
 var todayAttendanceRaw=[]; var todayAttendanceLoaded=false;
-var lastDashCloudLogs=[]; var staffLoaded=false; var trendChartInstance=null;
+var lastDashCloudLogs=[]; var lastDashSessions=[]; var staffLoaded=false; var trendChartInstance=null;
 var trendMode='overview'; var compareBranches=[];
 var staff=[];
 var TL={Permanent:'ประจำ',Temporary:'สัญญาจ้าง',FindTemp:'พาร์ทไทม์'};
@@ -792,18 +800,19 @@ function checkTodayStatusAndSetButtons(uid){
       var raw = String(r.time||'');
       r._t = raw.indexOf(' ')>=0 ? raw.split(' ')[1] : raw;
       r._out = String(r.status||'').toLowerCase().indexOf('out') >= 0;
+      r._ts = toTimestamp(r.workDate, r._t); // เรียงตามวัน+เวลาจริง กันสลับลำดับตอนข้อมูลข้ามวัน (กะดึก)
     });
-    mine.sort(function(a,b){ return timeToMinutes(a._t) - timeToMinutes(b._t); });
+    mine.sort(function(a,b){ return a._ts - b._ts; });
     var last = mine.length ? mine[mine.length-1] : null;
 
     if (last && !last._out){
       ciBtn.style.display='none'; coBtn.style.display='flex';
       hint.style.display='block'; hint.style.color='#029664';
-      hint.textContent='✅ เช็คอินแล้วเมื่อ '+last._t+' วันนี้ — พร้อม Check-out';
+      hint.textContent='✅ เช็คอินแล้วเมื่อ '+last._t+' — พร้อม Check-out';
     } else {
       ciBtn.style.display='flex'; coBtn.style.display='none';
       hint.style.display='block'; hint.style.color='#94A3B8';
-      hint.textContent = last ? ('เช็คเอาท์ไปแล้วเมื่อ '+last._t+' วันนี้ — เข้างานรอบใหม่ได้ที่นี่') : 'ยังไม่ได้ Check-in วันนี้';
+      hint.textContent = last ? ('เช็คเอาท์ล่าสุดเมื่อ '+last._t+' — เข้างานรอบใหม่ได้ที่นี่') : 'ยังไม่ได้ Check-in วันนี้';
     }
   }
 
@@ -950,23 +959,65 @@ function timeToMinutes(t){
   return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0);
 }
 
-function buildHourlyPresence(rows){
+// รวม workDate + เวลา ให้เป็นตัวเลขเรียงลำดับได้ข้ามวัน (ใช้เทียบก่อน-หลังของเหตุการณ์ที่อาจข้ามเที่ยงคืน เช่น กะดึก)
+function toTimestamp(workDate, timeStr){
+  var mins = timeToMinutes(timeStr);
+  var p = String(workDate||'').split('-');
+  var y=parseInt(p[0],10)||0, m=parseInt(p[1],10)||0, d=parseInt(p[2],10)||0;
+  return (y*372 + m*31 + d)*1440 + mins; // ตัวเลขคร่าวๆ แค่ต้องเรียงลำดับถูก ไม่ต้องตรงปฏิทินจริง
+}
+
+// 🌙 จับคู่ Check-in ↔ Check-out ต่อคนแบบเรียงเวลาจริง (ไม่ใช่แค่กรอง "workDate = วันนี้" ตรงๆ)
+// เพื่อรองรับกะดึกที่ Check-in คืนนี้แต่ Check-out เป็นอีก workDate นึงตอนเช้า
+// เซสชันจะถือว่า "เป็นของวันไหน" ตามวันที่ Check-in เริ่มต้น (ธรรมเนียมเดียวกับการเรียก "กะดึกวันที่ X")
+function buildSessionsFromWindow(rows){
+  var byUid = {};
+  rows.forEach(function(r){
+    if(!byUid[r.uid]) byUid[r.uid] = {name:r.name, br:r.br, dp:r.dp, ps:r.ps, et:r.et, events:[]};
+    byUid[r.uid].events.push({
+      status: r.status, time: r.time, workDate: r.workDate,
+      ts: toTimestamp(r.workDate, r.time)
+    });
+  });
+
+  var sessions = [];
+  Object.keys(byUid).forEach(function(uid){
+    var u = byUid[uid];
+    u.events.sort(function(a,b){ return a.ts - b.ts; });
+    var open = null;
+    u.events.forEach(function(ev){
+      if (ev.status === 'Check-in'){
+        if (open) sessions.push(open); // เผื่อกรณีเช็คอินซ้อน ไม่มีเช็คเอาท์คั่น ปิดของเก่าแบบไม่มี checkout
+        open = {uid:uid, name:u.name, br:u.br, dp:u.dp, ps:u.ps, et:u.et, checkIn:ev, checkOut:null};
+      } else if (ev.status === 'Check-out' && open){
+        open.checkOut = ev;
+        sessions.push(open);
+        open = null;
+      }
+      // Check-out ที่ไม่มี Check-in เปิดค้างให้จับคู่ (ข้อมูลลอย) จะถูกข้ามไป ไม่สร้าง session ปลอม
+    });
+    if (open) sessions.push(open); // เซสชันที่ยังเปิดอยู่ ณ ตอนนี้ (ยังไม่ Check-out)
+  });
+  return sessions;
+}
+
+function buildHourlyPresence(sessions){
   var hours = [];
   for (var h=4; h<=23; h++){ hours.push(String(h).padStart(2,'0')+':00'); }
-  var ciByHour = {}, coByHour = {};
-  hours.forEach(function(h){ ciByHour[h]=0; coByHour[h]=0; });
-  rows.forEach(function(r){
-    var hh = parseInt(String(r.time||'0').split(':')[0],10) || 0;
-    if (hh < 4) hh = 4; if (hh > 23) hh = 23;
-    var label = String(hh).padStart(2,'0')+':00';
-    if (r.status === 'Check-in') ciByHour[label]++; else coByHour[label]++;
-  });
-  var cumIn=0, cumOut=0, present=[], out=[];
+  var todayYMD = todayStr();
+  var todayCheckouts = sessions.filter(function(s){ return s.checkOut && s.checkOut.workDate===todayYMD; });
+
+  var present=[], out=[];
   hours.forEach(function(h){
-    cumIn += ciByHour[h]; cumOut += coByHour[h];
-    present.push(Math.max(cumIn-cumOut,0)); out.push(cumOut);
+    var bucketTs = toTimestamp(todayYMD, h);
+    var presentCount = sessions.filter(function(s){
+      return s.checkIn.ts <= bucketTs && (!s.checkOut || s.checkOut.ts > bucketTs);
+    }).length;
+    var cumOut = todayCheckouts.filter(function(s){ return s.checkOut.ts <= bucketTs; }).length;
+    present.push(presentCount);
+    out.push(cumOut);
   });
-  return {hours:hours, present:present, out:out, ciByHour:ciByHour, coByHour:coByHour};
+  return {hours:hours, present:present, out:out};
 }
 
 function renderTrendChart(rows){
@@ -1056,8 +1107,8 @@ function renderCompareChart(){
   for (var h=4; h<=23; h++){ hours.push(String(h).padStart(2,'0')+':00'); }
 
   var datasets = compareBranches.map(function(b, idx){
-    var rowsForBr = lastDashCloudLogs.filter(function(l){ return l.br === b; });
-    var d = buildHourlyPresence(rowsForBr);
+    var sessionsForBr = lastDashSessions.filter(function(s){ return s.br === b; });
+    var d = buildHourlyPresence(sessionsForBr);
     return {
       label: b.split(' ')[0],
       data: d.present,
@@ -1081,44 +1132,37 @@ function renderCompareChart(){
   });
 }
 
-// เรียกใช้ข้อมูลที่แคชไว้ (lastDashCloudLogs) มาวาดใหม่ตามโหมดปัจจุบัน โดยไม่ต้องดึงข้อมูลออนไลน์ซ้ำ
+// เรียกใช้ข้อมูลที่แคชไว้ (lastDashSessions) มาวาดใหม่ตามโหมดปัจจุบัน โดยไม่ต้องดึงข้อมูลออนไลน์ซ้ำ
 function renderTrendFromCache(){
   if (trendMode === 'compare'){
     renderCompareChart();
   } else {
-    var chartRows = actBr.length ? lastDashCloudLogs.filter(function(l){ return actBr.indexOf(l.br) >= 0; }) : lastDashCloudLogs;
-    renderTrendChart(chartRows);
+    var chartSessions = actBr.length ? lastDashSessions.filter(function(s){ return actBr.indexOf(s.br) >= 0; }) : lastDashSessions;
+    renderTrendChart(chartSessions);
   }
 }
 
 // 📊 Store Performance: จับคู่ Check-in แรก กับ Check-out ล่าสุดของแต่ละคนในวันนั้น
 // เพื่อคำนวณชั่วโมงทำงานจริง เฉลี่ยแยกตามตำแหน่ง + หาช่วง Check-in ที่คนมากที่สุด
 // + list คนที่เช็คอินแล้วแต่ยังไม่เช็คเอาท์ (กันลืม)
-function computeStorePerformance(rows){
-  var byUid = {};
-  rows.forEach(function(r){
-    if(!byUid[r.uid]) byUid[r.uid] = {name:r.name, br:r.br, dp:r.dp, ps:r.ps, events:[]};
-    byUid[r.uid].events.push({status:r.status, time:r.time});
-  });
-
+function computeStorePerformance(sessions){
+  var todayYMD = todayStr();
   var durations = [];
   var stillIn = [];
   var ciHours = [];
 
-  Object.keys(byUid).forEach(function(uid){
-    var u = byUid[uid];
-    u.events.sort(function(a,b){ return timeToMinutes(a.time)-timeToMinutes(b.time); });
-    var firstIn = null;
-    for (var i=0;i<u.events.length;i++){ if(u.events[i].status==='Check-in'){ firstIn=u.events[i]; break; } }
-    var lastOut = null;
-    for (var j=u.events.length-1;j>=0;j--){ if(u.events[j].status==='Check-out'){ lastOut=u.events[j]; break; } }
-
-    if (firstIn) ciHours.push(parseInt(String(firstIn.time).split(':')[0],10)||0);
-
-    if (firstIn && lastOut && timeToMinutes(lastOut.time) > timeToMinutes(firstIn.time)){
-      durations.push({ps:(u.ps||'ไม่ระบุ'), mins: timeToMinutes(lastOut.time)-timeToMinutes(firstIn.time)});
-    } else if (firstIn && !lastOut){
-      stillIn.push({name:u.name, br:u.br, dp:u.dp, ps:u.ps, time:firstIn.time});
+  sessions.forEach(function(s){
+    if (s.checkIn.workDate === todayYMD){
+      ciHours.push(parseInt(String(s.checkIn.time).split(':')[0],10)||0);
+    }
+    if (s.checkOut){
+      // นับชั่วโมงทำงานเฉลี่ย "วันนี้" เฉพาะเซสชันที่เริ่ม Check-in วันนี้เท่านั้น (ตามที่ตกลงกันไว้ ไม่ดึงกะดึกเมื่อวานมาปนตัวเลขวันนี้)
+      if (s.checkIn.workDate === todayYMD && s.checkOut.ts > s.checkIn.ts){
+        durations.push({ps:(s.ps||'ไม่ระบุ'), mins: s.checkOut.ts - s.checkIn.ts});
+      }
+    } else {
+      // เซสชันที่ยังเปิดอยู่ (ยังไม่ Check-out) โชว์ทั้งหมด ไม่ว่าจะเริ่มวันนี้หรือเป็นกะดึกที่เริ่มเมื่อวานแล้วยังทำงานอยู่
+      stillIn.push({name:s.name, br:s.br, dp:s.dp, ps:s.ps, time:s.checkIn.time, crossDay: s.checkIn.workDate !== todayYMD});
     }
   });
 
@@ -1174,20 +1218,39 @@ function renderStorePerformance(rows){
   if (perf.stillIn.length){
     wrap.style.display='block';
     // รวมยอดตามแผนก (+สาขา ถ้ามีหลายสาขาปนกัน) ไม่แสดงชื่อรายบุคคล เพื่อไม่ให้ขัดกับ PDPA
+    // แยกนับกะดึกที่ยังไม่ Check-out (เริ่มเมื่อวาน) ออกจากคนที่ลืม Check-out วันนี้ตามปกติ ให้อ่านแล้วไม่งง
     var byDept = {};
     perf.stillIn.forEach(function(s){
       var key = s.br.split(' ')[0] + ' · ' + (s.dp || 'ไม่ระบุแผนก');
-      byDept[key] = (byDept[key] || 0) + 1;
+      if (!byDept[key]) byDept[key] = {normal:0, crossDay:0};
+      if (s.crossDay) byDept[key].crossDay++; else byDept[key].normal++;
     });
-    var deptKeys = Object.keys(byDept).sort(function(a,b){ return byDept[b]-byDept[a]; });
+    var deptKeys = Object.keys(byDept).sort(function(a,b){
+      var totalA = byDept[a].normal+byDept[a].crossDay, totalB = byDept[b].normal+byDept[b].crossDay;
+      return totalB-totalA;
+    });
     items.innerHTML = deptKeys.map(function(k){
+      var d = byDept[k];
+      var parts = [];
+      if (d.normal) parts.push(d.normal+' คน');
+      if (d.crossDay) parts.push(d.crossDay+' คน (กะดึกเมื่อวาน)');
       return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 0;border-bottom:1px dashed #F1F5F9">'+
         '<span style="color:#1E293B">'+k+'</span>'+
-        '<span style="color:#D97706;font-weight:600">'+byDept[k]+' คน</span></div>';
+        '<span style="color:#D97706;font-weight:600">'+parts.join(' + ')+'</span></div>';
     }).join('');
   } else {
     wrap.style.display='none';
   }
+}
+
+// 🔄 ปุ่ม Refresh บน Dashboard: โหลดข้อมูลล่าสุดใหม่โดยไม่ต้องออกไปหน้าอื่นแล้วกลับเข้ามา
+function manualRefreshDash(){
+  var btn = document.getElementById('dash-refresh-btn');
+  if (btn){ btn.disabled = true; btn.querySelector('i').classList.add('ti-spin'); }
+  renderDash();
+  setTimeout(function(){
+    if (btn){ btn.disabled = false; btn.querySelector('i').classList.remove('ti-spin'); }
+  }, 600);
 }
 
 function renderDash(){
@@ -1203,6 +1266,7 @@ function renderDash(){
     .then(function(results){
       var data = results[0];
       var cloudLogs = [];
+      var windowRows = []; // ใช้ทำ session pairing รองรับกะดึกข้ามเที่ยงคืน (วันนี้ + เมื่อวาน)
       var targetYMD = todayStr();
 
       if (data && data.length) {
@@ -1214,31 +1278,34 @@ function renderDash(){
           var ymdTime = parseToYMD(row.time);
           var rowYMD = ymdWork || ymdTime;
 
-          if (rowYMD === targetYMD) {
-            var stRaw = String(row.status || '').trim().toLowerCase();
-            var statusVal = (stRaw.indexOf('out') >= 0) ? 'Check-out' : 'Check-in';
-            var rawTime = String(row.time || '');
-            var timeStr = rawTime.indexOf(' ') >= 0 ? rawTime.split(' ')[1] : rawTime;
+          var stRaw = String(row.status || '').trim().toLowerCase();
+          var statusVal = (stRaw.indexOf('out') >= 0) ? 'Check-out' : 'Check-in';
+          var rawTime = String(row.time || '');
+          var timeStr = rawTime.indexOf(' ') >= 0 ? rawTime.split(' ')[1] : rawTime;
 
-            cloudLogs.push({
-              uid: String(row.uid || '').trim(),
-              name: String(row.name || '').trim(),
-              br: String(row.br || '').trim(),
-              dp: String(row.dp || '').trim(),
-              ps: String(row.ps || '').trim(),
-              et: String(row.et || '').trim(),
-              status: statusVal,
-              time: timeStr
-            });
-          }
+          var normalized = {
+            uid: String(row.uid || '').trim(),
+            name: String(row.name || '').trim(),
+            br: String(row.br || '').trim(),
+            dp: String(row.dp || '').trim(),
+            ps: String(row.ps || '').trim(),
+            et: String(row.et || '').trim(),
+            status: statusVal,
+            time: timeStr,
+            workDate: rowYMD
+          };
+
+          windowRows.push(normalized); // Apps Script ส่งมาแค่วันนี้+เมื่อวานอยู่แล้ว เก็บไว้ทำ session ทั้งชุด
+          if (rowYMD === targetYMD) cloudLogs.push(normalized); // ใช้กับตัวเลขหลัก/การ์ดสาขา/Export (วันนี้ล้วนๆ ตามที่ตกลงกัน)
         }
       }
 
       lastDashCloudLogs = cloudLogs;
+      lastDashSessions = buildSessionsFromWindow(windowRows); // 🌙 รองรับกะดึก: จับคู่ Check-in/Check-out ข้ามวันให้ถูกต้อง
 
-      var chartRows = actBr.length ? cloudLogs.filter(function(l){ return actBr.indexOf(l.br) >= 0; }) : cloudLogs;
       renderTrendFromCache();
-      renderStorePerformance(chartRows);
+      var chartSessions = actBr.length ? lastDashSessions.filter(function(s){ return actBr.indexOf(s.br) >= 0; }) : lastDashSessions;
+      renderStorePerformance(chartSessions);
 
       var branches = actBr.length ? actBr : BR;
       var tIn = 0, tOut = 0;
@@ -1665,7 +1732,30 @@ function initReg(){
   var sl=document.getElementById('sl-br');if(sl) { sl.innerHTML='<option value="">ทุกสาขา</option>'; BR.forEach(function(b){var o=document.createElement('option');o.value=b;o.textContent=b;sl.appendChild(o);}); }
   if(staffUnlocked) renderStaff();
 }
-function onDept(){document.getElementById('r-dp-c').style.display=document.getElementById('r-dp').value==='other'?'block':'none';}
+// 🔗 เลือกแผนกแล้ว ตำแหน่งจะกรองให้เหลือเฉพาะที่เกี่ยวข้องกับแผนกนั้นอัตโนมัติ (ตามไฟล์ที่ให้มา)
+function onDept(){
+  var dpVal = document.getElementById('r-dp').value;
+  document.getElementById('r-dp-c').style.display = dpVal==='other' ? 'block' : 'none';
+  renderPositionOptions(dpVal);
+}
+function renderPositionOptions(dept){
+  var sel = document.getElementById('r-ps');
+  var positions = DEPT_POSITIONS[dept];
+  sel.innerHTML = '';
+  if (!dept){
+    sel.disabled = true;
+    sel.innerHTML = '<option value="">-- เลือกแผนกก่อน --</option>';
+  } else {
+    sel.disabled = false;
+    sel.innerHTML = '<option value="">-- เลือกตำแหน่ง --</option>';
+    (positions || []).forEach(function(p){
+      var o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o);
+    });
+    var other = document.createElement('option'); other.value = 'other'; other.textContent = 'อื่นๆ กรอกเอง...'; sel.appendChild(other);
+  }
+  document.getElementById('r-ps-c').style.display = 'none';
+  document.getElementById('r-ps-c').value = '';
+}
 function onPos(){document.getElementById('r-ps-c').style.display=document.getElementById('r-ps').value==='other'?'block':'none';}
 function doReg(){
   var fn=document.getElementById('r-fn').value.trim();var ln=document.getElementById('r-ln').value.trim();
@@ -1687,7 +1777,8 @@ function doReg(){
   }).then(function(){
     if(overlay) overlay.style.display = 'none';
     ['r-fn','r-ln'].forEach(function(id){document.getElementById(id).value='';});
-    ['r-br','r-dp','r-ps','r-et'].forEach(function(id){document.getElementById(id).value='';});
+    ['r-br','r-dp','r-et'].forEach(function(id){document.getElementById(id).value='';});
+    renderPositionOptions(''); // รีเซ็ต dropdown ตำแหน่งกลับไปเป็น "เลือกแผนกก่อน"
     document.getElementById('r-dp-c').style.display='none';document.getElementById('r-ps-c').style.display='none';
     fetchStaffFromCloud(function(){ if(staffUnlocked) renderStaff(); });
     alert('ลงทะเบียน '+fn+' '+ln+' สำเร็จ\nUID: '+uid);
