@@ -1193,6 +1193,17 @@ function computeStorePerformance(sessions){
   return { overallAvgHrs: overallAvgMins/60, peakHour: peakHour, posAvg: posAvg, stillIn: stillIn };
 }
 
+// แสดง/ซ่อนรายการ "ยังไม่ Check-out" ส่วนที่เกิน 5 อันดับแรก กันลิสต์ยาวเกินไปจนดูรก
+function togglePerfStillInMore(btn){
+  var more = document.getElementById('perf-stillin-more');
+  if (!more) return;
+  var showing = more.style.display === 'block';
+  more.style.display = showing ? 'none' : 'block';
+  btn.innerHTML = showing
+    ? '<i class="ti ti-chevron-down" style="font-size:12px" aria-hidden="true"></i> ดูเพิ่มเติม'
+    : '<i class="ti ti-chevron-up" style="font-size:12px" aria-hidden="true"></i> ย่อรายการ';
+}
+
 function renderStorePerformance(rows){
   var avgEl=document.getElementById('perf-avghrs'), peakEl=document.getElementById('perf-peakin'), stillEl=document.getElementById('perf-stillin');
   if(!avgEl) return;
@@ -1232,7 +1243,8 @@ function renderStorePerformance(rows){
       var totalA = byDept[a].normal+byDept[a].crossDay, totalB = byDept[b].normal+byDept[b].crossDay;
       return totalB-totalA;
     });
-    items.innerHTML = deptKeys.map(function(k){
+
+    function rowHtml(k){
       var d = byDept[k];
       var parts = [];
       if (d.normal) parts.push(d.normal+' คน');
@@ -1240,7 +1252,19 @@ function renderStorePerformance(rows){
       return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 0;border-bottom:1px dashed #F1F5F9">'+
         '<span style="color:#1E293B">'+k+'</span>'+
         '<span style="color:#D97706;font-weight:600">'+parts.join(' + ')+'</span></div>';
-    }).join('');
+    }
+
+    var VISIBLE_LIMIT = 5;
+    var topKeys = deptKeys.slice(0, VISIBLE_LIMIT);
+    var restKeys = deptKeys.slice(VISIBLE_LIMIT);
+
+    var html = topKeys.map(rowHtml).join('');
+    if (restKeys.length){
+      html += '<div id="perf-stillin-more" style="display:none">' + restKeys.map(rowHtml).join('') + '</div>' +
+        '<button class="btn btn-sm" style="width:100%;margin-top:6px" onclick="togglePerfStillInMore(this)">'+
+        '<i class="ti ti-chevron-down" style="font-size:12px" aria-hidden="true"></i> ดูอีก '+restKeys.length+' รายการ</button>';
+    }
+    items.innerHTML = html;
   } else {
     wrap.style.display='none';
   }
