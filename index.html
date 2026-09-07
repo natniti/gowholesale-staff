@@ -454,6 +454,14 @@
       <div id="an-position-list"></div>
     </div>
 
+    <div class="card" style="margin-bottom:14px" id="an-cross-branch-card">
+      <div class="section-label" style="margin-top:0">เทียบตำแหน่งเดียวกันข้ามสาขา (ชม. เฉลี่ย วันนี้)</div>
+      <div id="an-cross-branch-hint" style="font-size:12px;color:#94A3B8;padding:10px 0;display:none">เลือก "ทุกสาขารวมกัน" ด้านบนเพื่อดูตารางเปรียบเทียบนี้</div>
+      <div style="overflow-x:auto" id="an-cross-branch-wrap">
+        <table id="an-cross-branch-table" style="width:100%;border-collapse:collapse;font-size:12px"></table>
+      </div>
+    </div>
+
     <div class="card" style="margin-bottom:14px">
       <div class="section-label" style="margin-top:0">อัตราเข้างานรายสาขา (เทียบกับพนักงานที่ลงทะเบียนไว้)</div>
       <div id="an-branch-list"></div>
@@ -489,6 +497,19 @@
       </select>
     </div>
 
+    <!-- เปรียบเทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว -->
+    <div class="card" style="margin-bottom:14px;padding:14px">
+      <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:10px">เทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว</div>
+      <div id="hist-wow-loading" style="text-align:center;padding:10px 0;color:#94A3B8;font-size:12px">⏳ กำลังโหลด...</div>
+      <div id="hist-wow-body" style="display:none">
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px">
+          <span style="font-size:28px;font-weight:700;color:#1E293B" id="hist-wow-current">-</span>
+          <span id="hist-wow-delta" style="font-size:13px;font-weight:700"></span>
+        </div>
+        <div style="font-size:11px;color:#94A3B8">สัปดาห์ที่แล้ว: <span id="hist-wow-prev">-</span></div>
+      </div>
+    </div>
+
     <div class="stat-row">
       <div class="stat-card s-date">
         <div class="stat-card-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
@@ -508,10 +529,24 @@
     </div>
 
     <div class="card" style="margin-bottom:14px;padding:14px">
-      <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:8px">แนวโน้มอัตราเข้างานรายวัน</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+        <div style="font-size:13px;font-weight:700;color:#1E293B">แนวโน้มอัตราเข้างานรายวัน</div>
+        <div style="display:flex;gap:4px;background:#F1F5F9;border-radius:8px;padding:3px">
+          <button id="hist-mode-overview" class="trend-mode-btn active" type="button" onclick="setHistoryMode('overview')">ภาพรวม</button>
+          <button id="hist-mode-compare" class="trend-mode-btn" type="button" onclick="setHistoryMode('compare')">เทียบสาขา</button>
+        </div>
+      </div>
+      <div id="hist-compare-picker" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
       <div id="hist-loading" style="text-align:center;padding:40px 0;color:#94A3B8;font-size:12px;display:none">⏳ กำลังโหลดข้อมูล...</div>
       <div id="hist-empty" style="text-align:center;padding:40px 0;color:#94A3B8;font-size:12px;display:none">ยังไม่มีข้อมูลย้อนหลังในช่วงนี้</div>
       <div style="height:220px"><canvas id="hist-chart"></canvas></div>
+    </div>
+
+    <!-- รูปแบบตามวันในสัปดาห์ -->
+    <div class="card" style="margin-bottom:14px;padding:14px">
+      <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:2px">อัตราเข้างานเฉลี่ยตามวันในสัปดาห์</div>
+      <div style="font-size:11px;color:#94A3B8;margin-bottom:10px">เฉลี่ยจากข้อมูลช่วงที่เลือกด้านบน — ช่วยดูว่าวันไหนมีปัญหาเข้างานต่ำเป็นประจำ</div>
+      <div style="height:180px"><canvas id="hist-dow-chart"></canvas></div>
     </div>
 
     <p style="font-size:11px;color:#94A3B8;text-align:center">คำนวณจากจำนวนคนที่ Check-in ไม่ซ้ำในแต่ละวัน เทียบกับพนักงานที่ลงทะเบียนไว้ (ของสาขาที่เลือก)</p>
@@ -1406,6 +1441,63 @@ function renderDash(){
 
 // 🌙 ใช้ session ที่จับคู่ Check-in/Check-out ข้ามวันแล้ว (รองรับกะดึก) แทนการหา min/max เวลาแบบเดิม
 // นับเฉพาะกะที่ "เริ่ม Check-in วันนี้" เท่านั้น (ไม่ดึงกะดึกเมื่อวานมาปนค่าเฉลี่ยของวันนี้)
+// 📊 ตารางเทียบตำแหน่งเดียวกันข้ามสาขา: ชั่วโมงทำงานเฉลี่ยของแต่ละตำแหน่ง แยกเป็นคอลัมน์ตามสาขา
+// ช่วยดูว่าตำแหน่งเดียวกัน (เช่น Picker) ที่สาขาต่างกัน ใช้เวลาทำงานต่างกันมากน้อยแค่ไหน
+function renderCrossBranchTable(sessions){
+  var hintEl = document.getElementById('an-cross-branch-hint');
+  var wrapEl = document.getElementById('an-cross-branch-wrap');
+  var tableEl = document.getElementById('an-cross-branch-table');
+  if (!tableEl) return;
+
+  if (analysisBranch){
+    // เทียบข้ามสาขาไม่มีความหมายถ้าเลือกดูสาขาเดียวอยู่แล้ว ซ่อนตารางแล้วบอกเหตุผล
+    hintEl.style.display = 'block';
+    wrapEl.style.display = 'none';
+    return;
+  }
+  hintEl.style.display = 'none';
+  wrapEl.style.display = 'block';
+
+  var todayYMD = todayStr();
+  // เก็บ {position -> {branch -> {total, count}}} จากเซสชันที่เริ่ม Check-in วันนี้และมีคู่ Check-out ครบแล้วเท่านั้น
+  var matrix = {};
+  var branchesWithData = {};
+  sessions.forEach(function(s){
+    if (s.checkIn.workDate !== todayYMD) return;
+    if (!s.checkOut || s.checkOut.ts <= s.checkIn.ts) return;
+    var ps = s.ps || 'ไม่ระบุ';
+    var hrs = (s.checkOut.ts - s.checkIn.ts)/60;
+    if (!matrix[ps]) matrix[ps] = {};
+    if (!matrix[ps][s.br]) matrix[ps][s.br] = {total:0, count:0};
+    matrix[ps][s.br].total += hrs;
+    matrix[ps][s.br].count += 1;
+    branchesWithData[s.br] = true;
+  });
+
+  var branchCols = BR.filter(function(b){ return branchesWithData[b]; });
+  var positions = Object.keys(matrix);
+
+  if (!positions.length || !branchCols.length){
+    tableEl.innerHTML = '<tr><td style="padding:14px;color:#94A3B8;text-align:center">ยังไม่มีคู่ Check-in/Check-out ที่ครบของวันนี้ในสาขาไหนเลย</td></tr>';
+    return;
+  }
+
+  var thead = '<tr><th style="text-align:left;padding:6px 8px;color:#94A3B8;font-weight:600;border-bottom:1px solid #E8EDF2;position:sticky;left:0;background:#fff">ตำแหน่ง</th>' +
+    branchCols.map(function(b){ return '<th style="text-align:center;padding:6px 8px;color:#94A3B8;font-weight:600;border-bottom:1px solid #E8EDF2;white-space:nowrap">'+b.split(' ')[0]+'</th>'; }).join('') + '</tr>';
+
+  var rows = positions.map(function(ps){
+    var cells = branchCols.map(function(b){
+      var cell = matrix[ps][b];
+      if (!cell) return '<td style="text-align:center;padding:6px 8px;color:#CBD5E1;border-bottom:1px dashed #F1F5F9">-</td>';
+      var avg = cell.total/cell.count;
+      return '<td style="text-align:center;padding:6px 8px;color:#1E293B;font-weight:600;border-bottom:1px dashed #F1F5F9">'+avg.toFixed(1)+'</td>';
+    }).join('');
+    return '<tr><td style="padding:6px 8px;color:#1E293B;font-weight:600;border-bottom:1px dashed #F1F5F9;position:sticky;left:0;background:#fff;white-space:nowrap">'+ps+'</td>'+cells+'</tr>';
+  }).join('');
+
+  tableEl.innerHTML = thead + rows;
+}
+
 function computeWorkHoursByPosition(sessions){
   var todayYMD = todayStr();
   var byPos = {}; var allHours=[];
@@ -1547,6 +1639,10 @@ function renderAnalysis(){
       }).join('');
     }
 
+    // 🔀 เทียบตำแหน่งเดียวกันข้ามสาขา: ใช้ข้อมูลทุกสาขาเสมอ (ไม่ใช้ analysisBranch filter) เพราะตารางนี้มีไว้เทียบข้ามสาขาโดยเฉพาะ
+    var allBranchSessions = buildSessionsFromWindow(windowRows); // ส่งทั้ง window (วันนี้+เมื่อวาน) เพื่อจับคู่กะดึกให้ถูกต้อง
+    renderCrossBranchTable(allBranchSessions);
+
     var scopedStaff = analysisBranch ? staffList.filter(function(s){ return s.br === analysisBranch; }) : staffList;
     var branchesToShow = analysisBranch ? [analysisBranch] : BR;
 
@@ -1590,7 +1686,12 @@ function renderAnalysis(){
 // ==================== ประวัติย้อนหลัง (History) ====================
 var historyDays = 7;
 var historyBranch = '';
+var historyMode = 'overview';
+var historyCompareBranches = [];
 var historyChartInstance = null;
+var historyDowChartInstance = null;
+var lastHistRows = [];
+var lastHistStaff = [];
 
 function initHistoryBranchSelect(){
   var sel = document.getElementById('hist-branch-select');
@@ -1613,11 +1714,77 @@ function onHistoryBranchChange(){
   renderHistory();
 }
 
+// 🔀 สลับโหมด "ภาพรวม" / "เทียบสาขา" สำหรับกราฟแนวโน้มอัตราเข้างาน (เหมือนหลักการเดียวกับ Dashboard)
+function setHistoryMode(mode){
+  historyMode = mode;
+  var ovBtn=document.getElementById('hist-mode-overview'), cpBtn=document.getElementById('hist-mode-compare');
+  if(ovBtn) ovBtn.className = 'trend-mode-btn' + (mode==='overview' ? ' active' : '');
+  if(cpBtn) cpBtn.className = 'trend-mode-btn' + (mode==='compare' ? ' active' : '');
+  var picker = document.getElementById('hist-compare-picker');
+  if(picker) picker.style.display = (mode==='compare' ? 'flex' : 'none');
+  if(mode==='compare') renderHistCompareChips();
+  renderHistoryChartFromCache();
+}
+
+function toggleHistCompareBranch(b){
+  var i = historyCompareBranches.indexOf(b);
+  if(i>=0){ historyCompareBranches.splice(i,1); }
+  else {
+    if(historyCompareBranches.length>=3){ alert('เลือกเปรียบเทียบได้สูงสุด 3 สาขาครับ'); return; }
+    historyCompareBranches.push(b);
+  }
+  renderHistCompareChips();
+  renderHistoryChartFromCache();
+}
+
+function renderHistCompareChips(){
+  var wrap = document.getElementById('hist-compare-picker');
+  if(!wrap) return;
+  wrap.innerHTML = BR.map(function(b){
+    var active = historyCompareBranches.indexOf(b) >= 0;
+    var brCode = b.split(' ')[0];
+    return '<span onclick="toggleHistCompareBranch(\''+b+'\')" style="cursor:pointer;font-size:10px;padding:4px 9px;border-radius:20px;font-weight:600;user-select:none;'+
+      (active ? 'background:#EEF2FF;color:#667EEA;' : 'background:#F1F5F9;color:#94A3B8;') +
+      '">'+(active?'✓ ':'')+brCode+'</span>';
+  }).join('');
+}
+
 function formatDateShort(ymd){
   var p = String(ymd).split('-');
   var months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   var mi = parseInt(p[1],10)-1;
   return parseInt(p[2],10) + ' ' + (months[mi]||p[1]);
+}
+
+function buildDateRange(days){
+  var dates = [];
+  var now = new Date();
+  for (var i = days - 1; i >= 0; i--) {
+    var dt = new Date(now.getTime() - i*24*60*60*1000);
+    dates.push(dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'));
+  }
+  return dates;
+}
+
+function totalRegForBranches(staffList, branches){
+  var totalByBranch = {};
+  staffList.forEach(function(s){ totalByBranch[s.br] = (totalByBranch[s.br]||0) + 1; });
+  return branches.reduce(function(sum,b){ return sum + (totalByBranch[b]||0); }, 0);
+}
+
+function computeDailyRates(histRows, staffList, dates, branchFilter){
+  var branches = branchFilter ? [branchFilter] : BR;
+  var totalReg = totalRegForBranches(staffList, branches);
+  var checkedInByDate = {};
+  dates.forEach(function(dt){ checkedInByDate[dt] = 0; });
+  histRows.forEach(function(r){
+    if (branchFilter && r.br !== branchFilter) return;
+    if (checkedInByDate[r.date] === undefined) return;
+    checkedInByDate[r.date] += (r.checkedIn || 0);
+  });
+  return dates.map(function(dt){
+    return totalReg > 0 ? Math.round((checkedInByDate[dt]/totalReg)*100) : 0;
+  });
 }
 
 // ดึงข้อมูลย้อนหลังจาก Apps Script (type=history) ซึ่งสรุปยอด "จำนวนคน Check-in ไม่ซ้ำต่อวันต่อสาขา" มาให้แล้ว
@@ -1626,56 +1793,46 @@ function renderHistory(){
   var loading = document.getElementById('hist-loading');
   var empty = document.getElementById('hist-empty');
   var canvas = document.getElementById('hist-chart');
+  var wowLoading = document.getElementById('hist-wow-loading');
+  var wowBody = document.getElementById('hist-wow-body');
   if (loading) loading.style.display = 'block';
   if (empty) empty.style.display = 'none';
   if (canvas) canvas.style.display = 'none';
+  if (wowLoading){ wowLoading.style.display = 'block'; wowLoading.textContent = '⏳ กำลังโหลด...'; }
+  if (wowBody) wowBody.style.display = 'none';
 
+  // ดึงข้อมูลตามช่วงที่เลือก (กราฟหลัก + รูปแบบวันในสัปดาห์) และดึงแยกคงที่ 14 วัน (เทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว เสมอ ไม่ว่าจะเลือกช่วงไหนอยู่)
+  var wowDays = 14;
   Promise.all([
     fetch(SCRIPT_URL + '?type=history&days=' + historyDays).then(function(r){ return r.json(); }),
+    fetch(SCRIPT_URL + '?type=history&days=' + wowDays).then(function(r){ return r.json(); }),
     new Promise(function(resolve){ fetchStaffFromCloud(function(){ resolve(staff); }); })
   ]).then(function(results){
     var histRows = results[0] || [];
-    var staffList = results[1] || [];
+    var wowRows = results[1] || [];
+    var staffList = results[2] || [];
     if (loading) loading.style.display = 'none';
 
-    var totalByBranch = {};
-    staffList.forEach(function(s){ totalByBranch[s.br] = (totalByBranch[s.br]||0) + 1; });
+    lastHistRows = histRows;
+    lastHistStaff = staffList;
 
-    var branchesForTotal = historyBranch ? [historyBranch] : BR;
-    var totalReg = branchesForTotal.reduce(function(sum,b){ return sum + (totalByBranch[b]||0); }, 0);
+    renderWeekOverWeek(wowRows, staffList, wowDays);
 
-    // สร้างชุดวันที่ต่อเนื่องย้อนหลัง N วัน กันวันที่ไม่มีข้อมูลหายไปจากกราฟ (จะได้เห็นเป็น 0% ไม่ใช่ขาดหาย)
-    var dates = [];
-    var now = new Date();
-    for (var i = historyDays - 1; i >= 0; i--) {
-      var dt = new Date(now.getTime() - i*24*60*60*1000);
-      dates.push(dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'));
-    }
-
-    var checkedInByDate = {};
-    dates.forEach(function(dt){ checkedInByDate[dt] = 0; });
-    histRows.forEach(function(r){
-      if (historyBranch && r.br !== historyBranch) return;
-      if (checkedInByDate[r.date] === undefined) return;
-      checkedInByDate[r.date] += (r.checkedIn || 0);
-    });
-
-    var rates = dates.map(function(dt){
-      return totalReg > 0 ? Math.round((checkedInByDate[dt]/totalReg)*100) : 0;
-    });
-
+    var dates = buildDateRange(historyDays);
+    var totalReg = totalRegForBranches(staffList, historyBranch ? [historyBranch] : BR);
     var hasAnyData = histRows.length > 0 && totalReg > 0;
+
     if (!hasAnyData){
       if (empty) empty.style.display = 'block';
       document.getElementById('hist-avg-rate').textContent = '-';
       document.getElementById('hist-best-day').textContent = '-';
       document.getElementById('hist-worst-day').textContent = '-';
       if (historyChartInstance){ historyChartInstance.destroy(); historyChartInstance = null; }
+      if (historyDowChartInstance){ historyDowChartInstance.destroy(); historyDowChartInstance = null; }
       return;
     }
 
-    if (canvas) canvas.style.display = 'block';
-
+    var rates = computeDailyRates(histRows, staffList, dates, historyBranch);
     var avgRate = Math.round(rates.reduce(function(s,v){return s+v;},0)/rates.length);
     var bestIdx = rates.indexOf(Math.max.apply(null, rates));
     var worstIdx = rates.indexOf(Math.min.apply(null, rates));
@@ -1684,33 +1841,205 @@ function renderHistory(){
     document.getElementById('hist-best-day').textContent = formatDateShort(dates[bestIdx]) + ' (' + rates[bestIdx] + '%)';
     document.getElementById('hist-worst-day').textContent = formatDateShort(dates[worstIdx]) + ' (' + rates[worstIdx] + '%)';
 
-    var labels = dates.map(formatDateShort);
-
-    if (historyChartInstance) historyChartInstance.destroy();
-    historyChartInstance = new Chart(canvas.getContext('2d'), {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          label: 'อัตราเข้างาน (%)',
-          data: rates,
-          borderColor: '#667EEA',
-          backgroundColor: 'rgba(102,126,234,0.08)',
-          fill: true, tension: 0.3, pointRadius: historyDays<=14 ? 3 : 0,
-          pointBackgroundColor: '#667EEA', borderWidth: 2.5
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display:false } },
-        scales: {
-          y: { beginAtZero:true, max:100, ticks:{ callback:function(v){return v+'%';}, font:{size:10} } },
-          x: { ticks:{ font:{size:9}, maxRotation:0, autoSkip:true, maxTicksLimit:8 } }
-        }
-      }
-    });
+    renderHistoryChartFromCache();
+    renderDayOfWeekChart(histRows, staffList, dates);
   }).catch(function(){
     if (loading){ loading.style.display='block'; loading.innerHTML = '<i class="ti ti-cloud-off" style="font-size:24px;display:block;margin-bottom:6px;color:#CBD5E1"></i>ยังโหลดข้อมูลไม่ได้ในตอนนี้<br><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="renderHistory()"><i class="ti ti-refresh" style="font-size:11px"></i> ลองอีกครั้ง</button>'; }
+    if (wowLoading){ wowLoading.textContent = 'ยังโหลดข้อมูลไม่ได้ในตอนนี้'; }
+  });
+}
+
+// 📊 เทียบ "สัปดาห์นี้" (7 วันล่าสุด) กับ "สัปดาห์ที่แล้ว" (7 วันก่อนหน้านั้น) แบบ rolling window
+function renderWeekOverWeek(wowRows, staffList, wowDays){
+  var wowLoading = document.getElementById('hist-wow-loading');
+  var wowBody = document.getElementById('hist-wow-body');
+  var dates = buildDateRange(wowDays);
+  var half = Math.floor(wowDays/2);
+  var prevDates = dates.slice(0, half);
+  var currDates = dates.slice(half);
+
+  var branches = historyBranch ? [historyBranch] : BR;
+  var totalReg = totalRegForBranches(staffList, branches);
+
+  function avgRateForDates(dateList){
+    var byDate = {};
+    dateList.forEach(function(d){ byDate[d]=0; });
+    wowRows.forEach(function(r){
+      if (historyBranch && r.br !== historyBranch) return;
+      if (byDate[r.date] === undefined) return;
+      byDate[r.date] += (r.checkedIn||0);
+    });
+    var total = dateList.reduce(function(s,d){ return s+byDate[d]; },0);
+    return dateList.length && totalReg>0 ? Math.round((total/(dateList.length*totalReg))*100) : 0;
+  }
+
+  if (wowLoading) wowLoading.style.display = 'none';
+  if (wowBody) wowBody.style.display = 'block';
+
+  if (totalReg <= 0){
+    document.getElementById('hist-wow-current').textContent = '-';
+    document.getElementById('hist-wow-prev').textContent = '-';
+    document.getElementById('hist-wow-delta').textContent = '';
+    return;
+  }
+
+  var currRate = avgRateForDates(currDates);
+  var prevRate = avgRateForDates(prevDates);
+  var delta = currRate - prevRate;
+
+  document.getElementById('hist-wow-current').textContent = currRate + '%';
+  document.getElementById('hist-wow-prev').textContent = prevRate + '%';
+  var deltaEl = document.getElementById('hist-wow-delta');
+  if (delta > 0){
+    deltaEl.style.color = '#029664';
+    deltaEl.textContent = '▲ +' + delta + '%';
+  } else if (delta < 0){
+    deltaEl.style.color = '#DC2626';
+    deltaEl.textContent = '▼ ' + delta + '%';
+  } else {
+    deltaEl.style.color = '#94A3B8';
+    deltaEl.textContent = '— ไม่เปลี่ยนแปลง';
+  }
+}
+
+function renderHistoryChartFromCache(){
+  if (historyMode === 'compare'){
+    renderHistoryCompareChart();
+  } else {
+    renderHistoryOverviewChart();
+  }
+}
+
+function renderHistoryOverviewChart(){
+  var canvas = document.getElementById('hist-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  canvas.style.display = 'block';
+  var dates = buildDateRange(historyDays);
+  var rates = computeDailyRates(lastHistRows, lastHistStaff, dates, historyBranch);
+  var labels = dates.map(formatDateShort);
+
+  if (historyChartInstance) historyChartInstance.destroy();
+  historyChartInstance = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'อัตราเข้างาน (%)',
+        data: rates,
+        borderColor: '#667EEA',
+        backgroundColor: 'rgba(102,126,234,0.08)',
+        fill: true, tension: 0.3, pointRadius: historyDays<=14 ? 3 : 0,
+        pointBackgroundColor: '#667EEA', borderWidth: 2.5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display:false } },
+      scales: {
+        y: { beginAtZero:true, max:100, ticks:{ callback:function(v){return v+'%';}, font:{size:10} } },
+        x: { ticks:{ font:{size:9}, maxRotation:0, autoSkip:true, maxTicksLimit:8 } }
+      }
+    }
+  });
+}
+
+var historyCompareColors = ['#667EEA','#029664','#E88A05','#9333EA','#DC2626'];
+
+// 🔀 กราฟเทียบสาขา (สูงสุด 3 สาขา) — เทียบแนวโน้มอัตราเข้างานย้อนหลังของแต่ละสาขาในกราฟเดียว
+function renderHistoryCompareChart(){
+  var canvas = document.getElementById('hist-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+  if (historyChartInstance){ historyChartInstance.destroy(); historyChartInstance=null; }
+
+  if (!historyCompareBranches.length){
+    canvas.style.display = 'none';
+    return;
+  }
+  canvas.style.display = 'block';
+
+  var dates = buildDateRange(historyDays);
+  var labels = dates.map(formatDateShort);
+
+  var datasets = historyCompareBranches.map(function(b, idx){
+    var rates = computeDailyRates(lastHistRows, lastHistStaff, dates, b);
+    return {
+      label: b.split(' ')[0],
+      data: rates,
+      borderColor: historyCompareColors[idx % historyCompareColors.length],
+      backgroundColor: 'transparent',
+      tension: 0.3, fill:false, pointRadius: historyDays<=14?2:0, borderWidth: 2.5
+    };
+  });
+
+  historyChartInstance = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: { labels: labels, datasets: datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display:true, position:'top', labels:{boxWidth:8, font:{size:10}} } },
+      scales: {
+        y: { beginAtZero:true, max:100, ticks:{ callback:function(v){return v+'%';}, font:{size:10} } },
+        x: { ticks:{ font:{size:9}, maxRotation:0, autoSkip:true, maxTicksLimit:8 } }
+      }
+    }
+  });
+}
+
+// 📅 รูปแบบตามวันในสัปดาห์: เฉลี่ยอัตราเข้างานของแต่ละวัน (จ-อา) จากข้อมูลในช่วงที่เลือกด้านบน
+// ช่วยดูว่ามีวันไหนที่อัตราเข้างานต่ำเป็นประจำ (เช่น จันทร์ หรือวันหลังวันหยุด) เพื่อวางแผนกำลังคนล่วงหน้า
+function renderDayOfWeekChart(histRows, staffList, dates){
+  var canvas = document.getElementById('hist-dow-chart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  var dowLabels = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+  var branches = historyBranch ? [historyBranch] : BR;
+  var totalReg = totalRegForBranches(staffList, branches);
+
+  var checkedInByDate = {};
+  dates.forEach(function(dt){ checkedInByDate[dt] = 0; });
+  histRows.forEach(function(r){
+    if (historyBranch && r.br !== historyBranch) return;
+    if (checkedInByDate[r.date] === undefined) return;
+    checkedInByDate[r.date] += (r.checkedIn||0);
+  });
+
+  var sumByDow = [0,0,0,0,0,0,0];
+  var countByDow = [0,0,0,0,0,0,0];
+  dates.forEach(function(dt){
+    var p = dt.split('-');
+    var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
+    var dow = d.getDay();
+    var rate = totalReg>0 ? (checkedInByDate[dt]/totalReg)*100 : 0;
+    sumByDow[dow] += rate;
+    countByDow[dow] += 1;
+  });
+
+  var avgByDow = sumByDow.map(function(s,i){ return countByDow[i] ? Math.round(s/countByDow[i]) : 0; });
+  // เรียงเริ่มจันทร์-อาทิตย์ให้อ่านง่าย (แทนที่จะเริ่มอาทิตย์ตามค่า getDay() ปกติ)
+  var order = [1,2,3,4,5,6,0];
+  var orderedLabels = order.map(function(i){ return dowLabels[i]; });
+  var orderedValues = order.map(function(i){ return avgByDow[i]; });
+
+  if (historyDowChartInstance) historyDowChartInstance.destroy();
+  historyDowChartInstance = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: orderedLabels,
+      datasets: [{
+        label: 'อัตราเข้างานเฉลี่ย (%)',
+        data: orderedValues,
+        backgroundColor: orderedValues.map(function(v){ return v>=70 ? '#029664' : (v>=40 ? '#E88A05' : '#DC2626'); }),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display:false } },
+      scales: {
+        y: { beginAtZero:true, max:100, ticks:{ callback:function(v){return v+'%';}, font:{size:10} } },
+        x: { ticks:{ font:{size:10} } }
+      }
+    }
   });
 }
 
