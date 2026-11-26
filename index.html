@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>See Staff v17 - Go Wholesale Management</title>
+  <title>See Staff v19 - Go Wholesale Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -12,104 +12,130 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
+    :root{
+      --page-bg:#F5F5F4;
+      --surface-1:#FAFAF9;
+      --surface-2:#FFFFFF;
+      --text-primary:#18181B;
+      --text-secondary:#71717A;
+      --text-muted:#A1A1AA;
+      --border:#E4E4E7;
+      --border-strong:#D4D4D8;
+      --accent:#6D5FE0;
+      --accent-tint-bg:#EEEDFE;
+      --accent-tint-text:#4A3FA8;
+      --green-tint-bg:#E1F5EE;
+      --green-tint-text:#0F6E56;
+      --orange-tint-bg:#FDECE3;
+      --orange-tint-text:#9A4A1D;
+      --red-tint-bg:#FCEBEB;
+      --red-tint-text:#A32D2D;
+      --amber-tint-bg:#FAEEDA;
+      --amber-tint-text:#854F0B;
+      --purple-tint-bg:#F3E8FF;
+      --purple-tint-text:#7C3AED;
+      --blue-tint-bg:#E6F1FB;
+      --blue-tint-text:#185FA5;
+      --radius:10px;
+    }
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Inter', 'Noto Sans Thai', sans-serif;background:#F0F4F8;color:#1E293B;min-height:400px}
+    body{font-family:'Inter', 'Noto Sans Thai', sans-serif;background:var(--page-bg);color:var(--text-primary);min-height:400px}
     .page{display:none}.page.active{display:block}
-    .topbar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#fff;border-bottom:1px solid #E8EDF2;position:sticky;top:0;z-index:10}
-    .back-btn{width:30px;height:30px;border-radius:8px;border:1px solid #E8EDF2;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#64748B;flex-shrink:0}
-    .back-btn:hover{background:#F8FAFC}
-    .topbar-title{font-size:14px;font-weight:600;color:#1E293B}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #E2E8F0;background:#fff;color:#374151;padding:0 14px;height:34px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;transition:all 0.15s;white-space:nowrap}
-    .btn:hover{background:#F8FAFC}.btn:active{transform:scale(0.97)}
-    .btn-primary{background:linear-gradient(135deg,#667EEA,#764BA2);color:#fff;border:none}
+    .topbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface-2);border-bottom:0.5px solid var(--border);position:sticky;top:0;z-index:10}
+    .back-btn{width:30px;height:30px;border-radius:8px;border:0.5px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-secondary);flex-shrink:0}
+    .back-btn:hover{background:var(--surface-1)}
+    .topbar-title{font-size:14px;font-weight:500;color:var(--text-primary)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-secondary);padding:0 14px;height:34px;border-radius:var(--radius);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;transition:all 0.15s;white-space:nowrap}
+    .btn:hover{background:var(--surface-1)}.btn:active{transform:scale(0.98)}
+    .btn-primary{background:var(--accent);color:#fff;border:none}
     .btn-primary:hover{opacity:0.9;color:#fff}
-    .btn-success-g{background:linear-gradient(135deg,#11998E,#38EF7D);color:#fff;border:none}
-    .btn-danger-g{background:linear-gradient(135deg,#FF6B6B,#FFE66D);color:#1E293B;border:none}
+    .btn-success-g{background:var(--green-tint-bg);color:var(--green-tint-text);border:none}
+    .btn-danger-g{background:var(--red-tint-bg);color:var(--red-tint-text);border:none}
     .btn-sm{height:28px;padding:0 10px;font-size:12px}
-    .btn-lg{height:46px;padding:0 18px;font-size:14px;border-radius:10px}
+    .btn-lg{height:46px;padding:0 18px;font-size:14px;border-radius:var(--radius)}
     .btn-block{width:100%}
     .wrap{max-width:680px;margin:0 auto;padding:14px}
-    .card{background:#fff;border:1px solid #E8EDF2;border-radius:14px;padding:16px}
-    .field{margin-bottom:10px}.field label{display:block;font-size:11px;font-weight:600;color:#64748B;margin-bottom:3px;text-transform:uppercase;letter-spacing:0.04em}
-    input,select{display:block;width:100%;height:36px;padding:0 10px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:8px;font-size:13px;font-family:inherit;color:#1E293B;outline:none;transition:border 0.15s;-webkit-appearance:none}
-    input:focus,select:focus{border-color:#667EEA;background:#fff}
-    select option{background:#fff;color:#1E293B}
+    .card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:16px}
+    .field{margin-bottom:10px}.field label{display:block;font-size:11px;font-weight:500;color:var(--text-secondary);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.04em}
+    input,select{display:block;width:100%;height:36px;padding:0 10px;background:var(--surface-1);border:0.5px solid var(--border-strong);border-radius:var(--radius);font-size:13px;font-family:inherit;color:var(--text-primary);outline:none;transition:border 0.15s;-webkit-appearance:none}
+    input:focus,select:focus{border-color:var(--accent);background:var(--surface-2)}
+    select option{background:var(--surface-2);color:var(--text-primary)}
     .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
     @media(max-width:540px){.stat-row{grid-template-columns:1fr}}
-    .stat-card{border-radius:16px;padding:16px 20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.02)}
-    .stat-card-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:32px;opacity:0.35}
-    .stat-card-num{font-size:36px;font-weight:700;line-height:1;margin-bottom:6px;letter-spacing:-0.5px}
-    .stat-card-label{font-size:11px;font-weight:700;opacity:0.95;text-transform:uppercase;letter-spacing:0.04em}
-    .s-date{background:linear-gradient(135deg,#667EEA 0%,#764BA2 100%)}
-    .s-in{background:linear-gradient(135deg,#029664 0%,#026B4A 100%);color:#ffffff}
-    .s-out{background:linear-gradient(135deg,#E88A05 0%,#A35902 100%);color:#ffffff}
+    .stat-card{border-radius:12px;padding:16px 20px;position:relative;overflow:hidden}
+    .stat-card-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:28px;opacity:0.6}
+    .stat-card-num{font-size:28px;font-weight:500;line-height:1;margin-bottom:6px;letter-spacing:-0.3px}
+    .stat-card-label{font-size:11px;font-weight:500;opacity:0.85;text-transform:uppercase;letter-spacing:0.04em}
+    .s-date{background:var(--accent-tint-bg);color:var(--accent-tint-text)}
+    .s-in{background:var(--green-tint-bg);color:var(--green-tint-text)}
+    .s-out{background:var(--orange-tint-bg);color:var(--orange-tint-text)}
     .dash-layout{display:flex;height:calc(100vh - 49px);overflow:hidden}
-    .dash-sidebar{width:185px;min-width:150px;border-right:1px solid #E8EDF2;background:#fff;overflow-y:auto;padding:12px 8px;flex-shrink:0}
+    .dash-sidebar{width:185px;min-width:150px;border-right:0.5px solid var(--border);background:var(--surface-2);overflow-y:auto;padding:12px 8px;flex-shrink:0}
     @media(max-width:768px){
       .dash-layout{flex-direction:column;height:auto;overflow:visible}
-      .dash-sidebar{width:100%;min-width:0;border-right:none;border-bottom:1px solid #E8EDF2;display:flex;overflow-x:auto;overflow-y:hidden;padding:10px 12px;gap:6px;-webkit-overflow-scrolling:touch}
+      .dash-sidebar{width:100%;min-width:0;border-right:none;border-bottom:0.5px solid var(--border);display:flex;overflow-x:auto;overflow-y:hidden;padding:10px 12px;gap:6px;-webkit-overflow-scrolling:touch}
       .dash-sidebar h3{display:none}
-      .br-item{flex-shrink:0;margin-bottom:0;white-space:nowrap;padding:6px 12px;background:#F8FAFC;border-radius:20px}
-      .br-item.active{background:#EEF2FF}
+      .br-item{flex-shrink:0;margin-bottom:0;white-space:nowrap;padding:6px 12px;background:var(--surface-1);border-radius:20px}
+      .br-item.active{background:var(--accent-tint-bg)}
       .dash-main{overflow-y:visible}
     }
-    .dash-sidebar h3{font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;padding:0 6px}
-    .br-item{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;color:#64748B;transition:all 0.15s;margin-bottom:2px}
-    .br-item:hover{background:#F0F4F8;color:#1E293B}
-    .br-item.active{background:linear-gradient(135deg,#EEF2FF,#F0F4FF);color:#667EEA;font-weight:600}
-    .br-dot{width:6px;height:6px;border-radius:50%;background:#CBD5E1;flex-shrink:0}
-    .br-item.active .br-dot{background:#667EEA}
+    .dash-sidebar h3{font-size:10px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;padding:0 6px}
+    .br-item{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text-secondary);transition:all 0.15s;margin-bottom:2px}
+    .br-item:hover{background:var(--surface-1);color:var(--text-primary)}
+    .br-item.active{background:var(--accent-tint-bg);color:var(--accent-tint-text);font-weight:500}
+    .br-dot{width:6px;height:6px;border-radius:50%;background:var(--border-strong);flex-shrink:0}
+    .br-item.active .br-dot{background:var(--accent-tint-text)}
     .dash-main{flex:1;overflow-y:auto;padding:14px}
     .branch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     @media(max-width:768px){.branch-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:400px){.branch-grid{grid-template-columns:1fr}}
-    .br-card{background:#fff;border:1.5px solid #E8EDF2;border-radius:14px;padding:12px;cursor:pointer;transition:all 0.2s}
-    .br-card:hover{border-color:#667EEA;box-shadow:0 4px 14px rgba(102,126,234,0.12);transform:translateY(-1px)}
-    .br-card.open{border-color:#667EEA;background:#F5F7FF}
-    .br-name{font-size:12px;font-weight:700;color:#1E293B;margin-bottom:2px}
-    .br-code{font-size:10px;color:#94A3B8;margin-bottom:8px}
+    .br-card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;transition:all 0.15s}
+    .br-card:hover{border-color:var(--accent)}
+    .br-card.open{border-color:var(--accent);background:var(--accent-tint-bg)}
+    .br-name{font-size:12px;font-weight:500;color:var(--text-primary);margin-bottom:2px}
+    .br-code{font-size:10px;color:var(--text-muted);margin-bottom:8px}
     .br-nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
-    .br-num{background:#F8FAFC;border-radius:8px;padding:6px;text-align:center}
-    .br-num-val{font-size:16px;font-weight:700;line-height:1}
-    .br-num-lbl{font-size:9px;color:#94A3B8;margin-top:1px}
-    .br-attend{background:#F0F4F8;border-radius:6px;padding:4px 8px;font-size:10px;color:#64748B;text-align:center;margin-bottom:4px}
-    .dept-list{border-top:1px dashed #E8EDF2;padding-top:8px;margin-top:4px;display:none}
+    .br-num{background:var(--surface-1);border-radius:8px;padding:6px;text-align:center}
+    .br-num-val{font-size:16px;font-weight:500;line-height:1}
+    .br-num-lbl{font-size:9px;color:var(--text-muted);margin-top:1px}
+    .br-attend{background:var(--surface-1);border-radius:6px;padding:4px 8px;font-size:10px;color:var(--text-secondary);text-align:center;margin-bottom:4px}
+    .dept-list{border-top:0.5px dashed var(--border);padding-top:8px;margin-top:4px;display:none}
     .dept-list.show{display:block}
     .dept-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:11px}
-    .tab-group{display:flex;background:#F1F5F9;border-radius:10px;padding:3px;gap:3px;margin-bottom:14px}
-    .tab{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;color:#64748B;transition:all 0.15s}
-    .tab.active{background:#fff;color:#667EEA;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,0.08)}
-    .trend-mode-btn{border:none;background:transparent;font-size:11px;font-weight:600;color:#64748B;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
-    .trend-mode-btn.active{background:#fff;color:#667EEA;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+    .tab-group{display:flex;background:var(--surface-1);border-radius:10px;padding:3px;gap:3px;margin-bottom:14px}
+    .tab{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;height:32px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;color:var(--text-secondary);transition:all 0.15s}
+    .tab.active{background:var(--surface-2);color:var(--accent);font-weight:500}
+    .trend-mode-btn{border:none;background:transparent;font-size:11px;font-weight:500;color:var(--text-secondary);padding:4px 10px;border-radius:6px;cursor:pointer;font-family:inherit}
+    .trend-mode-btn.active{background:var(--surface-2);color:var(--accent)}
     @keyframes ti-spin-kf{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
     .ti-spin{display:inline-block;animation:ti-spin-kf 0.7s linear infinite}
-    .collapse-btn{width:26px;height:26px;border-radius:7px;border:none;background:#F1F5F9;color:#64748B;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform 0.2s}
-    .collapse-btn:hover{background:#E2E8F0}
+    .collapse-btn{width:26px;height:26px;border-radius:7px;border:none;background:var(--surface-1);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform 0.2s}
+    .collapse-btn:hover{background:var(--border)}
     .collapse-btn.collapsed i{transform:rotate(-90deg)}
     .collapse-btn i{transition:transform 0.2s;display:block}
-    .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
-    .b-perm{background:#EEF2FF;color:#667EEA}
-    .b-temp{background:#FFFBEB;color:#D97706}
-    .b-find{background:#F3E8FF;color:#9333EA}
-    .b-in{background:#ECFDF5;color:#029664}
-    .b-out{background:#FEF2F2;color:#DC2626}
-    .confirm-card{background:linear-gradient(135deg,#EEF2FF,#F5F3FF);border:1.5px solid #C7D2FE;border-radius:14px;padding:14px;margin-bottom:12px}
-    .info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #E8EDF2;font-size:13px}
+    .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+    .b-perm{background:var(--accent-tint-bg);color:var(--accent-tint-text)}
+    .b-temp{background:var(--amber-tint-bg);color:var(--amber-tint-text)}
+    .b-find{background:var(--purple-tint-bg);color:var(--purple-tint-text)}
+    .b-in{background:var(--green-tint-bg);color:var(--green-tint-text)}
+    .b-out{background:var(--red-tint-bg);color:var(--red-tint-text)}
+    .confirm-card{background:var(--accent-tint-bg);border:0.5px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    .info-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:13px}
     .info-row:last-child{border-bottom:none}
-    .search-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:10px;cursor:pointer;transition:all 0.15s;margin-bottom:6px}
-    .search-item:hover{border-color:#667EEA;background:#EEF2FF}
-    .log-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#fff;border:1px solid #E8EDF2;border-radius:10px;margin-bottom:6px}
-    .staff-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid #E8EDF2;border-radius:10px;margin-bottom:6px}
-    .avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700}
-    .section-label{font-size:10px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.08em;margin:14px 0 8px}
-    .modal-wrap{position:fixed;inset:0;background:rgba(15,23,42,0.4);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+    .search-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-1);border:0.5px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.15s;margin-bottom:6px}
+    .search-item:hover{border-color:var(--accent);background:var(--accent-tint-bg)}
+    .log-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;margin-bottom:6px}
+    .staff-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface-2);border:0.5px solid var(--border);border-radius:10px;margin-bottom:6px}
+    .avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:500}
+    .section-label{font-size:10px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin:14px 0 8px}
+    .modal-wrap{position:fixed;inset:0;background:rgba(24,24,27,0.4);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
     .modal-wrap.open{display:flex !important}
-    .modal-box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:340px;border:1px solid #E8EDF2;box-shadow:0 20px 60px rgba(0,0,0,0.12);color:#1E293B;text-align:left}
-    .home-nav-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1.5px solid #E8EDF2;border-radius:14px;cursor:pointer;transition:all 0.2s;width:100%;text-align:left}
-    .home-nav-btn:hover{border-color:#667EEA;box-shadow:0 4px 14px rgba(102,126,234,0.1);transform:translateY(-1px)}
-    .nav-icon-box{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
-    #loading-overlay { position:fixed; inset:0; background:rgba(255,255,255,0.8); z-index:10000; display:none; align-items:center; justify-content:center; font-weight:600; font-size:14px; color:#667EEA; }
+    .modal-box{background:var(--surface-2);border-radius:16px;padding:22px;width:100%;max-width:340px;border:0.5px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,0.12);color:var(--text-primary);text-align:left}
+    .home-nav-btn{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;cursor:pointer;transition:all 0.15s;width:100%;text-align:left}
+    .home-nav-btn:hover{border-color:var(--accent)}
+    .nav-icon-box{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+    #loading-overlay { position:fixed; inset:0; background:rgba(255,255,255,0.85); z-index:10000; display:none; align-items:center; justify-content:center; font-weight:500; font-size:14px; color:var(--accent); }
   </style>
 </head>
 <body>
@@ -119,10 +145,10 @@
 <div class="modal-wrap" id="m-pw">
   <div class="modal-box">
     <div style="font-size:20px;margin-bottom:6px">🔒</div>
-    <div style="font-size:16px;font-weight:700;margin-bottom:4px;color:#1E293B">Export — Admin only</div>
-    <p style="font-size:13px;color:#64748B;margin-bottom:14px">กรอก password เพื่อ export ข้อมูล</p>
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px;color:var(--text-primary)">Export — Admin only</div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">กรอก password เพื่อ export ข้อมูล</p>
     <div class="field"><label>Password</label><input type="password" id="pw-in" placeholder="กรอก password" onkeydown="if(event.key==='Enter')checkPw()"></div>
-    <p id="pw-err" style="color:#DC2626;font-size:12px;margin-bottom:8px;display:none">รหัสไม่ถูกต้อง</p>
+    <p id="pw-err" style="color:var(--red-tint-text);font-size:12px;margin-bottom:8px;display:none">รหัสไม่ถูกต้อง</p>
     <div style="display:flex;gap:8px"><button class="btn btn-primary btn-block" onclick="checkPw()">ยืนยัน</button><button class="btn btn-block" onclick="closeM('m-pw')">ยกเลิก</button></div>
   </div>
 </div>
@@ -130,10 +156,10 @@
 <div class="modal-wrap" id="m-staff-pw">
   <div class="modal-box">
     <div style="font-size:20px;margin-bottom:6px">🛡️</div>
-    <div style="font-size:16px;font-weight:700;margin-bottom:4px;color:#1E293B">รายชื่อพนักงาน</div>
-    <p style="font-size:13px;color:#64748B;margin-bottom:14px">ต้องใส่ password เพื่อเข้าถึงข้อมูล</p>
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px;color:var(--text-primary)">รายชื่อพนักงาน</div>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px">ต้องใส่ password เพื่อเข้าถึงข้อมูล</p>
     <div class="field"><label>Password</label><input type="password" id="spw-in" placeholder="กรอก password" onkeydown="if(event.key==='Enter')checkSpw()"></div>
-    <p id="spw-err" style="color:#DC2626;font-size:12px;margin-bottom:8px;display:none">รหัสไม่ถูกต้อง</p>
+    <p id="spw-err" style="color:var(--red-tint-text);font-size:12px;margin-bottom:8px;display:none">รหัสไม่ถูกต้อง</p>
     <div style="display:flex;gap:8px"><button class="btn btn-primary btn-block" onclick="checkSpw()">เข้าถึงข้อมูล</button><button class="btn btn-block" onclick="closeM('m-staff-pw')">ยกเลิก</button></div>
   </div>
 </div>
@@ -142,25 +168,25 @@
   <div class="modal-box" style="text-align:center">
     <div id="r-icon" style="font-size:48px;margin-bottom:8px"></div>
     <div id="r-status" style="font-size:20px;font-weight:700;margin-bottom:6px"></div>
-    <div id="r-name" style="font-size:15px;font-weight:600;color:#1E293B"></div>
-    <div id="r-info" style="font-size:12px;color:#64748B;margin-top:3px"></div>
-    <div id="r-time" style="font-size:12px;color:#94A3B8;background:#F8FAFC;border-radius:8px;padding:6px 10px;margin-top:10px;border:1px solid #E8EDF2"></div>
+    <div id="r-name" style="font-size:15px;font-weight:600;color:var(--text-primary)"></div>
+    <div id="r-info" style="font-size:12px;color:var(--text-secondary);margin-top:3px"></div>
+    <div id="r-time" style="font-size:12px;color:var(--text-muted);background:var(--surface-1);border-radius:8px;padding:6px 10px;margin-top:10px;border:1px solid var(--border)"></div>
     <button class="btn btn-primary btn-block" style="margin-top:14px" onclick="closeM('m-result')">ตกลง</button>
   </div>
 </div>
 
 <div class="modal-wrap" id="m-qr">
   <div class="modal-box" style="text-align:center">
-    <div style="font-size:15px;font-weight:700;margin-bottom:2px;color:#1E293B">QR Code พนักงาน</div>
-    <div id="qr-name" style="font-size:12px;color:#64748B;margin-bottom:14px"></div>
-    <div style="display:flex;justify-content:center;margin-bottom:12px"><div style="background:#fff;border:1.5px solid #E8EDF2;border-radius:12px;padding:12px"><div id="qr-container"></div></div></div>
-    <p style="font-size:11px;color:#94A3B8;margin-bottom:12px">พิมพ์หรือบันทึกรูปเพื่อใช้ Check-in</p>
+    <div style="font-size:15px;font-weight:700;margin-bottom:2px;color:var(--text-primary)">QR Code พนักงาน</div>
+    <div id="qr-name" style="font-size:12px;color:var(--text-secondary);margin-bottom:14px"></div>
+    <div style="display:flex;justify-content:center;margin-bottom:12px"><div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:12px"><div id="qr-container"></div></div></div>
+    <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px">พิมพ์หรือบันทึกรูปเพื่อใช้ Check-in</p>
     <button class="btn btn-block" onclick="closeM('m-qr')">ปิด</button>
   </div>
 </div>
 
 <div class="page active" id="p-home">
-  <div style="background:linear-gradient(135deg,#667EEA 0%,#764BA2 100%);padding:24px 16px 32px">
+  <div style="background:var(--accent);padding:24px 16px 32px">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
       <div style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center">
         <i class="ti ti-users-group" style="font-size:22px;color:#fff" aria-hidden="true"></i>
@@ -174,67 +200,67 @@
 
   <div style="max-width:480px;margin:-16px auto 0;padding:0 14px 20px">
     <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start">
-      <i class="ti ti-alert-triangle" style="font-size:15px;color:#D97706;flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
+      <i class="ti ti-alert-triangle" style="font-size:15px;color:var(--amber-tint-text);flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
       <p style="font-size:13px;color:#92400E">พนักงานทุกคนต้อง <strong>Check-in</strong> และ <strong>Check-out</strong> ผ่านระบบนี้ทุกครั้ง</p>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:8px">
       <button class="home-nav-btn" onclick="go('scan')">
-        <div class="nav-icon-box" style="background:linear-gradient(135deg,#ECFDF5,#D1FAE5)">
+        <div class="nav-icon-box" style="background:var(--green-tint-bg)">
           <i class="ti ti-clock-check" style="font-size:20px;color:#059669" aria-hidden="true"></i>
         </div>
         <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1E293B">Check-in / Check-out</div>
-          <div style="font-size:11px;color:#64748B;margin-top:1px">ค้นหาชื่อหรือสแกน QR</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary)">Check-in / Check-out</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:1px">ค้นหาชื่อหรือสแกน QR</div>
         </div>
-        <i class="ti ti-chevron-right" style="font-size:16px;color:#CBD5E1" aria-hidden="true"></i>
+        <i class="ti ti-chevron-right" style="font-size:16px;color:var(--border-strong)" aria-hidden="true"></i>
       </button>
 
       <button class="home-nav-btn" onclick="go('dash')">
-        <div class="nav-icon-box" style="background:linear-gradient(135deg,#EEF2FF,#E0E7FF)">
-          <i class="ti ti-layout-dashboard" style="font-size:20px;color:#667EEA" aria-hidden="true"></i>
+        <div class="nav-icon-box" style="background:var(--accent-tint-bg)">
+          <i class="ti ti-layout-dashboard" style="font-size:20px;color:var(--accent)" aria-hidden="true"></i>
         </div>
         <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1E293B">Dashboard</div>
-          <div style="font-size:11px;color:#64748B;margin-top:1px">ภาพรวมกำลังคนรายสาขา</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary)">Dashboard</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:1px">ภาพรวมกำลังคนรายสาขา</div>
         </div>
-        <i class="ti ti-chevron-right" style="font-size:16px;color:#CBD5E1" aria-hidden="true"></i>
+        <i class="ti ti-chevron-right" style="font-size:16px;color:var(--border-strong)" aria-hidden="true"></i>
       </button>
 
       <button class="home-nav-btn" onclick="go('analysis')">
-        <div class="nav-icon-box" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A)">
-          <i class="ti ti-chart-bar" style="font-size:20px;color:#D97706" aria-hidden="true"></i>
+        <div class="nav-icon-box" style="background:var(--amber-tint-bg)">
+          <i class="ti ti-chart-bar" style="font-size:20px;color:var(--amber-tint-text)" aria-hidden="true"></i>
         </div>
         <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1E293B">วิเคราะห์ผลงานสาขา</div>
-          <div style="font-size:11px;color:#64748B;margin-top:1px">ชั่วโมงทำงาน • อัตราเข้างาน • ชั่วโมงเร่งด่วน</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary)">วิเคราะห์ผลงานสาขา</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:1px">ชั่วโมงทำงาน • อัตราเข้างาน • ชั่วโมงเร่งด่วน</div>
         </div>
-        <i class="ti ti-chevron-right" style="font-size:16px;color:#CBD5E1" aria-hidden="true"></i>
+        <i class="ti ti-chevron-right" style="font-size:16px;color:var(--border-strong)" aria-hidden="true"></i>
       </button>
 
       <button class="home-nav-btn" onclick="go('history')">
-        <div class="nav-icon-box" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE)">
+        <div class="nav-icon-box" style="background:var(--blue-tint-bg)">
           <i class="ti ti-history" style="font-size:20px;color:#2563EB" aria-hidden="true"></i>
         </div>
         <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1E293B">ประวัติย้อนหลัง</div>
-          <div style="font-size:11px;color:#64748B;margin-top:1px">แนวโน้มอัตราเข้างานรายวัน 7/14/30 วัน</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary)">ประวัติย้อนหลัง</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:1px">แนวโน้มอัตราเข้างานรายวัน 7/14/30 วัน</div>
         </div>
-        <i class="ti ti-chevron-right" style="font-size:16px;color:#CBD5E1" aria-hidden="true"></i>
+        <i class="ti ti-chevron-right" style="font-size:16px;color:var(--border-strong)" aria-hidden="true"></i>
       </button>
 
       <button class="home-nav-btn" onclick="go('reg')">
-        <div class="nav-icon-box" style="background:linear-gradient(135deg,#F3E8FF,#EDE9FE)">
-          <i class="ti ti-user-plus" style="font-size:20px;color:#9333EA" aria-hidden="true"></i>
+        <div class="nav-icon-box" style="background:var(--purple-tint-bg)">
+          <i class="ti ti-user-plus" style="font-size:20px;color:var(--purple-tint-text)" aria-hidden="true"></i>
         </div>
         <div style="flex:1">
-          <div style="font-size:14px;font-weight:700;color:#1E293B">ลงทะเบียนพนักงาน</div>
-          <div style="font-size:11px;color:#64748B;margin-top:1px">Register + QR Code</div>
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary)">ลงทะเบียนพนักงาน</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:1px">Register + QR Code</div>
         </div>
-        <i class="ti ti-chevron-right" style="font-size:16px;color:#CBD5E1" aria-hidden="true"></i>
+        <i class="ti ti-chevron-right" style="font-size:16px;color:var(--border-strong)" aria-hidden="true"></i>
       </button>
     </div>
-    <p style="text-align:center;font-size:11px;color:#CBD5E1;margin-top:20px">Go Wholesale © 2026 • See Staff v18</p>
+    <p style="text-align:center;font-size:11px;color:var(--border-strong);margin-top:20px">Go Wholesale © 2026 • See Staff v19</p>
   </div>
 </div>
 
@@ -252,29 +278,29 @@
     <div id="tab-search">
       <div id="s1">
         <div style="position:relative;margin-bottom:8px">
-          <i class="ti ti-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:#94A3B8" aria-hidden="true"></i>
+          <i class="ti ti-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text-muted)" aria-hidden="true"></i>
           <input id="s-in" placeholder="พิมพ์ชื่อ หรือ UID เช่น สมชาย / EMP001" oninput="doSearch()" autocomplete="off" style="padding-left:34px">
         </div>
         <div id="s-res"></div>
-        <div id="s-empty" style="display:none;text-align:center;padding:20px;color:#94A3B8"><i class="ti ti-mood-empty" style="font-size:28px;display:block;margin-bottom:6px" aria-hidden="true"></i><span style="font-size:13px">ไม่พบพนักงาน</span></div>
-        <div id="s-hint" style="text-align:center;padding:20px;color:#94A3B8"><i class="ti ti-search" style="font-size:28px;display:block;margin-bottom:6px" aria-hidden="true"></i><span style="font-size:13px">พิมพ์ชื่อหรือ UID เพื่อค้นหา</span></div>
+        <div id="s-empty" style="display:none;text-align:center;padding:20px;color:var(--text-muted)"><i class="ti ti-mood-empty" style="font-size:28px;display:block;margin-bottom:6px" aria-hidden="true"></i><span style="font-size:13px">ไม่พบพนักงาน</span></div>
+        <div id="s-hint" style="text-align:center;padding:20px;color:var(--text-muted)"><i class="ti ti-search" style="font-size:28px;display:block;margin-bottom:6px" aria-hidden="true"></i><span style="font-size:13px">พิมพ์ชื่อหรือ UID เพื่อค้นหา</span></div>
       </div>
       <div id="s2" style="display:none">
         <div class="confirm-card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-            <div class="avatar" id="c-av" style="width:44px;height:44px;font-size:17px;background:linear-gradient(135deg,#667EEA,#764BA2);color:#fff"></div>
+            <div class="avatar" id="c-av" style="width:44px;height:44px;font-size:17px;background:var(--accent);color:#fff"></div>
             <div style="flex:1">
-              <div style="font-size:15px;font-weight:700;color:#1E293B" id="c-name"></div>
-              <div style="font-size:11px;color:#64748B" id="c-uid"></div>
+              <div style="font-size:15px;font-weight:700;color:var(--text-primary)" id="c-name"></div>
+              <div style="font-size:11px;color:var(--text-secondary)" id="c-uid"></div>
             </div>
             <span class="badge" id="c-badge"></span>
           </div>
-          <div class="info-row"><span style="font-size:12px;color:#64748B">สาขา</span><span style="font-size:13px;font-weight:600;color:#1E293B" id="c-br"></span></div>
-          <div class="info-row"><span style="font-size:12px;color:#64748B">แผนก</span><span style="font-size:13px;font-weight:600;color:#1E293B" id="c-dp"></span></div>
-          <div class="info-row"><span style="font-size:12px;color:#64748B">ตำแหน่ง</span><span style="font-size:13px;font-weight:600;color:#1E293B" id="c-ps"></span></div>
-          <div class="info-row"><span style="font-size:12px;color:#64748B">ประเภท</span><span class="badge" id="c-et"></span></div>
+          <div class="info-row"><span style="font-size:12px;color:var(--text-secondary)">สาขา</span><span style="font-size:13px;font-weight:600;color:var(--text-primary)" id="c-br"></span></div>
+          <div class="info-row"><span style="font-size:12px;color:var(--text-secondary)">แผนก</span><span style="font-size:13px;font-weight:600;color:var(--text-primary)" id="c-dp"></span></div>
+          <div class="info-row"><span style="font-size:12px;color:var(--text-secondary)">ตำแหน่ง</span><span style="font-size:13px;font-weight:600;color:var(--text-primary)" id="c-ps"></span></div>
+          <div class="info-row"><span style="font-size:12px;color:var(--text-secondary)">ประเภท</span><span class="badge" id="c-et"></span></div>
         </div>
-        <div id="c-status-hint" style="font-size:11px;color:#94A3B8;text-align:center;margin-bottom:8px">⏳ กำลังเช็กสถานะวันนี้...</div>
+        <div id="c-status-hint" style="font-size:11px;color:var(--text-muted);text-align:center;margin-bottom:8px">⏳ กำลังเช็กสถานะวันนี้...</div>
         <div class="row2" style="margin-bottom:8px">
           <button class="btn btn-success-g btn-lg btn-block" id="btn-ci" onclick="doCI('Check-in')"><i class="ti ti-login-2" style="font-size:16px" aria-hidden="true"></i> Check-in</button>
           <button class="btn btn-danger-g btn-lg btn-block" id="btn-co" onclick="doCI('Check-out')"><i class="ti ti-logout-2" style="font-size:16px" aria-hidden="true"></i> Check-out</button>
@@ -289,11 +315,11 @@
         <div id="qph" style="text-align:center;color:#6B7280"><i class="ti ti-camera" style="font-size:36px;display:block;margin-bottom:6px" aria-hidden="true"></i><span style="font-size:12px">กดปุ่มด้านล่างเปิดกล้อง</span></div>
         <div id="qac" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center">
           <div style="width:160px;height:160px;position:relative">
-            <div style="position:absolute;top:0;left:0;width:20px;height:20px;border-top:2.5px solid #667EEA;border-left:2.5px solid #667EEA"></div>
-            <div style="position:absolute;top:0;right:0;width:20px;height:20px;border-top:2.5px solid #667EEA;border-right:2.5px solid #667EEA"></div>
-            <div style="position:absolute;bottom:0;left:0;width:20px;height:20px;border-bottom:2.5px solid #667EEA;border-left:2.5px solid #667EEA"></div>
-            <div style="position:absolute;bottom:0;right:0;width:20px;height:20px;border-bottom:2.5px solid #667EEA;border-right:2.5px solid #667EEA"></div>
-            <div id="sl" style="width:calc(100% - 8px);height:1.5px;background:linear-gradient(90deg,transparent,#667EEA,transparent);position:absolute;left:4px;animation:sc 2s ease-in-out infinite"></div>
+            <div style="position:absolute;top:0;left:0;width:20px;height:20px;border-top:2.5px solid var(--accent);border-left:2.5px solid var(--accent)"></div>
+            <div style="position:absolute;top:0;right:0;width:20px;height:20px;border-top:2.5px solid var(--accent);border-right:2.5px solid var(--accent)"></div>
+            <div style="position:absolute;bottom:0;left:0;width:20px;height:20px;border-bottom:2.5px solid var(--accent);border-left:2.5px solid var(--accent)"></div>
+            <div style="position:absolute;bottom:0;right:0;width:20px;height:20px;border-bottom:2.5px solid var(--accent);border-right:2.5px solid var(--accent)"></div>
+            <div id="sl" style="width:calc(100% - 8px);height:1.5px;background:linear-gradient(90deg,transparent,var(--accent),transparent);position:absolute;left:4px;animation:sc 2s ease-in-out infinite"></div>
           </div>
           <div style="position:absolute;bottom:10px;background:rgba(0,0,0,0.6);color:#fff;font-size:11px;padding:3px 10px;border-radius:20px" id="qst">กำลังสแกน...</div>
         </div>
@@ -311,7 +337,7 @@
     <button class="back-btn" onclick="go('home')" aria-label="กลับ"><i class="ti ti-arrow-left" style="font-size:15px" aria-hidden="true"></i></button>
     <span class="topbar-title">Dashboard</span>
     <button class="btn btn-sm" style="margin-left:auto" id="dash-refresh-btn" onclick="manualRefreshDash()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> Refresh</button>
-    <button class="btn btn-sm btn-primary" onclick="openM('m-pw')"><i class="ti ti-download" style="font-size:12px" aria-hidden="true"></i> Export</button>
+    <button class="btn btn-sm btn-primary" onclick="startExport()"><i class="ti ti-download" style="font-size:12px" aria-hidden="true"></i> Export</button>
   </div>
   <div class="dash-layout">
     <div class="dash-sidebar">
@@ -337,12 +363,12 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:14px">
-        <div style="flex:1;background:#fff;border:1px solid #E8EDF2;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between">
-          <div><div style="font-size:11px;color:#94A3B8;font-weight:600">สาขาที่เลือก</div><div style="font-size:20px;font-weight:700;color:#667EEA" id="d-br">0</div></div>
+        <div style="flex:1;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between">
+          <div><div style="font-size:11px;color:var(--text-muted);font-weight:600">สาขาที่มีกิจกรรม</div><div style="font-size:20px;font-weight:700;color:var(--accent)" id="d-br">0</div></div>
           <i class="ti ti-building-store" style="font-size:22px;color:#C7D2FE" aria-hidden="true"></i>
         </div>
-        <div style="flex:1;background:#fff;border:1px solid #E8EDF2;border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between">
-          <div><div style="font-size:11px;color:#94A3B8;font-weight:600">พนักงานรวมสาขา</div><div style="font-size:20px;font-weight:700;color:#9333EA" id="d-total">0</div></div>
+        <div style="flex:1;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between">
+          <div><div style="font-size:11px;color:var(--text-muted);font-weight:600">มาทำงานวันนี้ (คน)</div><div style="font-size:20px;font-weight:700;color:var(--purple-tint-text)" id="d-total">0</div><div id="d-total-sub" style="font-size:10px;color:var(--text-muted);margin-top:1px"></div></div>
           <i class="ti ti-users" style="font-size:22px;color:#E9D5FF" aria-hidden="true"></i>
         </div>
       </div>
@@ -351,22 +377,22 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
           <div style="display:flex;align-items:center;gap:8px">
             <button class="collapse-btn" id="trend-collapse-btn" type="button" onclick="toggleSection('trend')" aria-label="ย่อ/ขยาย"><i class="ti ti-chevron-down" style="font-size:15px" aria-hidden="true"></i></button>
-            <div style="font-size:13px;font-weight:700;color:#1E293B">แนวโน้มพนักงานที่ปฏิบัติงาน (รายชั่วโมง)</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-primary)">แนวโน้มพนักงานที่ปฏิบัติงาน (รายชั่วโมง)</div>
           </div>
-          <div style="display:flex;gap:4px;background:#F1F5F9;border-radius:8px;padding:3px">
+          <div style="display:flex;gap:4px;background:var(--surface-1);border-radius:8px;padding:3px">
             <button id="trend-mode-overview" class="trend-mode-btn active" type="button" onclick="setTrendMode('overview')">ภาพรวม</button>
             <button id="trend-mode-compare" class="trend-mode-btn" type="button" onclick="setTrendMode('compare')">เทียบสาขา</button>
           </div>
         </div>
 
         <div id="trend-section-body">
-          <div id="trend-legend-overview" style="display:flex;gap:10px;font-size:11px;color:#64748B;margin-bottom:8px">
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:50%;background:#667EEA;display:inline-block"></span>กำลังปฏิบัติงาน</span>
-            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:50%;background:#E88A05;display:inline-block"></span>Check-out สะสม</span>
+          <div id="trend-legend-overview" style="display:flex;gap:10px;font-size:11px;color:var(--text-secondary);margin-bottom:8px">
+            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>กำลังปฏิบัติงาน</span>
+            <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:50%;background:var(--orange-tint-text);display:inline-block"></span>Check-out สะสม</span>
           </div>
 
           <div id="trend-compare-picker" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
-          <div id="trend-compare-hint" style="display:none;font-size:11px;color:#94A3B8;text-align:center;padding:24px 0">เลือกสาขาที่จะเปรียบเทียบด้านบน (สูงสุด 3 สาขา)</div>
+          <div id="trend-compare-hint" style="display:none;font-size:11px;color:var(--text-muted);text-align:center;padding:24px 0">เลือกสาขาที่จะเปรียบเทียบด้านบน (สูงสุด 3 สาขา)</div>
 
           <div style="height:180px"><canvas id="trend-chart"></canvas></div>
         </div>
@@ -376,34 +402,34 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <div style="display:flex;align-items:center;gap:8px">
             <button class="collapse-btn" id="perf-collapse-btn" type="button" onclick="toggleSection('perf')" aria-label="ย่อ/ขยาย"><i class="ti ti-chevron-down" style="font-size:15px" aria-hidden="true"></i></button>
-            <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1E293B">
-              <i class="ti ti-chart-bar" style="color:#667EEA" aria-hidden="true"></i> Store Performance
+            <div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text-primary)">
+              <i class="ti ti-chart-bar" style="color:var(--accent)" aria-hidden="true"></i> Store Performance
             </div>
           </div>
-          <span style="font-size:10px;color:#94A3B8;background:#F8FAFC;padding:3px 9px;border-radius:8px">วันนี้</span>
+          <span style="font-size:10px;color:var(--text-muted);background:var(--surface-1);padding:3px 9px;border-radius:8px">วันนี้</span>
         </div>
 
         <div id="perf-section-body">
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
-            <div style="background:#F8FAFC;border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:#94A3B8;margin-bottom:3px">ชม.ทำงานเฉลี่ย/คน</div>
-              <div style="font-size:19px;font-weight:700;color:#1E293B" id="perf-avghrs">-</div>
+            <div style="background:var(--surface-1);border-radius:10px;padding:10px">
+              <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">ชม.ทำงานเฉลี่ย/คน</div>
+              <div style="font-size:19px;font-weight:700;color:var(--text-primary)" id="perf-avghrs">-</div>
             </div>
-            <div style="background:#F8FAFC;border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:#94A3B8;margin-bottom:3px">Check-in พีคสุด</div>
-              <div style="font-size:19px;font-weight:700;color:#1E293B" id="perf-peakin">-</div>
+            <div style="background:var(--surface-1);border-radius:10px;padding:10px">
+              <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">Check-in พีคสุด</div>
+              <div style="font-size:19px;font-weight:700;color:var(--text-primary)" id="perf-peakin">-</div>
             </div>
-            <div style="background:#F8FAFC;border-radius:10px;padding:10px">
-              <div style="font-size:10px;color:#94A3B8;margin-bottom:3px">ยังไม่ Check-out</div>
-              <div style="font-size:19px;font-weight:700;color:#D97706" id="perf-stillin">-</div>
+            <div style="background:var(--surface-1);border-radius:10px;padding:10px">
+              <div style="font-size:10px;color:var(--text-muted);margin-bottom:3px">ยังไม่ Check-out</div>
+              <div style="font-size:19px;font-weight:700;color:var(--amber-tint-text)" id="perf-stillin">-</div>
             </div>
           </div>
 
-          <div style="font-size:11px;font-weight:700;color:#1E293B;margin-bottom:8px">ชั่วโมงทำงานเฉลี่ยตามตำแหน่ง</div>
+          <div style="font-size:11px;font-weight:700;color:var(--text-primary);margin-bottom:8px">ชั่วโมงทำงานเฉลี่ยตามตำแหน่ง</div>
           <div id="perf-bars" style="display:flex;flex-direction:column;gap:8px;min-height:0"></div>
 
-          <div id="perf-stillin-list" style="border-top:1px dashed #E8EDF2;padding-top:10px;margin-top:12px;display:none">
-            <div style="font-size:11px;font-weight:700;color:#D97706;margin-bottom:6px"><i class="ti ti-alert-circle" style="font-size:12px" aria-hidden="true"></i> ยังไม่ Check-out แยกตามแผนก (เผื่อลืม)</div>
+          <div id="perf-stillin-list" style="border-top:1px dashed var(--border);padding-top:10px;margin-top:12px;display:none">
+            <div style="font-size:11px;font-weight:700;color:var(--amber-tint-text);margin-bottom:6px"><i class="ti ti-alert-circle" style="font-size:12px" aria-hidden="true"></i> ยังไม่ Check-out แยกตามแผนก (เผื่อลืม)</div>
             <div id="perf-stillin-items"></div>
           </div>
         </div>
@@ -413,9 +439,9 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <div style="display:flex;align-items:center;gap:8px">
             <button class="collapse-btn" id="grid-collapse-btn" type="button" onclick="toggleSection('grid')" aria-label="ย่อ/ขยาย"><i class="ti ti-chevron-down" style="font-size:15px" aria-hidden="true"></i></button>
-            <div style="font-size:13px;font-weight:700;color:#1E293B">รายละเอียดรายสาขา</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-primary)">รายละเอียดรายสาขา</div>
           </div>
-          <span style="font-size:10px;color:#94A3B8" id="grid-count-hint"></span>
+          <span style="font-size:10px;color:var(--text-muted)" id="grid-count-hint"></span>
         </div>
         <div id="grid-section-body">
           <div class="branch-grid" id="d-grid"></div>
@@ -456,7 +482,7 @@
 
     <div class="card" style="margin-bottom:14px" id="an-cross-branch-card">
       <div class="section-label" style="margin-top:0">เทียบตำแหน่งเดียวกันข้ามสาขา (ชม. เฉลี่ย วันนี้)</div>
-      <div id="an-cross-branch-hint" style="font-size:12px;color:#94A3B8;padding:10px 0;display:none">เลือก "ทุกสาขารวมกัน" ด้านบนเพื่อดูตารางเปรียบเทียบนี้</div>
+      <div id="an-cross-branch-hint" style="font-size:12px;color:var(--text-muted);padding:10px 0;display:none">เลือก "ทุกสาขารวมกัน" ด้านบนเพื่อดูตารางเปรียบเทียบนี้</div>
       <div style="overflow-x:auto" id="an-cross-branch-wrap">
         <table id="an-cross-branch-table" style="width:100%;border-collapse:collapse;font-size:12px"></table>
       </div>
@@ -473,7 +499,7 @@
     </div>
 
     <div class="card" id="an-alert-card" style="display:none;border-color:#FECACA;background:#FFF5F5">
-      <div class="section-label" style="margin-top:0;color:#DC2626">⚠️ สาขาที่ยังไม่มีคน Check-in วันนี้</div>
+      <div class="section-label" style="margin-top:0;color:var(--red-tint-text)">⚠️ สาขาที่ยังไม่มีคน Check-in วันนี้</div>
       <div id="an-alert-list" style="font-size:13px;color:#991B1B;line-height:1.8"></div>
     </div>
   </div>
@@ -487,7 +513,7 @@
   </div>
   <div class="wrap">
     <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
-      <div style="display:flex;gap:4px;background:#F1F5F9;border-radius:8px;padding:3px">
+      <div style="display:flex;gap:4px;background:var(--surface-1);border-radius:8px;padding:3px">
         <button id="hist-range-7" class="trend-mode-btn active" type="button" onclick="setHistoryRange(7)">7 วัน</button>
         <button id="hist-range-14" class="trend-mode-btn" type="button" onclick="setHistoryRange(14)">14 วัน</button>
         <button id="hist-range-30" class="trend-mode-btn" type="button" onclick="setHistoryRange(30)">30 วัน</button>
@@ -499,14 +525,14 @@
 
     <!-- เปรียบเทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว -->
     <div class="card" style="margin-bottom:14px;padding:14px">
-      <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:10px">เทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว</div>
-      <div id="hist-wow-loading" style="text-align:center;padding:10px 0;color:#94A3B8;font-size:12px">⏳ กำลังโหลด...</div>
+      <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:10px">เทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว</div>
+      <div id="hist-wow-loading" style="text-align:center;padding:10px 0;color:var(--text-muted);font-size:12px">⏳ กำลังโหลด...</div>
       <div id="hist-wow-body" style="display:none">
         <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px">
-          <span style="font-size:28px;font-weight:700;color:#1E293B" id="hist-wow-current">-</span>
+          <span style="font-size:28px;font-weight:700;color:var(--text-primary)" id="hist-wow-current">-</span>
           <span id="hist-wow-delta" style="font-size:13px;font-weight:700"></span>
         </div>
-        <div style="font-size:11px;color:#94A3B8">สัปดาห์ที่แล้ว: <span id="hist-wow-prev">-</span></div>
+        <div style="font-size:11px;color:var(--text-muted)">สัปดาห์ที่แล้ว: <span id="hist-wow-prev">-</span></div>
       </div>
     </div>
 
@@ -530,26 +556,26 @@
 
     <div class="card" style="margin-bottom:14px;padding:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
-        <div style="font-size:13px;font-weight:700;color:#1E293B">แนวโน้มอัตราเข้างานรายวัน</div>
-        <div style="display:flex;gap:4px;background:#F1F5F9;border-radius:8px;padding:3px">
+        <div style="font-size:13px;font-weight:700;color:var(--text-primary)">แนวโน้มอัตราเข้างานรายวัน</div>
+        <div style="display:flex;gap:4px;background:var(--surface-1);border-radius:8px;padding:3px">
           <button id="hist-mode-overview" class="trend-mode-btn active" type="button" onclick="setHistoryMode('overview')">ภาพรวม</button>
           <button id="hist-mode-compare" class="trend-mode-btn" type="button" onclick="setHistoryMode('compare')">เทียบสาขา</button>
         </div>
       </div>
       <div id="hist-compare-picker" style="display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
-      <div id="hist-loading" style="text-align:center;padding:40px 0;color:#94A3B8;font-size:12px;display:none">⏳ กำลังโหลดข้อมูล...</div>
-      <div id="hist-empty" style="text-align:center;padding:40px 0;color:#94A3B8;font-size:12px;display:none">ยังไม่มีข้อมูลย้อนหลังในช่วงนี้</div>
+      <div id="hist-loading" style="text-align:center;padding:40px 0;color:var(--text-muted);font-size:12px;display:none">⏳ กำลังโหลดข้อมูล...</div>
+      <div id="hist-empty" style="text-align:center;padding:40px 0;color:var(--text-muted);font-size:12px;display:none">ยังไม่มีข้อมูลย้อนหลังในช่วงนี้</div>
       <div style="height:220px"><canvas id="hist-chart"></canvas></div>
     </div>
 
     <!-- รูปแบบตามวันในสัปดาห์ -->
     <div class="card" style="margin-bottom:14px;padding:14px">
-      <div style="font-size:13px;font-weight:700;color:#1E293B;margin-bottom:2px">อัตราเข้างานเฉลี่ยตามวันในสัปดาห์</div>
-      <div style="font-size:11px;color:#94A3B8;margin-bottom:10px">เฉลี่ยจากข้อมูลช่วงที่เลือกด้านบน — ช่วยดูว่าวันไหนมีปัญหาเข้างานต่ำเป็นประจำ</div>
+      <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:2px">อัตราเข้างานเฉลี่ยตามวันในสัปดาห์</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">เฉลี่ยจากข้อมูลช่วงที่เลือกด้านบน — ช่วยดูว่าวันไหนมีปัญหาเข้างานต่ำเป็นประจำ</div>
       <div style="height:180px"><canvas id="hist-dow-chart"></canvas></div>
     </div>
 
-    <p style="font-size:11px;color:#94A3B8;text-align:center">คำนวณจากจำนวนคนที่ Check-in ไม่ซ้ำในแต่ละวัน เทียบกับพนักงานที่ลงทะเบียนไว้ (ของสาขาที่เลือก)</p>
+    <p style="font-size:11px;color:var(--text-muted);text-align:center">คำนวณจากจำนวนคนที่ Check-in ไม่ซ้ำในแต่ละวัน เทียบกับพนักงานที่ลงทะเบียนไว้ (ของสาขาที่เลือก) • วันที่ไม่มี Check-in เลย (วันหยุด/ยังไม่มีข้อมูล) จะไม่นับรวมในค่าเฉลี่ย</p>
   </div>
 </div>
 
@@ -595,22 +621,23 @@
     </div>
 
     <div id="staff-locked">
-      <div style="background:#fff;border:1.5px solid #E8EDF2;border-radius:14px;padding:20px;text-align:center">
-        <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#EEF2FF,#E0E7FF);display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
-          <i class="ti ti-lock" style="font-size:22px;color:#667EEA" aria-hidden="true"></i>
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:20px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:14px;background:var(--accent-tint-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 10px">
+          <i class="ti ti-lock" style="font-size:22px;color:var(--accent)" aria-hidden="true"></i>
         </div>
-        <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:#1E293B">รายชื่อพนักงาน</div>
-        <div style="font-size:12px;color:#64748B;margin-bottom:14px">กรอก password เพื่อดูและจัดการข้อมูล</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--text-primary)">รายชื่อพนักงาน</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">กรอก password เพื่อดูและจัดการข้อมูล</div>
         <button class="btn btn-primary" onclick="openM('m-staff-pw')"><i class="ti ti-shield-lock" style="font-size:13px" aria-hidden="true"></i> เข้าถึงข้อมูล</button>
       </div>
     </div>
 
     <div id="staff-unlocked" style="display:none">
+      <div style="text-align:right;margin-bottom:6px"><button class="btn btn-sm" onclick="lockStaff()"><i class="ti ti-lock" style="font-size:12px" aria-hidden="true"></i> ล็อกหน้ารายชื่อ</button></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px">
         <span class="section-label" style="margin:0">พนักงาน ค้นพบ (<span id="r-filtered-cnt">0</span> จากทั้งหมด <span id="r-cnt">0</span> คน)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <div style="position:relative">
-            <i class="ti ti-search" style="position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:12px;color:#94A3B8" aria-hidden="true"></i>
+            <i class="ti ti-search" style="position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text-muted)" aria-hidden="true"></i>
             <input id="sl-q" placeholder="ค้นหา..." style="width:110px;height:28px;font-size:12px;padding-left:24px" oninput="renderStaff()">
           </div>
           <select id="sl-br" style="width:95px;height:28px;font-size:11px" onchange="renderStaff()"><option value="">ทุกสาขา</option></select>
@@ -637,8 +664,83 @@ var DEPT_POSITIONS = {
   'Delivery': ['Supervisor','Admin','Delivery Planner','Lead Loader','Loader'],
   'Support': ['Supervisor','Admin']
 };
-var DC={'Fulfillment Manager':'#7C3AED','Section Manager':'#2563EB','Operation':'#667EEA','Delivery':'#DC2626','Support':'#D97706','Dry Food':'#059669','Non Food':'#9333EA','Fresh Food':'#0891B2','Admin Store':'#64748B'};
-var PW='O2O_2026';
+var DC={'Fulfillment Manager':'#7C3AED','Section Manager':'#2563EB','Operation':'var(--accent)','Delivery':'var(--red-tint-text)','Support':'var(--amber-tint-text)','Dry Food':'#059669','Non Food':'var(--purple-tint-text)','Fresh Food':'#0891B2','Admin Store':'var(--text-secondary)'};
+// ==================== v19: ตัวช่วยกลาง ====================
+var FORGOT_HOURS = 14;        // Check-in ค้างเกินกี่ชม. ถือว่า "ลืม Check-out" (ต้องตรงกับ Apps Script)
+var MAX_SHIFT_MIN = 16*60;    // กะที่ยาวเกินนี้ถือเป็นข้อมูลผิดปกติ ไม่เอามาเฉลี่ยชั่วโมงทำงาน
+var adminToken = null;        // token แอดมินจาก Apps Script — เก็บในหน่วยความจำเท่านั้น (รีเฟรชหน้าแล้วต้องใส่รหัสใหม่)
+var clockBase = null;         // เวลาไทยจาก server {ts, at} — ไม่เชื่อนาฬิกาของเครื่อง kiosk
+var staffError = false, staffFetchedAt = 0, staffInflight = null;
+var attRows = [], attLoaded = false, attFetchedAt = 0, attInflight = null;
+var ciBusy = false, pendingReq = {};
+
+// กัน XSS: ทุกข้อความที่มาจากผู้ใช้/ชีตต้องผ่านตัวนี้ก่อนต่อเข้า innerHTML
+function esc(v){
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function pad2(n){ return (n<10?'0':'')+n; }
+
+// fetch + timeout (AbortController) + ตรวจ HTTP status — overlay จะไม่ค้างตลอดไปถ้า Apps Script ไม่ตอบ
+function fetchJSON(url, opts, timeoutMs){
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 15000) : null;
+  opts = opts || {};
+  if (ctrl) opts.signal = ctrl.signal;
+  return fetch(url, opts).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }, function(err){
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+function apiGet(params){ return fetchJSON(SCRIPT_URL + '?' + params, null, 15000); }
+// POST แบบ text/plain (ไม่มี preflight) → อ่านผลตอบกลับจาก Apps Script ได้จริง ไม่ต้องใช้ no-cors
+function apiPost(payload){
+  return fetchJSON(SCRIPT_URL, { method:'POST', body: JSON.stringify(payload) }, 20000).then(function(res){
+    if (res && res.error === 'unauthorized'){ adminToken = null; lockStaffUI(); }
+    return res;
+  });
+}
+
+// ---- เวลา: ใช้เวลาไทยจาก server เป็นหลัก (ตกลงเป็น "นาทีนับจาก epoch" เพื่อเรียงลำดับ/ลบกันได้) ----
+function localWallTs(){
+  var d = new Date();
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/60000 + d.getHours()*60 + d.getMinutes();
+}
+function nowTs(){
+  if (clockBase) return clockBase.ts + Math.floor((Date.now() - clockBase.at)/60000);
+  return localWallTs();
+}
+function ymdFromTs(ts){
+  var d = new Date(ts*60000);
+  return d.getUTCFullYear()+'-'+pad2(d.getUTCMonth()+1)+'-'+pad2(d.getUTCDate());
+}
+function todayStr(){ return ymdFromTs(nowTs()); }
+function nowHour(){ return Math.floor((nowTs() % 1440)/60); }
+function thaiDate(ymd){
+  var p = String(ymd||'').split('-');
+  if (p.length < 3) return '';
+  return parseInt(p[2],10)+'/'+parseInt(p[1],10)+'/'+(parseInt(p[0],10)+543);
+}
+
+// แปลงแถวจาก Apps Script ให้เป็นรูปแบบเดียวกันทุกหน้า (จุดเดียว) — แถวที่อ่านวันที่/เวลาไม่ได้จะถูกทิ้ง
+function normalizeRow(r){
+  if (!r) return null;
+  var stRaw = String(r.status||'').trim().toLowerCase();
+  var rawTime = String(r.time||'');
+  var tm = rawTime.match(/(\d{1,2}):(\d{2})/);
+  var wd = parseToYMD(r.workDate) || parseToYMD(rawTime);
+  if (!wd || !tm) return null;
+  var time = pad2(parseInt(tm[1],10))+':'+tm[2];
+  return {
+    uid: String(r.uid||'').trim(), name: String(r.name||'').trim(), br: String(r.br||'').trim(),
+    dp: String(r.dp||'').trim(), ps: String(r.ps||'').trim(), et: String(r.et||'').trim(),
+    status: stRaw.indexOf('out') >= 0 ? 'Check-out' : 'Check-in',
+    time: time, workDate: wd, ts: toTimestamp(wd, time)
+  };
+}
 
 var logs=[]; var selSt=null; var camStr=null; var camTmr=null; var actBr=[]; var staffUnlocked=false;
 var todayAttendanceRaw=[]; var todayAttendanceLoaded=false;
@@ -648,23 +750,51 @@ var staff=[];
 var TL={Permanent:'ประจำ',Temporary:'สัญญาจ้าง',FindTemp:'พาร์ทไทม์'};
 var TC={Permanent:'b-perm',Temporary:'b-temp',FindTemp:'b-find'};
 
-function loadLocalLogs() {
-  var savedLogs = localStorage.getItem('seestaff_logs_v15');
-  if (savedLogs) logs = JSON.parse(savedLogs);
+// โหลดรายชื่อพนักงาน (แชร์ request เดียวกัน + แคชฝั่งหน้าเว็บ 20 วินาที) — ถ้าล้มเหลวจะตั้ง staffError ไม่ใช่แกล้งทำเป็น "ไม่มีพนักงาน"
+function loadStaff(force){
+  if (!force && staffLoaded && Date.now() - staffFetchedAt < 20000) return Promise.resolve(staff);
+  if (staffInflight && !force) return staffInflight;
+  staffError = false;
+  var p = apiGet('type=staff').then(function(data){
+    if (!Array.isArray(data)) throw new Error('bad response');
+    staff = data; staffLoaded = true; staffError = false; staffFetchedAt = Date.now();
+    return staff;
+  }).catch(function(){
+    staffError = true;
+    return staff; // ใช้รายการเดิมที่เคยโหลดได้ (ถ้ามี)
+  }).then(function(v){
+    if (staffInflight === p) staffInflight = null;
+    return v;
+  });
+  staffInflight = p;
+  return p;
+}
+function fetchStaffFromCloud(cb, force){
+  loadStaff(force).then(function(){ if (cb) cb(); });
 }
 
-function fetchStaffFromCloud(cb){
-  fetch(SCRIPT_URL + '?type=staff')
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      staff = data || [];
-      staffLoaded = true;
-      if (cb) cb();
-    })
-    .catch(function(){
-      staffLoaded = true;
-      if (cb) cb();
-    });
+// โหลด Check-in/out ของ "วันนี้ + เมื่อวาน" (normalize แล้ว) พร้อมซิงก์นาฬิกากับ server
+function loadAttendance(force){
+  if (!force && attLoaded && Date.now() - attFetchedAt < 8000) return Promise.resolve(attRows);
+  if (attInflight && !force) return attInflight;
+  var p = apiGet('type=today').then(function(res){
+    if (!res || !Array.isArray(res.rows)) throw new Error('bad response');
+    if (res.today && res.now){
+      var ts = toTimestamp(res.today, res.now);
+      if (!isNaN(ts)) clockBase = { ts: ts, at: Date.now() };
+    }
+    attRows = res.rows.map(normalizeRow).filter(Boolean);
+    attLoaded = true; attFetchedAt = Date.now();
+    return attRows;
+  }).then(function(v){
+    if (attInflight === p) attInflight = null;
+    return v;
+  }, function(err){
+    if (attInflight === p) attInflight = null;
+    throw err;
+  });
+  attInflight = p;
+  return p;
 }
 
 // 🔽 ย่อ/ขยายการ์ดบน Dashboard (Trend / Store Performance / รายละเอียดรายสาขา)
@@ -698,7 +828,7 @@ function go(id){
   if(id==='analysis'){ initAnalysisBranchSelect(); renderAnalysis(); }
   if(id==='history'){ initHistoryBranchSelect(); renderHistory(); }
   if(id==='reg'){ initReg(); fetchStaffFromCloud(function(){ if(staffUnlocked) renderStaff(); }); }
-  if(id==='scan'){ resetS(); fetchStaffFromCloud(); refreshLogsFromCloud(); }
+  if(id==='scan'){ resetS(); fetchStaffFromCloud(function(){ var i=document.getElementById('s-in'); if(i && i.value) doSearch(); }); refreshLogsFromCloud(); }
   if(id!=='scan') stopCam();
 }
 function openM(id){
@@ -777,6 +907,11 @@ function showQrConfirm(s){
   selSF(s.uid);
   document.getElementById('s-in').value=s.fn;
 }
+function retryStaff(){
+  var rs=document.getElementById('s-res');
+  if(rs) rs.innerHTML='<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">⏳ กำลังโหลดรายชื่อพนักงาน...</div>';
+  loadStaff(true).then(doSearch);
+}
 function doSearch(){
   var q=document.getElementById('s-in').value.trim().toLowerCase();
   var rs=document.getElementById('s-res'),em=document.getElementById('s-empty'),hn=document.getElementById('s-hint');
@@ -784,25 +919,29 @@ function doSearch(){
   hn.style.display='none';
   if(!staffLoaded){
     em.style.display='none';
-    rs.innerHTML='<div style="text-align:center;padding:14px;color:#94A3B8;font-size:13px">⏳ กำลังโหลดรายชื่อพนักงาน...</div>';
+    if(staffError){
+      rs.innerHTML='<div style="text-align:center;padding:14px;color:var(--amber-tint-text);font-size:13px">⚠️ โหลดรายชื่อพนักงานไม่สำเร็จ (เน็ตอาจหลุด)<br><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="retryStaff()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> ลองอีกครั้ง</button></div>';
+    } else {
+      rs.innerHTML='<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">⏳ กำลังโหลดรายชื่อพนักงาน...</div>';
+    }
     return;
   }
-  var found=staff.filter(function(s){return(s.fn+s.ln).toLowerCase().indexOf(q)>=0||(s.fn+' '+s.ln).toLowerCase().indexOf(q)>=0||s.uid.toLowerCase().indexOf(q)>=0});
+  var found=staff.filter(function(s){return(s.fn+s.ln).toLowerCase().indexOf(q)>=0||(s.fn+' '+s.ln).toLowerCase().indexOf(q)>=0||String(s.uid).toLowerCase().indexOf(q)>=0});
   if(!found.length){rs.innerHTML='';em.style.display='block';return;}
   em.style.display='none';
   rs.innerHTML=found.map(function(s){
-    return '<div class="search-item" onclick="selSF(\''+s.uid+'\')">'+
-      '<div class="avatar" style="width:38px;height:38px;font-size:15px;background:linear-gradient(135deg,#667EEA,#764BA2);color:#fff">'+s.fn[0].toUpperCase()+'</div>'+
-      '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:#1E293B">'+s.fn+' '+s.ln+'</div>'+
-      '<div style="font-size:11px;color:#64748B">'+s.br+' · '+s.dp+' · '+s.ps+'</div></div>'+
-      '<span class="badge '+TC[s.et]+'">'+TL[s.et]+'</span></div>';
+    return '<div class="search-item" data-act="sel" data-uid="'+esc(s.uid)+'">'+
+      '<div class="avatar" style="width:38px;height:38px;font-size:15px;background:var(--accent);color:#fff">'+esc(String(s.fn||'?').charAt(0).toUpperCase())+'</div>'+
+      '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--text-primary)">'+esc(s.fn)+' '+esc(s.ln)+'</div>'+
+      '<div style="font-size:11px;color:var(--text-secondary)">'+esc(s.br)+' · '+esc(s.dp)+' · '+esc(s.ps)+'</div></div>'+
+      '<span class="badge '+(TC[s.et]||'')+'">'+esc(TL[s.et]||s.et)+'</span></div>';
   }).join('');
 }
 function selSF(uid){
   var s=staff.find(function(x){return x.uid===uid});if(!s)return;
   selSt=s;
   document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='block';
-  document.getElementById('c-av').textContent=s.fn[0].toUpperCase();
+  document.getElementById('c-av').textContent=String(s.fn||'?').charAt(0).toUpperCase();
   document.getElementById('c-name').textContent=s.fn+' '+s.ln;
   document.getElementById('c-uid').textContent='UID: '+s.uid;
   document.getElementById('c-br').textContent=s.br;
@@ -817,62 +956,58 @@ function selSF(uid){
 // แล้วโชว์ปุ่มที่ทำได้จริงเท่านั้น (ถ้ายังไม่เช็คอิน จะซ่อนปุ่ม Check-out ไปเลย)
 // ✅ เช็คสถานะวันนี้แบบทันที ไม่ยิง fetch ใหม่ทุกครั้ง — ใช้ข้อมูลที่แคชไว้แล้วจาก refreshLogsFromCloud()
 // (เดิมยิง fetch รอบใหม่ทุกครั้งที่เลือกคน ทำให้หน้า Check-in/out ช้าลงอย่างเห็นได้ชัด นี่คือจุดที่ทำให้ระบบดูช้าลง)
+// ✅ ป้องกันการกด Check-out ก่อน Check-in: ดูเหตุการณ์ล่าสุดของคนนี้ (วันนี้+เมื่อวาน) แล้วโชว์เฉพาะปุ่มที่ทำได้จริง
+// - เปิดค้างไม่เกิน FORGOT_HOURS ชม. → โชว์ปุ่ม Check-out (รวมกะดึกที่เข้าเมื่อวาน)
+// - เปิดค้างเกินนั้น = ลืม Check-out → โชว์ปุ่ม Check-in เพื่อเริ่มรอบใหม่ (ไม่ติดค้างอยู่ที่ปุ่ม Check-out)
+// หมายเหตุ: ฝั่ง server ตรวจซ้ำอีกชั้น (Apps Script) หน้าจอนี้เป็นแค่ตัวช่วยให้กดถูก
 function checkTodayStatusAndSetButtons(uid){
   var ciBtn=document.getElementById('btn-ci'), coBtn=document.getElementById('btn-co'), hint=document.getElementById('c-status-hint');
-
+  function show(ci, co, color, text){
+    ciBtn.style.display = ci ? 'flex' : 'none';
+    coBtn.style.display = co ? 'flex' : 'none';
+    hint.style.display = 'block'; hint.style.color = color; hint.textContent = text;
+  }
   function applyStatus(){
-    var mine = todayAttendanceRaw.filter(function(r){ return String(r.uid||'').trim() === uid; });
-    mine.forEach(function(r){
-      var raw = String(r.time||'');
-      r._t = raw.indexOf(' ')>=0 ? raw.split(' ')[1] : raw;
-      r._out = String(r.status||'').toLowerCase().indexOf('out') >= 0;
-      r._ts = toTimestamp(r.workDate, r._t); // เรียงตามวัน+เวลาจริง กันสลับลำดับตอนข้อมูลข้ามวัน (กะดึก)
-    });
-    mine.sort(function(a,b){ return a._ts - b._ts; });
+    var mine = attRows.filter(function(r){ return r.uid === uid; }).sort(function(a,b){ return a.ts - b.ts; });
     var last = mine.length ? mine[mine.length-1] : null;
-
-    if (last && !last._out){
-      ciBtn.style.display='none'; coBtn.style.display='flex';
-      hint.style.display='block'; hint.style.color='#029664';
-      hint.textContent='✅ เช็คอินแล้วเมื่อ '+last._t+' — พร้อม Check-out';
+    var when = last ? (last.time + (last.workDate !== todayStr() ? ' ('+formatDateShort(last.workDate)+')' : '')) : '';
+    if (last && last.status === 'Check-in'){
+      if (nowTs() - last.ts > FORGOT_HOURS*60){
+        show(true, false, 'var(--amber-tint-text)', '⚠️ รอบที่เข้างาน '+when+' ไม่ได้ Check-out — เริ่มรอบใหม่ได้ที่นี่');
+      } else {
+        show(false, true, 'var(--green-tint-text)', '✅ เช็คอินแล้วเมื่อ '+when+' — พร้อม Check-out');
+      }
+    } else if (last){
+      show(true, false, 'var(--text-muted)', 'เช็คเอาท์ล่าสุดเมื่อ '+when+' — เข้างานรอบใหม่ได้ที่นี่');
     } else {
-      ciBtn.style.display='flex'; coBtn.style.display='none';
-      hint.style.display='block'; hint.style.color='#94A3B8';
-      hint.textContent = last ? ('เช็คเอาท์ล่าสุดเมื่อ '+last._t+' — เข้างานรอบใหม่ได้ที่นี่') : 'ยังไม่ได้ Check-in วันนี้';
+      show(true, false, 'var(--text-muted)', 'ยังไม่ได้ Check-in วันนี้');
     }
   }
 
-  if (todayAttendanceLoaded){
-    // มีข้อมูลแคชอยู่แล้ว → แสดงปุ่มได้ทันที ไม่ต้องรอเน็ตเลย
-    applyStatus();
+  if (attLoaded){
+    applyStatus(); // แสดงทันทีจากข้อมูลที่แคชไว้ ไม่ต้องรอเน็ต
+    if (Date.now() - attFetchedAt > 15000){ // kiosk เปิดทิ้งไว้นาน → ซิงก์ข้อมูลล่าสุดเงียบๆ แล้วอัปเดตปุ่ม
+      loadAttendance(true).then(function(){ if (selSt && selSt.uid === uid) applyStatus(); }).catch(function(){});
+    }
   } else {
-    // เผื่อกรณีเปิดหน้ามาเร็วมากจนข้อมูลยังโหลดไม่เสร็จ (ครั้งแรกสุดเท่านั้น) ค่อย fallback ไปรอโหลด
     ciBtn.style.display='none'; coBtn.style.display='none';
-    hint.style.display='block'; hint.textContent='⏳ กำลังเช็กสถานะวันนี้...';
-    fetch(SCRIPT_URL + '?type=attendance')
-      .then(function(r){ return r.json(); })
-      .then(function(data){
-        todayAttendanceRaw = data || [];
-        todayAttendanceLoaded = true;
-        applyStatus();
-      })
+    hint.style.display='block'; hint.style.color='var(--text-muted)'; hint.textContent='⏳ กำลังเช็กสถานะวันนี้...';
+    loadAttendance(true).then(function(){ if (selSt && selSt.uid === uid) applyStatus(); })
       .catch(function(){
         ciBtn.style.display='flex'; coBtn.style.display='flex';
-        hint.style.color='#D97706';
-        hint.textContent='⚠️ เช็กสถานะวันนี้ไม่ได้ กรุณาตรวจสอบก่อนกดว่าถูกสถานะ';
+        hint.style.color='var(--amber-tint-text)';
+        hint.textContent='⚠️ เช็กสถานะวันนี้ไม่ได้ กรุณาตรวจสอบก่อนกดว่าถูกสถานะ (ระบบจะตรวจซ้ำให้อีกชั้น)';
       });
   }
 }
 function doCI(status) { if (selSt) doCIDirect(selSt, status); }
 
-function todayStr(){
-  var d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-}
 
 function parseToYMD(v) {
   if (!v) return '';
   var str = String(v).trim();
+  var mIso = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:$|\s)/);
+  if (mIso) return mIso[1] + '-' + String(parseInt(mIso[2],10)).padStart(2,'0') + '-' + String(parseInt(mIso[3],10)).padStart(2,'0');
   var mThai = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (mThai) {
     var d = parseInt(mThai[1], 10);
@@ -883,48 +1018,69 @@ function parseToYMD(v) {
   }
   var dt = new Date(str);
   if (!isNaN(dt.getTime())) {
-    var y = dt.getFullYear();
-    var m = dt.getMonth() + 1;
+    var y2 = dt.getFullYear();
+    var m2 = dt.getMonth() + 1;
     var day = dt.getDate();
-    return y + '-' + String(m).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    return y2 + '-' + String(m2).padStart(2,'0') + '-' + String(day).padStart(2,'0');
   }
   return '';
 }
 
-function doCIDirect(s,status){
+// กันกดซ้ำตอนเน็ตหลุด: ใช้ reqId เดิมสำหรับ "คนเดิม+สถานะเดิม" ภายใน 2 นาที → server คืนผลเดิม ไม่บันทึกซ้ำ
+function reqIdFor(key){
+  var now = Date.now(), p = pendingReq[key];
+  if (p && now - p.at < 120000) return p.id;
+  p = { id: now.toString(36) + Math.random().toString(36).slice(2,8), at: now };
+  pendingReq[key] = p;
+  return p.id;
+}
+function ciErrorText(res){
+  var e = res && res.error;
+  if (e === 'already_in') return 'ระบบพบว่า Check-in ไว้แล้วและยังไม่ได้ Check-out\nไม่ต้องกดซ้ำครับ';
+  if (e === 'not_in') return 'ยังไม่มีรายการ Check-in ที่เปิดอยู่ จึง Check-out ไม่ได้\nกรุณา Check-in ก่อนครับ';
+  if (e === 'unknown_staff') return 'ไม่พบพนักงานคนนี้ในระบบ (อาจถูกนำออกแล้ว)\nกรุณารีเฟรชหน้านี้แล้วลองใหม่ หรือแจ้งแอดมินครับ';
+  if (e === 'busy') return 'ระบบกำลังรับคำสั่งจำนวนมาก กรุณากดอีกครั้งในอีกสักครู่ครับ';
+  return 'บันทึกไม่สำเร็จ' + (e ? ' (' + e + ')' : '') + '\nกรุณาลองใหม่อีกครั้งครับ';
+}
+
+function doCIDirect(s, status){
+  if (ciBusy) return;
+  ciBusy = true;
   var overlay = document.getElementById('loading-overlay');
-  if(overlay) overlay.style.display = 'flex';
+  if (overlay) overlay.style.display = 'flex';
+  var key = s.uid + '|' + status;
 
-  var now=new Date();var t=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-  var workDateStr = todayStr();
-
-  var payload = {
-    uid: s.uid, name: s.fn+' '+s.ln, br: s.br, dp: s.dp, ps: s.ps, et: s.et,
-    status: status, calendarTime: now.toLocaleString('th-TH'), workDate: workDateStr
-  };
-
-  fetch(SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  }).then(function() {
-    if(overlay) overlay.style.display = 'none';
-    logs.unshift({name:s.fn+' '+s.ln,br:s.br,dp:s.dp,ps:s.ps,status:status,time:t,date:todayStr()});
-    if(logs.length>500) logs=logs.slice(0,500);
+  // เวลา/วันที่/ชื่อ/สาขา server เป็นคนกำหนดเอง (ไม่เชื่อนาฬิกาเครื่อง) ส่งไปแค่ UID กับสถานะ
+  apiPost({ action:'checkin', uid:s.uid, status:status, reqId:reqIdFor(key) }).then(function(res){
+    if (overlay) overlay.style.display = 'none';
+    ciBusy = false;
+    if (!res || !res.ok){
+      alert(ciErrorText(res));
+      if (res && (res.error === 'already_in' || res.error === 'not_in')){
+        refreshLogsFromCloud().then(function(){ if (selSt && selSt.uid === s.uid) checkTodayStatusAndSetButtons(s.uid); });
+      }
+      return;
+    }
+    delete pendingReq[key];
+    var t = res.time || '';
+    var wd = res.workDate || todayStr();
+    attRows.push({ uid:s.uid, name:s.fn+' '+s.ln, br:s.br, dp:s.dp, ps:s.ps, et:s.et, status:status, time:t, workDate:wd, ts:toTimestamp(wd, t) });
+    logs.unshift({ name:s.fn+' '+s.ln, br:s.br, dp:s.dp, ps:s.ps, status:status, time:t, date:wd });
+    if (logs.length > 500) logs = logs.slice(0, 500);
     renderLogsUI();
     setTimeout(refreshLogsFromCloud, 900);
-    var isIn=status==='Check-in';
-    document.getElementById('r-icon').textContent=isIn?'✅':'👋';
-    document.getElementById('r-status').textContent=status;
-    document.getElementById('r-status').style.color=isIn?'#029664':'#DC2626';
-    document.getElementById('r-name').textContent=s.fn+' '+s.ln;
-    document.getElementById('r-info').textContent=s.br+' · '+s.dp+' · '+s.ps;
-    document.getElementById('r-time').textContent='⏰ '+t+'   📅 '+now.toLocaleDateString('th-TH');
-    openM('m-result');setTimeout(resetS,200);
-  }).catch(function() {
-    if(overlay) overlay.style.display = 'none';
-    alert('บันทึกออนไลน์ล้มเหลว กรุณาเช็กอินเทอร์เน็ตหรือสิทธิ์เว็บแอปครับ');
+    var isIn = status === 'Check-in';
+    document.getElementById('r-icon').textContent = isIn ? '✅' : '👋';
+    document.getElementById('r-status').textContent = status;
+    document.getElementById('r-status').style.color = isIn ? 'var(--green-tint-text)' : 'var(--red-tint-text)';
+    document.getElementById('r-name').textContent = s.fn + ' ' + s.ln;
+    document.getElementById('r-info').textContent = s.br + ' · ' + s.dp + ' · ' + s.ps;
+    document.getElementById('r-time').textContent = '⏰ ' + t + '   📅 ' + thaiDate(wd);
+    openM('m-result'); setTimeout(resetS, 200);
+  }).catch(function(){
+    if (overlay) overlay.style.display = 'none';
+    ciBusy = false;
+    alert('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ (เน็ตหลุดหรือช้าเกินไป)\nไม่ทราบว่าบันทึกแล้วหรือยัง — กดปุ่มเดิมซ้ำได้เลย ระบบจะไม่บันทึกซ้ำให้ครับ');
   });
 }
 function resetS(){
@@ -935,31 +1091,18 @@ function resetS(){
 }
 function renderLogsUI(){
   var el=document.getElementById('s-logs');if(!el)return;
-  if(!logs.length){el.innerHTML='<div style="text-align:center;padding:14px;color:#94A3B8;font-size:13px">ยังไม่มีบันทึก</div>';return;}
+  if(!logs.length){el.innerHTML='<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">ยังไม่มีบันทึก</div>';return;}
   el.innerHTML=logs.slice(0,6).map(function(l){
-    return '<div class="log-item"><div><div style="font-size:13px;font-weight:600;color:#1E293B">'+l.name+'</div><div style="font-size:11px;color:#94A3B8">'+l.br+' · '+l.dp+'</div></div><div style="text-align:right"><span class="badge '+(l.status==='Check-in'?'b-in':'b-out')+'">'+l.status+'</span><div style="font-size:11px;color:#94A3B8;margin-top:2px">'+l.time+'</div></div></div>';
+    return '<div class="log-item"><div><div style="font-size:13px;font-weight:600;color:var(--text-primary)">'+esc(l.name)+'</div><div style="font-size:11px;color:var(--text-muted)">'+esc(l.br)+' · '+esc(l.dp)+'</div></div><div style="text-align:right"><span class="badge '+(l.status==='Check-in'?'b-in':'b-out')+'">'+esc(l.status)+'</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px">'+esc(l.time)+'</div></div></div>';
   }).join('');
 }
 function refreshLogsFromCloud(){
   var el=document.getElementById('s-logs');
-  if(el && !logs.length) el.innerHTML='<div style="text-align:center;padding:14px;color:#94A3B8;font-size:13px">⏳ กำลังโหลดบันทึกล่าสุด...</div>';
-  fetch(SCRIPT_URL + '?type=attendance')
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      // เก็บข้อมูลดิบทั้งหมดของวันนี้ไว้ใช้เช็คสถานะ Check-in/out แบบไม่ต้องยิง fetch ซ้ำ (เร็วขึ้นมาก)
-      todayAttendanceRaw = data || [];
-      todayAttendanceLoaded = true;
-
-      var arr=(data||[]).slice(-30).reverse();
-      logs = arr.map(function(r){
-        var stRaw=String(r.status||'').toLowerCase();
-        var rawTime=String(r.time||'');
-        return {
-          name:r.name, br:r.br, dp:r.dp,
-          status:(stRaw.indexOf('out')>=0?'Check-out':'Check-in'),
-          time:(rawTime.indexOf(' ')>=0?rawTime.split(' ')[1]:rawTime),
-          date:r.workDate
-        };
+  if(el && !logs.length) el.innerHTML='<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">⏳ กำลังโหลดบันทึกล่าสุด...</div>';
+  return loadAttendance(true)
+    .then(function(rows){
+      logs = rows.slice(-30).reverse().map(function(r){
+        return { name:r.name, br:r.br, dp:r.dp, ps:r.ps, status:r.status, time:r.time, date:r.workDate };
       });
       renderLogsUI();
     })
@@ -985,12 +1128,13 @@ function timeToMinutes(t){
   return (parseInt(p[0],10)||0)*60 + (parseInt(p[1],10)||0);
 }
 
-// รวม workDate + เวลา ให้เป็นตัวเลขเรียงลำดับได้ข้ามวัน (ใช้เทียบก่อน-หลังของเหตุการณ์ที่อาจข้ามเที่ยงคืน เช่น กะดึก)
+// รวม workDate + เวลา เป็น "นาทีนับจาก epoch" ตามปฏิทินจริง (Date.UTC) เรียงลำดับ/ลบกันได้ข้ามวัน ข้ามเดือน ข้ามปี
+// (สูตรเดิม y*372+m*31+d ทำให้ 30 พ.ย. 22:00 → 1 ธ.ค. 06:00 ได้ 32 ชม. แทนที่จะเป็น 8 ชม.)
 function toTimestamp(workDate, timeStr){
-  var mins = timeToMinutes(timeStr);
   var p = String(workDate||'').split('-');
-  var y=parseInt(p[0],10)||0, m=parseInt(p[1],10)||0, d=parseInt(p[2],10)||0;
-  return (y*372 + m*31 + d)*1440 + mins; // ตัวเลขคร่าวๆ แค่ต้องเรียงลำดับถูก ไม่ต้องตรงปฏิทินจริง
+  var y = parseInt(p[0],10), m = parseInt(p[1],10), d = parseInt(p[2],10);
+  if (!y || !m || !d) return NaN;
+  return Date.UTC(y, m-1, d)/60000 + timeToMinutes(timeStr);
 }
 
 // 🌙 จับคู่ Check-in ↔ Check-out ต่อคนแบบเรียงเวลาจริง (ไม่ใช่แค่กรอง "workDate = วันนี้" ตรงๆ)
@@ -1027,15 +1171,19 @@ function buildSessionsFromWindow(rows){
   return sessions;
 }
 
+// กราฟรายชั่วโมง 00:00–23:00 ของ "วันนี้": ช่วงที่ยังมาไม่ถึง (หลังชั่วโมงปัจจุบัน) เป็น null ไม่ลากเส้นต่อ
+// คนที่ยังไม่ Check-out จะไม่ถูกนับว่า "ยังอยู่" ไปถึงอนาคต
 function buildHourlyPresence(sessions){
   var hours = [];
-  for (var h=4; h<=23; h++){ hours.push(String(h).padStart(2,'0')+':00'); }
+  for (var h=0; h<=23; h++){ hours.push(pad2(h)+':00'); }
   var todayYMD = todayStr();
+  var curH = nowHour();
   var todayCheckouts = sessions.filter(function(s){ return s.checkOut && s.checkOut.workDate===todayYMD; });
 
   var present=[], out=[];
-  hours.forEach(function(h){
-    var bucketTs = toTimestamp(todayYMD, h);
+  hours.forEach(function(hl, h){
+    if (h > curH){ present.push(null); out.push(null); return; }
+    var bucketTs = toTimestamp(todayYMD, hl);
     var presentCount = sessions.filter(function(s){
       return s.checkIn.ts <= bucketTs && (!s.checkOut || s.checkOut.ts > bucketTs);
     }).length;
@@ -1059,8 +1207,8 @@ function renderTrendChart(rows){
     data:{
       labels: d.hours,
       datasets:[
-        {label:'กำลังปฏิบัติงาน', data:d.present, borderColor:'#667EEA', backgroundColor:'rgba(102,126,234,0.08)', tension:0.35, fill:true, pointRadius:0, borderWidth:2},
-        {label:'Check-out สะสม', data:d.out, borderColor:'#E88A05', backgroundColor:'rgba(232,138,5,0.06)', tension:0.35, fill:true, pointRadius:0, borderWidth:2}
+        {label:'กำลังปฏิบัติงาน', data:d.present, borderColor:'#6D5FE0', backgroundColor:'rgba(109,95,224,0.08)', tension:0.35, fill:true, pointRadius:0, borderWidth:2},
+        {label:'Check-out สะสม', data:d.out, borderColor:'#9A4A1D', backgroundColor:'rgba(154,74,29,0.06)', tension:0.35, fill:true, pointRadius:0, borderWidth:2}
       ]
     },
     options:{
@@ -1107,12 +1255,12 @@ function renderCompareChips(){
     var active = compareBranches.indexOf(b) >= 0;
     var brCode = b.split(' ')[0];
     return '<span onclick="toggleCompareBranch(\''+b+'\')" style="cursor:pointer;font-size:10px;padding:4px 9px;border-radius:20px;font-weight:600;user-select:none;'+
-      (active ? 'background:#EEF2FF;color:#667EEA;' : 'background:#F1F5F9;color:#94A3B8;') +
+      (active ? 'background:#EEF2FF;color:var(--accent);' : 'background:var(--surface-1);color:var(--text-muted);') +
       '">'+(active?'✓ ':'')+brCode+'</span>';
   }).join('');
 }
 
-var compareColors = ['#667EEA','#029664','#E88A05','#9333EA','#DC2626'];
+var compareColors = ['#6D5FE0','#0F6E56','#9A4A1D','#7C3AED','#A32D2D'];
 
 // วาดกราฟเทียบสาขา: เส้น "กำลังปฏิบัติงาน" ของแต่ละสาขาที่เลือก คนละสี
 function renderCompareChart(){
@@ -1129,8 +1277,7 @@ function renderCompareChart(){
   canvas.style.display='block';
   if(hint) hint.style.display='none';
 
-  var hours = [];
-  for (var h=4; h<=23; h++){ hours.push(String(h).padStart(2,'0')+':00'); }
+  var hours = buildHourlyPresence([]).hours;
 
   var datasets = compareBranches.map(function(b, idx){
     var sessionsForBr = lastDashSessions.filter(function(s){ return s.br === b; });
@@ -1173,6 +1320,7 @@ function renderTrendFromCache(){
 // + list คนที่เช็คอินแล้วแต่ยังไม่เช็คเอาท์ (กันลืม)
 function computeStorePerformance(sessions){
   var todayYMD = todayStr();
+  var nowT = nowTs();
   var durations = [];
   var stillIn = [];
   var ciHours = [];
@@ -1182,13 +1330,16 @@ function computeStorePerformance(sessions){
       ciHours.push(parseInt(String(s.checkIn.time).split(':')[0],10)||0);
     }
     if (s.checkOut){
-      // นับชั่วโมงทำงานเฉลี่ย "วันนี้" เฉพาะเซสชันที่เริ่ม Check-in วันนี้เท่านั้น (ตามที่ตกลงกันไว้ ไม่ดึงกะดึกเมื่อวานมาปนตัวเลขวันนี้)
-      if (s.checkIn.workDate === todayYMD && s.checkOut.ts > s.checkIn.ts){
-        durations.push({ps:(s.ps||'ไม่ระบุ'), mins: s.checkOut.ts - s.checkIn.ts});
+      // นับชั่วโมงทำงานเฉลี่ย "วันนี้" เฉพาะเซสชันที่เริ่ม Check-in วันนี้ และไม่ยาวผิดปกติ (กันกรณีลืม Check-out แล้วมา Check-out ข้ามวัน)
+      var mins = s.checkOut.ts - s.checkIn.ts;
+      if (s.checkIn.workDate === todayYMD && mins > 0 && mins <= MAX_SHIFT_MIN){
+        durations.push({ps:(s.ps||'ไม่ระบุ'), mins: mins});
       }
     } else {
-      // เซสชันที่ยังเปิดอยู่ (ยังไม่ Check-out) โชว์ทั้งหมด ไม่ว่าจะเริ่มวันนี้หรือเป็นกะดึกที่เริ่มเมื่อวานแล้วยังทำงานอยู่
-      stillIn.push({name:s.name, br:s.br, dp:s.dp, ps:s.ps, time:s.checkIn.time, crossDay: s.checkIn.workDate !== todayYMD});
+      // เซสชันที่ยังเปิดอยู่: แยก 3 แบบ — ปกติ / กะดึกที่เข้าเมื่อวาน / ลืม Check-out (เปิดค้างเกิน FORGOT_HOURS ชม.)
+      var age = nowT - s.checkIn.ts;
+      var kind = age > FORGOT_HOURS*60 ? 'forgot' : (s.checkIn.workDate !== todayYMD ? 'night' : 'normal');
+      stillIn.push({name:s.name, br:s.br, dp:s.dp, ps:s.ps, time:s.checkIn.time, kind:kind});
     }
   });
 
@@ -1239,14 +1390,14 @@ function renderStorePerformance(rows){
   var maxHrs = perf.posAvg.length ? perf.posAvg[0].avgHrs : 1;
   var barsEl = document.getElementById('perf-bars');
   if (!perf.posAvg.length){
-    barsEl.innerHTML='<div style="font-size:11px;color:#94A3B8;text-align:center;padding:10px">ยังไม่มีคู่ Check-in/Check-out ที่ครบสมบูรณ์วันนี้</div>';
+    barsEl.innerHTML='<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:10px">ยังไม่มีคู่ Check-in/Check-out ที่ครบสมบูรณ์วันนี้</div>';
   } else {
     barsEl.innerHTML = perf.posAvg.map(function(p){
       var pct = Math.max(6, Math.round((p.avgHrs/maxHrs)*100));
       return '<div>'+
         '<div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px">'+
-        '<span style="color:#64748B">'+p.ps+'</span><span style="color:#1E293B;font-weight:700">'+p.avgHrs.toFixed(1)+' ชม.</span></div>'+
-        '<div style="background:#F1F5F9;border-radius:4px;height:7px;overflow:hidden"><div style="background:#667EEA;height:100%;width:'+pct+'%;border-radius:4px"></div></div></div>';
+        '<span style="color:var(--text-secondary)">'+esc(p.ps)+'</span><span style="color:var(--text-primary);font-weight:700">'+p.avgHrs.toFixed(1)+' ชม.</span></div>'+
+        '<div style="background:var(--surface-1);border-radius:4px;height:7px;overflow:hidden"><div style="background:var(--accent);height:100%;width:'+pct+'%;border-radius:4px"></div></div></div>';
     }).join('');
   }
 
@@ -1254,27 +1405,30 @@ function renderStorePerformance(rows){
   var items = document.getElementById('perf-stillin-items');
   if (perf.stillIn.length){
     wrap.style.display='block';
-    // รวมยอดตามแผนก (+สาขา ถ้ามีหลายสาขาปนกัน) ไม่แสดงชื่อรายบุคคล เพื่อไม่ให้ขัดกับ PDPA
-    // แยกนับกะดึกที่ยังไม่ Check-out (เริ่มเมื่อวาน) ออกจากคนที่ลืม Check-out วันนี้ตามปกติ ให้อ่านแล้วไม่งง
+    // รวมยอดตามแผนก (+สาขา) ไม่แสดงชื่อรายบุคคล เพื่อไม่ให้ขัดกับ PDPA
+    // แยกเป็น: ปกติ / กะดึกที่เข้าเมื่อวาน / ลืม Check-out (เปิดค้างเกิน FORGOT_HOURS ชม.) ให้ผู้อ่านรู้ว่าอันไหนต้องตามแก้
     var byDept = {};
     perf.stillIn.forEach(function(s){
       var key = s.br.split(' ')[0] + ' · ' + (s.dp || 'ไม่ระบุแผนก');
-      if (!byDept[key]) byDept[key] = {normal:0, crossDay:0};
-      if (s.crossDay) byDept[key].crossDay++; else byDept[key].normal++;
+      if (!byDept[key]) byDept[key] = {normal:0, night:0, forgot:0};
+      byDept[key][s.kind]++;
     });
     var deptKeys = Object.keys(byDept).sort(function(a,b){
-      var totalA = byDept[a].normal+byDept[a].crossDay, totalB = byDept[b].normal+byDept[b].crossDay;
-      return totalB-totalA;
+      var A = byDept[a], B = byDept[b];
+      // ลืม Check-out ขึ้นก่อน แล้วค่อยเรียงตามจำนวนรวม
+      if (B.forgot !== A.forgot) return B.forgot - A.forgot;
+      return (B.normal+B.night+B.forgot) - (A.normal+A.night+A.forgot);
     });
 
     function rowHtml(k){
       var d = byDept[k];
       var parts = [];
-      if (d.normal) parts.push(d.normal+' คน');
-      if (d.crossDay) parts.push(d.crossDay+' คน (กะดึกเมื่อวาน)');
-      return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 0;border-bottom:1px dashed #F1F5F9">'+
-        '<span style="color:#1E293B">'+k+'</span>'+
-        '<span style="color:#D97706;font-weight:600">'+parts.join(' + ')+'</span></div>';
+      if (d.normal) parts.push('<span style="color:var(--amber-tint-text)">'+d.normal+' คน</span>');
+      if (d.night) parts.push('<span style="color:var(--amber-tint-text)">'+d.night+' คน (กะดึกเมื่อวาน)</span>');
+      if (d.forgot) parts.push('<span style="color:var(--red-tint-text)">'+d.forgot+' คน (ลืม Check-out)</span>');
+      return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:5px 0;border-bottom:1px dashed var(--surface-1)">'+
+        '<span style="color:var(--text-primary)">'+esc(k)+'</span>'+
+        '<span style="font-weight:600">'+parts.join(' + ')+'</span></div>';
     }
 
     var VISIBLE_LIMIT = 5;
@@ -1305,137 +1459,136 @@ function manualRefreshDash(){
 
 function renderDash(){
   var grid=document.getElementById('d-grid');
-  grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:#667EEA;font-size:13px">⏳ กำลังดึงข้อมูลล่าสุดจาก Google Sheets...</div>';
+  grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--accent);font-size:13px">⏳ กำลังดึงข้อมูลล่าสุดจาก Google Sheets...</div>';
 
-  // ⚡ ยิง fetch พนักงาน + attendance พร้อมกัน (ขนาน) แทนที่จะรอ staff เสร็จก่อนค่อยเริ่ม attendance
-  // ช่วยให้ Dashboard โหลดเร็วขึ้นประมาณครึ่งหนึ่งของเวลาเดิม โดยเฉพาะตอนเน็ตช้า/ใช้งานพร้อมกันหลายสาขา
-  Promise.all([
-    fetch(SCRIPT_URL + '?type=attendance').then(function(r){ return r.json(); }),
-    new Promise(function(resolve){ fetchStaffFromCloud(function(){ resolve(staff); }); })
-  ])
-    .then(function(results){
-      var data = results[0];
-      var cloudLogs = [];
-      var windowRows = []; // ใช้ทำ session pairing รองรับกะดึกข้ามเที่ยงคืน (วันนี้ + เมื่อวาน)
+  // ⚡ ยิง attendance + รายชื่อพนักงานพร้อมกัน (ขนาน)
+  Promise.all([ loadAttendance(true), loadStaff(true) ])
+    .then(function(){
       var targetYMD = todayStr();
-
-      if (data && data.length) {
-        for (var i = 0; i < data.length; i++) {
-          var row = data[i];
-          if (!row) continue;
-
-          var ymdWork = parseToYMD(row.workDate);
-          var ymdTime = parseToYMD(row.time);
-          var rowYMD = ymdWork || ymdTime;
-
-          var stRaw = String(row.status || '').trim().toLowerCase();
-          var statusVal = (stRaw.indexOf('out') >= 0) ? 'Check-out' : 'Check-in';
-          var rawTime = String(row.time || '');
-          var timeStr = rawTime.indexOf(' ') >= 0 ? rawTime.split(' ')[1] : rawTime;
-
-          var normalized = {
-            uid: String(row.uid || '').trim(),
-            name: String(row.name || '').trim(),
-            br: String(row.br || '').trim(),
-            dp: String(row.dp || '').trim(),
-            ps: String(row.ps || '').trim(),
-            et: String(row.et || '').trim(),
-            status: statusVal,
-            time: timeStr,
-            workDate: rowYMD
-          };
-
-          windowRows.push(normalized); // Apps Script ส่งมาแค่วันนี้+เมื่อวานอยู่แล้ว เก็บไว้ทำ session ทั้งชุด
-          if (rowYMD === targetYMD) cloudLogs.push(normalized); // ใช้กับตัวเลขหลัก/การ์ดสาขา/Export (วันนี้ล้วนๆ ตามที่ตกลงกัน)
-        }
-      }
+      var windowRows = attRows; // วันนี้ + เมื่อวาน (normalize แล้ว) ใช้ทำ session pairing รองรับกะดึกข้ามเที่ยงคืน
+      var cloudLogs = windowRows.filter(function(r){ return r.workDate === targetYMD; }); // ตัวเลขหลัก/การ์ดสาขา/Export = วันนี้ล้วนๆ
 
       lastDashCloudLogs = cloudLogs;
-      lastDashSessions = buildSessionsFromWindow(windowRows); // 🌙 รองรับกะดึก: จับคู่ Check-in/Check-out ข้ามวันให้ถูกต้อง
+      lastDashSessions = buildSessionsFromWindow(windowRows);
 
       renderTrendFromCache();
       var chartSessions = actBr.length ? lastDashSessions.filter(function(s){ return actBr.indexOf(s.br) >= 0; }) : lastDashSessions;
       renderStorePerformance(chartSessions);
 
       var branches = actBr.length ? actBr : BR;
-      var tIn = 0, tOut = 0;
+      var staffKnown = staffLoaded; // ถ้าโหลดทะเบียนไม่ได้เลย จะไม่แกล้งโชว์ "0 คน" แต่แจ้งตรงๆ
+
+      // ทะเบียนพนักงานต่อสาขา (รวมแยกตามประเภท) — ตัวหารของอัตราเข้างาน
+      var staffByUid = {}, regByBranch = {}, permByBranch = {};
+      staff.forEach(function(s){
+        staffByUid[s.uid] = s;
+        regByBranch[s.br] = (regByBranch[s.br]||0) + 1;
+        if (s.et === 'Permanent') permByBranch[s.br] = (permByBranch[s.br]||0) + 1;
+      });
+
+      var tIn = 0, tOut = 0, activeBranches = 0, regTotal = 0;
       var allUniqueUids = {};
       grid.innerHTML = '';
-
-      // จำนวนพนักงานที่ลงทะเบียนต่อสาขา (ใช้คำนวณ "อัตราเข้างาน" จริง เทียบกับพนักงานทั้งหมด ไม่ใช่แค่เทียบ check-in กับ check-out)
-      var totalByBranch = {};
-      staff.forEach(function(s){ totalByBranch[s.br] = (totalByBranch[s.br]||0) + 1; });
 
       branches.forEach(function(b){
         var bl = cloudLogs.filter(function(l){ return l.br === b; });
         var bIn = bl.filter(function(l){ return l.status === 'Check-in'; }).length;
         var bOut = bl.filter(function(l){ return l.status === 'Check-out'; }).length;
         tIn += bIn; tOut += bOut;
+        var quiet = (bIn + bOut === 0);
+        if (!quiet) activeBranches++;
 
-        // นับ "จำนวนคนที่มาทำงานวันนี้" จากคนที่มี Check-in ของวันนี้เป็นหลัก (ไม่นับซ้ำ)
-        // ส่วนคนที่ Check-out ข้ามวัน (เข้างานเมื่อวาน แต่เพิ่งออกวันนี้) จะไม่ปนเข้าไปในตัวเลขนี้ แต่แยกโชว์ต่างหากด้านล่าง
+        // จำนวนคนที่มาทำงานวันนี้ = คนที่มี Check-in วันนี้ (ไม่นับซ้ำ)
         var bUniqueSet = {};
         bl.forEach(function(l){ if(l.status==='Check-in'){ bUniqueSet[l.uid]=true; allUniqueUids[l.uid]=true; } });
-        var bUniqueCount = Object.keys(bUniqueSet).length;
+        var uids = Object.keys(bUniqueSet);
+        var bUniqueCount = uids.length;
 
+        // คนที่ Check-out ข้ามวัน (เข้างานเมื่อวาน เพิ่งออกวันนี้) แยกโชว์ต่างหาก ไม่ปนในตัวเลข "มาแล้ว"
         var bCrossDayOut = {};
         bl.forEach(function(l){ if(l.status==='Check-out' && !bUniqueSet[l.uid]) bCrossDayOut[l.uid]=true; });
         var bCrossDayCount = Object.keys(bCrossDayOut).length;
 
-        if (bIn + bOut === 0 && actBr.indexOf(b) < 0) return;
+        // นับเฉพาะคนที่อยู่ในทะเบียนสาขานี้เป็นตัวตั้ง → อัตราเข้างานไม่มีทางเกิน 100% (คนที่ถูกลบ/ย้ายสาขา แยกโชว์เป็น "นอกทะเบียน")
+        var totalReg = regByBranch[b] || 0;
+        var permTotal = permByBranch[b] || 0;
+        var otherTotal = totalReg - permTotal;
+        regTotal += totalReg;
+        var regPresent = 0, permPresent = 0, otherPresent = 0, notReg = 0;
+        uids.forEach(function(u){
+          var st = staffByUid[u];
+          if (st && st.br === b){
+            regPresent++;
+            if (st.et === 'Permanent') permPresent++; else otherPresent++;
+          } else notReg++;
+        });
 
+        // แผนก: ตามลำดับ DEPTS ก่อน แล้วตามด้วยแผนกอื่นที่พบจริงในข้อมูล (เช่น กรอกเอง) — จะไม่หายจากรายละเอียดสาขา
+        var dpSeen = {};
+        bl.forEach(function(l){ dpSeen[l.dp || 'ไม่ระบุแผนก'] = true; });
+        var dpKeys = DEPTS.filter(function(d){ return dpSeen[d]; })
+          .concat(Object.keys(dpSeen).filter(function(d){ return DEPTS.indexOf(d) < 0; }).sort());
         var dh = '';
-        DEPTS.forEach(function(dp){
-          var dl = bl.filter(function(l){ return l.dp === dp; });
-          if (!dl.length) return;
+        dpKeys.forEach(function(dp){
+          var dl = bl.filter(function(l){ return (l.dp || 'ไม่ระบุแผนก') === dp; });
           var dI = dl.filter(function(l){ return l.status === 'Check-in'; }).length;
           var dO = dl.filter(function(l){ return l.status === 'Check-out'; }).length;
-          var colorCode = DC[dp] || '#667EEA';
-          dh += '<div class="dept-row"><span style="color:'+colorCode+';font-weight:600;font-size:11px">'+dp+'</span><span style="font-size:11px"><span style="color:#029664;font-weight:600">'+dI+' in</span><span style="color:#CBD5E1;margin:0 3px">/</span><span style="color:#E88A05;font-weight:600">'+dO+' out</span></span></div>';
+          var colorCode = DC[dp] || 'var(--accent)';
+          dh += '<div class="dept-row"><span style="color:'+colorCode+';font-weight:600;font-size:11px">'+esc(dp)+'</span><span style="font-size:11px"><span style="color:var(--green-tint-text);font-weight:600">'+dI+' in</span><span style="color:var(--border-strong);margin:0 3px">/</span><span style="color:var(--orange-tint-text);font-weight:600">'+dO+' out</span></span></div>';
         });
 
         var brName = b.replace(/^ST\d+\s/,'');
         var brCode = b.split(' ')[0];
-        var totalReg = totalByBranch[b] || 0;
-        var attendText = totalReg > 0
-          ? ('มาแล้ว '+bUniqueCount+'/'+totalReg+' คน • อัตราเข้างาน '+Math.round((bUniqueCount/totalReg)*100)+'%')
-          : ('มาแล้ว '+bUniqueCount+' คน • ยังไม่มีข้อมูลพนักงานลงทะเบียนสาขานี้');
-        if (bCrossDayCount > 0) {
-          attendText += ' • +'+bCrossDayCount+' คน Check-out ข้ามวัน (เข้างานเมื่อวาน)';
+        var lines = [];
+        if (quiet && staffKnown && totalReg > 0) lines.push('<span style="color:var(--amber-tint-text);font-weight:600">⚠️ ยังไม่มีใคร Check-in วันนี้ (ทะเบียน '+totalReg+' คน)</span>');
+        else lines.push('มาแล้ว '+bUniqueCount+' คน'+(staffKnown && totalReg>0 ? (' • ตามทะเบียน '+regPresent+'/'+totalReg+' ('+Math.round((regPresent/totalReg)*100)+'%)') : ''));
+        if (!staffKnown){
+          lines.push('⚠️ โหลดทะเบียนพนักงานไม่ได้ จึงยังไม่คำนวณอัตราเข้างาน');
+        } else if (totalReg === 0){
+          lines.push('ยังไม่มีพนักงานลงทะเบียนสาขานี้');
+        } else if (!quiet || bUniqueCount > 0){
+          if (permTotal > 0) lines.push('ประจำ '+permPresent+'/'+permTotal+' ('+Math.round((permPresent/permTotal)*100)+'%)'+(otherTotal>0 ? ' • ไม่ประจำ '+otherPresent+'/'+otherTotal : ''));
+          else if (otherTotal > 0) lines.push('ไม่ประจำ '+otherPresent+'/'+otherTotal);
         }
+        if (staffKnown && notReg > 0) lines.push('+'+notReg+' คน ไม่อยู่ในทะเบียนสาขานี้');
+        if (bCrossDayCount > 0) lines.push('+'+bCrossDayCount+' คน Check-out ข้ามวัน (เข้างานเมื่อวาน)');
+
         var card = document.createElement('div');
         card.className = 'br-card';
+        if (quiet) card.style.opacity = '0.75';
         card.onclick = function(){
           var dl = card.querySelector('.dept-list');
           dl.classList.toggle('show');
           card.classList.toggle('open');
         };
         card.innerHTML =
-          '<div class="br-name">'+brName+'</div>'+
-          '<div class="br-code">'+brCode+'</div>'+
+          '<div class="br-name">'+esc(brName)+'</div>'+
+          '<div class="br-code">'+esc(brCode)+'</div>'+
           '<div class="br-nums">'+
-          '<div class="br-num"><div class="br-num-val" style="color:#029664">'+bIn+'</div><div class="br-num-lbl">Check-in</div></div>'+
-          '<div class="br-num"><div class="br-num-val" style="color:#E88A05">'+bOut+'</div><div class="br-num-lbl">Check-out</div></div>'+
+          '<div class="br-num"><div class="br-num-val" style="color:var(--green-tint-text)">'+bIn+'</div><div class="br-num-lbl">Check-in</div></div>'+
+          '<div class="br-num"><div class="br-num-val" style="color:var(--orange-tint-text)">'+bOut+'</div><div class="br-num-lbl">Check-out</div></div>'+
           '</div>'+
-          '<div class="br-attend" style="font-size:10px;color:#64748B">'+attendText+'</div>'+
-          '<div style="font-size:10px;color:#94A3B8;text-align:center;margin-bottom:2px"><i class="ti ti-chevron-down" style="font-size:11px"></i> กดดูรายแผนก</div>'+
+          '<div class="br-attend" style="font-size:10px;color:var(--text-secondary)">'+lines.join('<br>')+'</div>'+
+          (dh ? '<div style="font-size:10px;color:var(--text-muted);text-align:center;margin-bottom:2px"><i class="ti ti-chevron-down" style="font-size:11px"></i> กดดูรายแผนก</div>' : '')+
           '<div class="dept-list">'+dh+'</div>';
         grid.appendChild(card);
       });
 
       document.getElementById('d-in').textContent = tIn;
       document.getElementById('d-out').textContent = tOut;
-      document.getElementById('d-br').textContent = branches.length;
+      document.getElementById('d-br').textContent = activeBranches + '/' + branches.length;
       document.getElementById('d-total').textContent = Object.keys(allUniqueUids).length;
+      var subEl = document.getElementById('d-total-sub');
+      if (subEl) subEl.textContent = staffKnown ? ('จากทะเบียน '+regTotal+' คน') : 'ไม่ทราบจำนวนในทะเบียน';
       var gridHint = document.getElementById('grid-count-hint');
       if (gridHint) gridHint.textContent = branches.length + ' สาขา';
 
-      if (tIn + tOut === 0 && grid.innerHTML === '') {
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px 16px;color:#94A3B8;background:#fff;border:1.5px dashed #E2E8F0;border-radius:14px"><i class="ti ti-clipboard-data" style="font-size:36px;display:block;margin-bottom:10px;color:#CBD5E1"></i><div style="font-size:14px;font-weight:600;color:#64748B;margin-bottom:4px">ยังไม่มีข้อมูลวันนี้</div><div style="font-size:12px">เมื่อพนักงาน Check-in แล้ว ข้อมูลจะแสดงที่นี่</div></div>';
+      if (tIn + tOut === 0) {
+        grid.insertAdjacentHTML('afterbegin', '<div style="grid-column:1/-1;text-align:center;padding:20px 16px;color:var(--text-muted);background:#fff;border:1.5px dashed var(--border-strong);border-radius:14px"><i class="ti ti-clipboard-data" style="font-size:30px;display:block;margin-bottom:8px;color:var(--border-strong)"></i><div style="font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">ยังไม่มีข้อมูลวันนี้</div><div style="font-size:12px">เมื่อพนักงาน Check-in แล้ว ข้อมูลจะแสดงที่นี่</div></div>');
       }
     })
-    .catch(err => {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px 16px;color:#94A3B8;background:#fff;border:1.5px dashed #E2E8F0;border-radius:14px"><i class="ti ti-cloud-off" style="font-size:36px;display:block;margin-bottom:10px;color:#CBD5E1" aria-hidden="true"></i><div style="font-size:14px;font-weight:600;color:#64748B;margin-bottom:4px">ยังโหลดข้อมูลไม่ได้ในตอนนี้</div><div style="font-size:12px;margin-bottom:12px">เดี๋ยวลองใหม่ให้อีกครั้งนะครับ</div><button class="btn btn-sm btn-primary" onclick="renderDash()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> ลองอีกครั้ง</button></div>';
+    .catch(function(err){
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px 16px;color:var(--text-muted);background:#fff;border:1.5px dashed var(--border-strong);border-radius:14px"><i class="ti ti-cloud-off" style="font-size:36px;display:block;margin-bottom:10px;color:var(--border-strong)" aria-hidden="true"></i><div style="font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">ยังโหลดข้อมูลไม่ได้ในตอนนี้</div><div style="font-size:12px;margin-bottom:12px">เดี๋ยวลองใหม่ให้อีกครั้งนะครับ</div><button class="btn btn-sm btn-primary" onclick="renderDash()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> ลองอีกครั้ง</button></div>';
     });
 }
 
@@ -1464,7 +1617,7 @@ function renderCrossBranchTable(sessions){
   var branchesWithData = {};
   sessions.forEach(function(s){
     if (s.checkIn.workDate !== todayYMD) return;
-    if (!s.checkOut || s.checkOut.ts <= s.checkIn.ts) return;
+    if (!s.checkOut || s.checkOut.ts <= s.checkIn.ts || s.checkOut.ts - s.checkIn.ts > MAX_SHIFT_MIN) return;
     var ps = s.ps || 'ไม่ระบุ';
     var hrs = (s.checkOut.ts - s.checkIn.ts)/60;
     if (!matrix[ps]) matrix[ps] = {};
@@ -1478,21 +1631,21 @@ function renderCrossBranchTable(sessions){
   var positions = Object.keys(matrix);
 
   if (!positions.length || !branchCols.length){
-    tableEl.innerHTML = '<tr><td style="padding:14px;color:#94A3B8;text-align:center">ยังไม่มีคู่ Check-in/Check-out ที่ครบของวันนี้ในสาขาไหนเลย</td></tr>';
+    tableEl.innerHTML = '<tr><td style="padding:14px;color:var(--text-muted);text-align:center">ยังไม่มีคู่ Check-in/Check-out ที่ครบของวันนี้ในสาขาไหนเลย</td></tr>';
     return;
   }
 
-  var thead = '<tr><th style="text-align:left;padding:6px 8px;color:#94A3B8;font-weight:600;border-bottom:1px solid #E8EDF2;position:sticky;left:0;background:#fff">ตำแหน่ง</th>' +
-    branchCols.map(function(b){ return '<th style="text-align:center;padding:6px 8px;color:#94A3B8;font-weight:600;border-bottom:1px solid #E8EDF2;white-space:nowrap">'+b.split(' ')[0]+'</th>'; }).join('') + '</tr>';
+  var thead = '<tr><th style="text-align:left;padding:6px 8px;color:var(--text-muted);font-weight:600;border-bottom:1px solid var(--border);position:sticky;left:0;background:#fff">ตำแหน่ง</th>' +
+    branchCols.map(function(b){ return '<th style="text-align:center;padding:6px 8px;color:var(--text-muted);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap">'+b.split(' ')[0]+'</th>'; }).join('') + '</tr>';
 
   var rows = positions.map(function(ps){
     var cells = branchCols.map(function(b){
       var cell = matrix[ps][b];
-      if (!cell) return '<td style="text-align:center;padding:6px 8px;color:#CBD5E1;border-bottom:1px dashed #F1F5F9">-</td>';
+      if (!cell) return '<td style="text-align:center;padding:6px 8px;color:var(--border-strong);border-bottom:1px dashed var(--surface-1)">-</td>';
       var avg = cell.total/cell.count;
-      return '<td style="text-align:center;padding:6px 8px;color:#1E293B;font-weight:600;border-bottom:1px dashed #F1F5F9">'+avg.toFixed(1)+'</td>';
+      return '<td style="text-align:center;padding:6px 8px;color:var(--text-primary);font-weight:600;border-bottom:1px dashed var(--surface-1)">'+avg.toFixed(1)+'</td>';
     }).join('');
-    return '<tr><td style="padding:6px 8px;color:#1E293B;font-weight:600;border-bottom:1px dashed #F1F5F9;position:sticky;left:0;background:#fff;white-space:nowrap">'+ps+'</td>'+cells+'</tr>';
+    return '<tr><td style="padding:6px 8px;color:var(--text-primary);font-weight:600;border-bottom:1px dashed var(--surface-1);position:sticky;left:0;background:#fff;white-space:nowrap">'+esc(ps)+'</td>'+cells+'</tr>';
   }).join('');
 
   tableEl.innerHTML = thead + rows;
@@ -1503,7 +1656,7 @@ function computeWorkHoursByPosition(sessions){
   var byPos = {}; var allHours=[];
   sessions.forEach(function(s){
     if (s.checkIn.workDate !== todayYMD) return;
-    if (!s.checkOut || s.checkOut.ts <= s.checkIn.ts) return;
+    if (!s.checkOut || s.checkOut.ts <= s.checkIn.ts || s.checkOut.ts - s.checkIn.ts > MAX_SHIFT_MIN) return;
     var hrs = (s.checkOut.ts - s.checkIn.ts)/60;
     var ps = s.ps || 'ไม่ระบุ';
     if(!byPos[ps]) byPos[ps] = {total:0, count:0};
@@ -1519,12 +1672,16 @@ function computeWorkHoursByPosition(sessions){
 
 function computeBranchAttendance(rows, staffList, branchList){
   var list = branchList || BR;
+  // นับเฉพาะคนที่อยู่ในทะเบียนสาขานั้นจริง → อัตราไม่เกิน 100% (คนที่ถูกลบ/ย้ายสาขาแต่ยังมี Check-in ค้างอยู่ไม่ถูกนับ)
+  var staffByUid = {};
+  staffList.forEach(function(s){ staffByUid[s.uid] = s; });
   var checkedInByBranch = {};
   rows.forEach(function(r){
-    if(r.status==='Check-in'){
-      checkedInByBranch[r.br] = checkedInByBranch[r.br] || {};
-      checkedInByBranch[r.br][r.uid] = true;
-    }
+    if(r.status!=='Check-in') return;
+    var st = staffByUid[r.uid];
+    if(!st || st.br !== r.br) return;
+    checkedInByBranch[r.br] = checkedInByBranch[r.br] || {};
+    checkedInByBranch[r.br][r.uid] = true;
   });
   var totalByBranch = {};
   staffList.forEach(function(s){ totalByBranch[s.br] = (totalByBranch[s.br]||0)+1; });
@@ -1538,17 +1695,18 @@ function computeBranchAttendance(rows, staffList, branchList){
 }
 
 function computeTypeBreakdown(rows, staffList){
-  // นับจำนวนคนที่ Check-in วันนี้ (ไม่ซ้ำคน) แยกตามประเภทพนักงาน เทียบกับพนักงานทั้งหมดที่ลงทะเบียนไว้ในประเภทนั้น
+  // นับจำนวนคนที่ Check-in วันนี้ (ไม่ซ้ำคน) แยกตามประเภทพนักงานในทะเบียน เทียบกับพนักงานทั้งหมดที่ลงทะเบียนไว้ในประเภทนั้น
   var totalByType = {};
-  staffList.forEach(function(s){ totalByType[s.et] = (totalByType[s.et]||0)+1; });
+  var staffByUid = {};
+  staffList.forEach(function(s){ totalByType[s.et] = (totalByType[s.et]||0)+1; staffByUid[s.uid] = s; });
 
   var checkedInSet = {};
   rows.forEach(function(r){
-    if (r.status === 'Check-in'){
-      var key = r.et || 'ไม่ระบุ';
-      checkedInSet[key] = checkedInSet[key] || {};
-      checkedInSet[key][r.uid] = true;
-    }
+    if (r.status !== 'Check-in') return;
+    var st = staffByUid[r.uid];
+    if (!st) return;
+    checkedInSet[st.et] = checkedInSet[st.et] || {};
+    checkedInSet[st.et][r.uid] = true;
   });
 
   var types = ['Permanent','Temporary','FindTemp'];
@@ -1587,30 +1745,14 @@ function onAnalysisBranchChange(){
 }
 
 function renderAnalysis(){
-  document.getElementById('an-position-list').innerHTML = '<div style="text-align:center;padding:14px;color:#94A3B8;font-size:13px">⏳ กำลังโหลดข้อมูล...</div>';
+  document.getElementById('an-position-list').innerHTML = '<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">⏳ กำลังโหลดข้อมูล...</div>';
   document.getElementById('an-branch-list').innerHTML='';
   document.getElementById('an-alert-card').style.display='none';
 
-  Promise.all([
-    fetch(SCRIPT_URL + '?type=attendance').then(function(r){return r.json();}),
-    new Promise(function(resolve){ fetchStaffFromCloud(function(){ resolve(staff); }); })
-  ]).then(function(results){
-    var rawRows = results[0] || [];
-    var staffList = results[1] || [];
+  Promise.all([ loadAttendance(true), loadStaff(true) ]).then(function(){
+    var staffList = staff;
     var todayYMD = todayStr();
-
-    // Apps Script ส่งมา "วันนี้ + เมื่อวาน" (รองรับกะดึกข้ามเที่ยงคืน) — normalize ให้มี workDate ที่ใช้ได้แน่นอนก่อน
-    var windowRows = rawRows.map(function(r){
-      var stRaw = String(r.status||'').toLowerCase();
-      var rawTime = String(r.time||'');
-      var wd = parseToYMD(r.workDate) || parseToYMD(r.time);
-      return {
-        uid:r.uid, name:r.name, br:r.br, dp:r.dp, ps:r.ps, et:r.et,
-        status: stRaw.indexOf('out')>=0 ? 'Check-out':'Check-in',
-        time: rawTime.indexOf(' ')>=0 ? rawTime.split(' ')[1] : rawTime,
-        workDate: wd
-      };
-    });
+    var windowRows = attRows; // วันนี้ + เมื่อวาน (normalize แล้ว) รองรับกะดึกข้ามเที่ยงคืน
 
     // ✅ Filter by Store: ถ้าเลือกสาขาไว้ กรองเฉพาะสาขานั้นก่อนคำนวณทุกอย่างด้านล่าง
     var scopedWindowRows = analysisBranch ? windowRows.filter(function(r){ return r.br === analysisBranch; }) : windowRows;
@@ -1625,17 +1767,17 @@ function renderAnalysis(){
 
     var posEl = document.getElementById('an-position-list');
     if(!wh.list.length){
-      posEl.innerHTML='<div style="text-align:center;padding:14px;color:#94A3B8;font-size:13px">ยังไม่มีคู่ Check-in/Check-out ที่ครบของวันนี้</div>';
+      posEl.innerHTML='<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">ยังไม่มีคู่ Check-in/Check-out ที่ครบของวันนี้</div>';
     } else {
       var maxAvg = Math.max.apply(null, wh.list.map(function(x){return x.avg;}));
       posEl.innerHTML = wh.list.map(function(p){
         var pct = maxAvg>0 ? Math.round((p.avg/maxAvg)*100) : 0;
         return '<div style="margin-bottom:10px">'+
           '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">'+
-          '<span style="font-weight:600;color:#1E293B">'+p.ps+'</span>'+
-          '<span style="color:#64748B">'+p.avg.toFixed(1)+' ชม. เฉลี่ย ('+p.count+' คน)</span></div>'+
-          '<div style="background:#F1F5F9;border-radius:20px;height:8px;overflow:hidden">'+
-          '<div style="width:'+pct+'%;height:100%;background:linear-gradient(135deg,#667EEA,#764BA2);border-radius:20px"></div></div></div>';
+          '<span style="font-weight:600;color:var(--text-primary)">'+esc(p.ps)+'</span>'+
+          '<span style="color:var(--text-secondary)">'+p.avg.toFixed(1)+' ชม. เฉลี่ย ('+p.count+' คน)</span></div>'+
+          '<div style="background:var(--surface-1);border-radius:20px;height:8px;overflow:hidden">'+
+          '<div style="width:'+pct+'%;height:100%;background:var(--accent);border-radius:20px"></div></div></div>';
       }).join('');
     }
 
@@ -1649,37 +1791,39 @@ function renderAnalysis(){
     var ba = computeBranchAttendance(todayRows, scopedStaff, branchesToShow);
     var brEl = document.getElementById('an-branch-list');
     brEl.innerHTML = ba.map(function(b){
-      var barColor = b.rate>=70 ? '#029664' : (b.rate>=40 ? '#E88A05' : '#DC2626');
+      var barColor = b.rate>=70 ? 'var(--green-tint-text)' : (b.rate>=40 ? 'var(--orange-tint-text)' : 'var(--red-tint-text)');
       var brName = b.br.replace(/^ST\d+\s/,'');
       return '<div style="margin-bottom:10px">'+
         '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">'+
-        '<span style="font-weight:600;color:#1E293B">'+brName+'</span>'+
-        '<span style="color:#64748B">'+b.checkedIn+'/'+b.total+' คน • '+b.rate+'%</span></div>'+
-        '<div style="background:#F1F5F9;border-radius:20px;height:8px;overflow:hidden">'+
+        '<span style="font-weight:600;color:var(--text-primary)">'+brName+'</span>'+
+        '<span style="color:var(--text-secondary)">'+b.checkedIn+'/'+b.total+' คน • '+b.rate+'%</span></div>'+
+        '<div style="background:var(--surface-1);border-radius:20px;height:8px;overflow:hidden">'+
         '<div style="width:'+b.rate+'%;height:100%;background:'+barColor+';border-radius:20px"></div></div></div>';
     }).join('');
 
-    var zeroBranches = ba.filter(function(b){ return b.checkedIn===0 && b.total>0; });
-    if(zeroBranches.length){
+    var alertLines = [];
+    if(!staffLoaded) alertLines.push('⚠️ โหลดทะเบียนพนักงานไม่สำเร็จ ตัวเลข x/y และอัตราเข้างานด้านล่างจึงยังไม่ถูกต้อง กรุณากดรีเฟรชหน้านี้');
+    ba.filter(function(b){ return b.checkedIn===0 && b.total>0; }).forEach(function(b){
+      alertLines.push('• '+esc(b.br)+' (มีพนักงานลงทะเบียน '+b.total+' คน แต่ยังไม่มีใคร Check-in)');
+    });
+    if(alertLines.length){
       document.getElementById('an-alert-card').style.display='block';
-      document.getElementById('an-alert-list').innerHTML = zeroBranches.map(function(b){
-        return '• '+b.br+' (มีพนักงานลงทะเบียน '+b.total+' คน แต่ยังไม่มีใคร Check-in)';
-      }).join('<br>');
+      document.getElementById('an-alert-list').innerHTML = alertLines.join('<br>');
     }
 
     var tb = computeTypeBreakdown(todayRows, scopedStaff);
-    var typeColors = {Permanent:'#667EEA', Temporary:'#D97706', FindTemp:'#9333EA'};
+    var typeColors = {Permanent:'var(--accent)', Temporary:'var(--amber-tint-text)', FindTemp:'var(--purple-tint-text)'};
     document.getElementById('an-type-list').innerHTML = tb.map(function(t){
       var pct = t.total>0 ? Math.round((t.checkedIn/t.total)*100) : 0;
       return '<div style="margin-bottom:10px">'+
         '<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px">'+
-        '<span style="font-weight:600;color:#1E293B">'+t.label+'</span>'+
-        '<span style="color:#64748B">'+t.checkedIn+'/'+t.total+' คน'+(t.total>0?(' • '+pct+'%'):'')+'</span></div>'+
-        '<div style="background:#F1F5F9;border-radius:20px;height:8px;overflow:hidden">'+
-        '<div style="width:'+pct+'%;height:100%;background:'+(typeColors[t.type]||'#667EEA')+';border-radius:20px"></div></div></div>';
+        '<span style="font-weight:600;color:var(--text-primary)">'+t.label+'</span>'+
+        '<span style="color:var(--text-secondary)">'+t.checkedIn+'/'+t.total+' คน'+(t.total>0?(' • '+pct+'%'):'')+'</span></div>'+
+        '<div style="background:var(--surface-1);border-radius:20px;height:8px;overflow:hidden">'+
+        '<div style="width:'+pct+'%;height:100%;background:'+(typeColors[t.type]||'var(--accent)')+';border-radius:20px"></div></div></div>';
     }).join('');
   }).catch(function(){
-    document.getElementById('an-position-list').innerHTML = '<div style="text-align:center;padding:24px 16px;color:#94A3B8"><i class="ti ti-cloud-off" style="font-size:32px;display:block;margin-bottom:8px;color:#CBD5E1" aria-hidden="true"></i><div style="font-size:13px;font-weight:600;color:#64748B;margin-bottom:4px">ยังโหลดข้อมูลไม่ได้ในตอนนี้</div><div style="font-size:12px;margin-bottom:10px">เดี๋ยวลองใหม่ให้อีกครั้งนะครับ</div><button class="btn btn-sm btn-primary" onclick="renderAnalysis()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> ลองอีกครั้ง</button></div>';
+    document.getElementById('an-position-list').innerHTML = '<div style="text-align:center;padding:24px 16px;color:var(--text-muted)"><i class="ti ti-cloud-off" style="font-size:32px;display:block;margin-bottom:8px;color:var(--border-strong)" aria-hidden="true"></i><div style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">ยังโหลดข้อมูลไม่ได้ในตอนนี้</div><div style="font-size:12px;margin-bottom:10px">เดี๋ยวลองใหม่ให้อีกครั้งนะครับ</div><button class="btn btn-sm btn-primary" onclick="renderAnalysis()"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> ลองอีกครั้ง</button></div>';
   });
 }
 
@@ -1744,7 +1888,7 @@ function renderHistCompareChips(){
     var active = historyCompareBranches.indexOf(b) >= 0;
     var brCode = b.split(' ')[0];
     return '<span onclick="toggleHistCompareBranch(\''+b+'\')" style="cursor:pointer;font-size:10px;padding:4px 9px;border-radius:20px;font-weight:600;user-select:none;'+
-      (active ? 'background:#EEF2FF;color:#667EEA;' : 'background:#F1F5F9;color:#94A3B8;') +
+      (active ? 'background:#EEF2FF;color:var(--accent);' : 'background:var(--surface-1);color:var(--text-muted);') +
       '">'+(active?'✓ ':'')+brCode+'</span>';
   }).join('');
 }
@@ -1756,12 +1900,14 @@ function formatDateShort(ymd){
   return parseInt(p[2],10) + ' ' + (months[mi]||p[1]);
 }
 
+// สร้างรายการวันที่ย้อนหลัง (นับจาก "วันนี้ตามเวลาไทยของ server") ด้วยปฏิทินจริง ไม่เพี้ยนตาม timezone ของเครื่อง
 function buildDateRange(days){
+  var p = todayStr().split('-');
+  var base = Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
   var dates = [];
-  var now = new Date();
   for (var i = days - 1; i >= 0; i--) {
-    var dt = new Date(now.getTime() - i*24*60*60*1000);
-    dates.push(dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'));
+    var dt = new Date(base - i*86400000);
+    dates.push(dt.getUTCFullYear()+'-'+pad2(dt.getUTCMonth()+1)+'-'+pad2(dt.getUTCDate()));
   }
   return dates;
 }
@@ -1772,6 +1918,8 @@ function totalRegForBranches(staffList, branches){
   return branches.reduce(function(sum,b){ return sum + (totalByBranch[b]||0); }, 0);
 }
 
+// อัตราเข้างานรายวัน (%) — วันที่ไม่มี Check-in เลย (วันหยุด/สาขาปิด/ยังไม่มีข้อมูล) คืน null ไม่นับเป็น 0%
+// เพื่อไม่ให้ค่าเฉลี่ยและ "วันต่ำสุด" เพี้ยน และจำกัดไม่เกิน 100%
 function computeDailyRates(histRows, staffList, dates, branchFilter){
   var branches = branchFilter ? [branchFilter] : BR;
   var totalReg = totalRegForBranches(staffList, branches);
@@ -1783,46 +1931,50 @@ function computeDailyRates(histRows, staffList, dates, branchFilter){
     checkedInByDate[r.date] += (r.checkedIn || 0);
   });
   return dates.map(function(dt){
-    return totalReg > 0 ? Math.round((checkedInByDate[dt]/totalReg)*100) : 0;
+    if (totalReg <= 0 || checkedInByDate[dt] <= 0) return null;
+    return Math.min(100, Math.round((checkedInByDate[dt]/totalReg)*100));
   });
 }
 
 // ดึงข้อมูลย้อนหลังจาก Apps Script (type=history) ซึ่งสรุปยอด "จำนวนคน Check-in ไม่ซ้ำต่อวันต่อสาขา" มาให้แล้ว
-// (คำนวณสรุปที่ฝั่ง Apps Script ไม่ใช่ส่ง raw ทุกแถวมา เพื่อไม่ให้ payload ใหญ่เกินไปเมื่อข้อมูลสะสมนาน)
+// ดึงครั้งเดียว (อย่างน้อย 14 วัน) ใช้ร่วมกันทั้งกราฟหลัก รูปแบบวันในสัปดาห์ และเทียบสัปดาห์
 function renderHistory(){
   var loading = document.getElementById('hist-loading');
   var empty = document.getElementById('hist-empty');
   var canvas = document.getElementById('hist-chart');
   var wowLoading = document.getElementById('hist-wow-loading');
   var wowBody = document.getElementById('hist-wow-body');
-  if (loading) loading.style.display = 'block';
+  if (loading){ loading.style.display = 'block'; loading.textContent = '⏳ กำลังโหลด...'; }
   if (empty) empty.style.display = 'none';
   if (canvas) canvas.style.display = 'none';
   if (wowLoading){ wowLoading.style.display = 'block'; wowLoading.textContent = '⏳ กำลังโหลด...'; }
   if (wowBody) wowBody.style.display = 'none';
 
-  // ดึงข้อมูลตามช่วงที่เลือก (กราฟหลัก + รูปแบบวันในสัปดาห์) และดึงแยกคงที่ 14 วัน (เทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว เสมอ ไม่ว่าจะเลือกช่วงไหนอยู่)
-  var wowDays = 14;
+  var wowDays = 14; // เทียบ "สัปดาห์นี้ vs สัปดาห์ที่แล้ว" เสมอ ไม่ว่าจะเลือกช่วงไหนอยู่
+  // loadAttendance ซิงก์นาฬิกา server ก่อน เพื่อให้ "วันนี้" ตรงกับฝั่ง Apps Script
   Promise.all([
-    fetch(SCRIPT_URL + '?type=history&days=' + historyDays).then(function(r){ return r.json(); }),
-    fetch(SCRIPT_URL + '?type=history&days=' + wowDays).then(function(r){ return r.json(); }),
-    new Promise(function(resolve){ fetchStaffFromCloud(function(){ resolve(staff); }); })
+    apiGet('type=history&days=' + Math.max(historyDays, wowDays)),
+    loadStaff(false),
+    loadAttendance(false).catch(function(){ return null; })
   ]).then(function(results){
-    var histRows = results[0] || [];
-    var wowRows = results[1] || [];
-    var staffList = results[2] || [];
+    var allRows = results[0];
+    if (!Array.isArray(allRows)) throw new Error('bad response');
+    if (!staffLoaded) throw new Error('staff not loaded'); // ไม่มีทะเบียนพนักงาน = คำนวณอัตราเข้างานไม่ได้ ไม่แกล้งโชว์ว่าว่างเปล่า
+    var staffList = staff;
     if (loading) loading.style.display = 'none';
 
-    lastHistRows = histRows;
+    lastHistRows = allRows;
     lastHistStaff = staffList;
 
-    renderWeekOverWeek(wowRows, staffList, wowDays);
+    renderWeekOverWeek(allRows, staffList, wowDays);
 
     var dates = buildDateRange(historyDays);
     var totalReg = totalRegForBranches(staffList, historyBranch ? [historyBranch] : BR);
-    var hasAnyData = histRows.length > 0 && totalReg > 0;
+    var rates = computeDailyRates(allRows, staffList, dates, historyBranch);
+    var valid = [];
+    rates.forEach(function(v, i){ if (v !== null) valid.push(i); });
 
-    if (!hasAnyData){
+    if (!valid.length || totalReg <= 0){
       if (empty) empty.style.display = 'block';
       document.getElementById('hist-avg-rate').textContent = '-';
       document.getElementById('hist-best-day').textContent = '-';
@@ -1832,24 +1984,27 @@ function renderHistory(){
       return;
     }
 
-    var rates = computeDailyRates(histRows, staffList, dates, historyBranch);
-    var avgRate = Math.round(rates.reduce(function(s,v){return s+v;},0)/rates.length);
-    var bestIdx = rates.indexOf(Math.max.apply(null, rates));
-    var worstIdx = rates.indexOf(Math.min.apply(null, rates));
+    var avgRate = Math.round(valid.reduce(function(s,i){ return s + rates[i]; }, 0) / valid.length);
+    var bestIdx = valid[0], worstIdx = valid[0];
+    valid.forEach(function(i){
+      if (rates[i] > rates[bestIdx]) bestIdx = i;
+      if (rates[i] < rates[worstIdx]) worstIdx = i;
+    });
 
     document.getElementById('hist-avg-rate').textContent = avgRate + '%';
     document.getElementById('hist-best-day').textContent = formatDateShort(dates[bestIdx]) + ' (' + rates[bestIdx] + '%)';
     document.getElementById('hist-worst-day').textContent = formatDateShort(dates[worstIdx]) + ' (' + rates[worstIdx] + '%)';
 
     renderHistoryChartFromCache();
-    renderDayOfWeekChart(histRows, staffList, dates);
+    renderDayOfWeekChart(allRows, staffList, dates);
   }).catch(function(){
-    if (loading){ loading.style.display='block'; loading.innerHTML = '<i class="ti ti-cloud-off" style="font-size:24px;display:block;margin-bottom:6px;color:#CBD5E1"></i>ยังโหลดข้อมูลไม่ได้ในตอนนี้<br><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="renderHistory()"><i class="ti ti-refresh" style="font-size:11px"></i> ลองอีกครั้ง</button>'; }
+    if (loading){ loading.style.display='block'; loading.innerHTML = '<i class="ti ti-cloud-off" style="font-size:24px;display:block;margin-bottom:6px;color:var(--border-strong)"></i>ยังโหลดข้อมูลไม่ได้ในตอนนี้<br><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="renderHistory()"><i class="ti ti-refresh" style="font-size:11px"></i> ลองอีกครั้ง</button>'; }
     if (wowLoading){ wowLoading.textContent = 'ยังโหลดข้อมูลไม่ได้ในตอนนี้'; }
   });
 }
 
 // 📊 เทียบ "สัปดาห์นี้" (7 วันล่าสุด) กับ "สัปดาห์ที่แล้ว" (7 วันก่อนหน้านั้น) แบบ rolling window
+// เฉลี่ยเฉพาะวันที่มี Check-in จริง (ข้ามวันหยุด/วันที่ไม่มีข้อมูล)
 function renderWeekOverWeek(wowRows, staffList, wowDays){
   var wowLoading = document.getElementById('hist-wow-loading');
   var wowBody = document.getElementById('hist-wow-body');
@@ -1869,35 +2024,33 @@ function renderWeekOverWeek(wowRows, staffList, wowDays){
       if (byDate[r.date] === undefined) return;
       byDate[r.date] += (r.checkedIn||0);
     });
-    var total = dateList.reduce(function(s,d){ return s+byDate[d]; },0);
-    return dateList.length && totalReg>0 ? Math.round((total/(dateList.length*totalReg))*100) : 0;
+    var daysWithData = dateList.filter(function(d){ return byDate[d] > 0; });
+    if (!daysWithData.length || totalReg <= 0) return null;
+    var total = daysWithData.reduce(function(s,d){ return s+byDate[d]; },0);
+    return Math.min(100, Math.round((total/(daysWithData.length*totalReg))*100));
   }
 
   if (wowLoading) wowLoading.style.display = 'none';
   if (wowBody) wowBody.style.display = 'block';
 
-  if (totalReg <= 0){
-    document.getElementById('hist-wow-current').textContent = '-';
-    document.getElementById('hist-wow-prev').textContent = '-';
-    document.getElementById('hist-wow-delta').textContent = '';
-    return;
-  }
-
   var currRate = avgRateForDates(currDates);
   var prevRate = avgRateForDates(prevDates);
-  var delta = currRate - prevRate;
-
-  document.getElementById('hist-wow-current').textContent = currRate + '%';
-  document.getElementById('hist-wow-prev').textContent = prevRate + '%';
+  document.getElementById('hist-wow-current').textContent = currRate === null ? '-' : currRate + '%';
+  document.getElementById('hist-wow-prev').textContent = prevRate === null ? '-' : prevRate + '%';
   var deltaEl = document.getElementById('hist-wow-delta');
+  if (currRate === null || prevRate === null){
+    deltaEl.textContent = '';
+    return;
+  }
+  var delta = currRate - prevRate;
   if (delta > 0){
-    deltaEl.style.color = '#029664';
+    deltaEl.style.color = 'var(--green-tint-text)';
     deltaEl.textContent = '▲ +' + delta + '%';
   } else if (delta < 0){
-    deltaEl.style.color = '#DC2626';
+    deltaEl.style.color = 'var(--red-tint-text)';
     deltaEl.textContent = '▼ ' + delta + '%';
   } else {
-    deltaEl.style.color = '#94A3B8';
+    deltaEl.style.color = 'var(--text-muted)';
     deltaEl.textContent = '— ไม่เปลี่ยนแปลง';
   }
 }
@@ -1926,10 +2079,10 @@ function renderHistoryOverviewChart(){
       datasets: [{
         label: 'อัตราเข้างาน (%)',
         data: rates,
-        borderColor: '#667EEA',
-        backgroundColor: 'rgba(102,126,234,0.08)',
-        fill: true, tension: 0.3, pointRadius: historyDays<=14 ? 3 : 0,
-        pointBackgroundColor: '#667EEA', borderWidth: 2.5
+        borderColor: '#6D5FE0',
+        backgroundColor: 'rgba(109,95,224,0.08)',
+        fill: true, tension: 0.3, spanGaps: true, pointRadius: historyDays<=14 ? 3 : 0,
+        pointBackgroundColor: '#6D5FE0', borderWidth: 2.5
       }]
     },
     options: {
@@ -1943,7 +2096,7 @@ function renderHistoryOverviewChart(){
   });
 }
 
-var historyCompareColors = ['#667EEA','#029664','#E88A05','#9333EA','#DC2626'];
+var historyCompareColors = ['#6D5FE0','#0F6E56','#9A4A1D','#7C3AED','#A32D2D'];
 
 // 🔀 กราฟเทียบสาขา (สูงสุด 3 สาขา) — เทียบแนวโน้มอัตราเข้างานย้อนหลังของแต่ละสาขาในกราฟเดียว
 function renderHistoryCompareChart(){
@@ -1967,7 +2120,7 @@ function renderHistoryCompareChart(){
       data: rates,
       borderColor: historyCompareColors[idx % historyCompareColors.length],
       backgroundColor: 'transparent',
-      tension: 0.3, fill:false, pointRadius: historyDays<=14?2:0, borderWidth: 2.5
+      tension: 0.3, fill:false, spanGaps: true, pointRadius: historyDays<=14?2:0, borderWidth: 2.5
     };
   });
 
@@ -2009,8 +2162,8 @@ function renderDayOfWeekChart(histRows, staffList, dates){
     var p = dt.split('-');
     var d = new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10));
     var dow = d.getDay();
-    var rate = totalReg>0 ? (checkedInByDate[dt]/totalReg)*100 : 0;
-    sumByDow[dow] += rate;
+    if (totalReg <= 0 || checkedInByDate[dt] <= 0) return; // วันที่ไม่มี Check-in เลย ไม่นับ (ไม่ใช่ 0%)
+    sumByDow[dow] += Math.min(100, (checkedInByDate[dt]/totalReg)*100);
     countByDow[dow] += 1;
   });
 
@@ -2028,7 +2181,7 @@ function renderDayOfWeekChart(histRows, staffList, dates){
       datasets: [{
         label: 'อัตราเข้างานเฉลี่ย (%)',
         data: orderedValues,
-        backgroundColor: orderedValues.map(function(v){ return v>=70 ? '#029664' : (v>=40 ? '#E88A05' : '#DC2626'); }),
+        backgroundColor: orderedValues.map(function(v){ return v>=70 ? '#0F6E56' : (v>=40 ? '#9A4A1D' : '#A32D2D'); }),
         borderRadius: 6
       }]
     },
@@ -2043,56 +2196,96 @@ function renderDayOfWeekChart(histRows, staffList, dates){
   });
 }
 
-function checkPw(){
-  if(document.getElementById('pw-in').value===PW){
-    closeM('m-pw');
-
-    var branches = actBr.length ? actBr : BR;
-    var filtered = lastDashCloudLogs.filter(function(l){ return branches.indexOf(l.br) >= 0; });
-
-    if(!filtered.length) {
-      alert("❌ ไม่มีประวัติ Check-in/Check-out วันนี้ในสาขาที่เลือก จึงไม่สามารถ Export ได้ครับ");
+// ==================== แอดมิน: ล็อกอิน / Export / ล็อกหน้ารายชื่อ ====================
+// รหัสผ่านไม่อยู่ในหน้าเว็บอีกต่อไป — ส่งไปตรวจที่ Apps Script แล้วรับ token กลับมา (หมดอายุ 6 ชม.)
+function showErr(el, msg, neutral){
+  if (!el) return;
+  el.textContent = msg;
+  el.style.color = neutral ? 'var(--text-muted)' : 'var(--red-tint-text)';
+  el.style.display = 'block';
+}
+function loginWithPassword(pw, errId, onOk){
+  var err = document.getElementById(errId);
+  if (!pw){ showErr(err, 'กรุณากรอกรหัสผ่าน'); return; }
+  showErr(err, '⏳ กำลังตรวจสอบ...', true);
+  apiPost({ action:'login', pw:pw }).then(function(res){
+    if (res && res.ok && res.token){
+      adminToken = res.token;
+      if (err) err.style.display = 'none';
+      onOk();
       return;
     }
-    
-    var csvContent = "\uFEFF";
-    csvContent += "ชื่อ-นามสกุล,สาขา,แผนก,ตำแหน่ง,สถานะ,เวลาบันทึก,วันที่\n";
-    
-    filtered.forEach(function(l) {
-      var row = [
-        '"' + l.name + '"',
-        '"' + l.br + '"',
-        '"' + l.dp + '"',
-        '"' + (l.ps || 'Staff') + '"',
-        '"' + l.status + '"',
-        '"' + l.time + '"',
-        '"' + todayStr() + '"'
-      ].join(",");
-      csvContent += row + "\n";
-    });
-    
-    var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    var link = document.createElement("a");
-    var url = URL.createObjectURL(blob);
-    var brSuffix = actBr.length === 1 ? ('_' + actBr[0].split(' ')[0]) : (actBr.length > 1 ? '_filtered' : '_all');
-    link.setAttribute("href", url);
-    link.setAttribute("download", "SeeStaff_Report_" + todayStr() + brSuffix + ".csv");
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  } else {
-    document.getElementById('pw-err').style.display='block';
-  }
+    var e = res && res.error;
+    showErr(err, e === 'locked' ? 'ใส่รหัสผิดหลายครั้ง ระบบล็อกชั่วคราว 5 นาที'
+      : (e === 'bad_password' ? 'รหัสไม่ถูกต้อง' : 'ตรวจรหัสไม่สำเร็จ (' + (e || 'ไม่ทราบสาเหตุ') + ')'));
+  }).catch(function(){
+    showErr(err, 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่');
+  });
 }
 
+function startExport(){
+  if (adminToken) doExport(); else openM('m-pw');
+}
+function checkPw(){
+  loginWithPassword(document.getElementById('pw-in').value, 'pw-err', function(){
+    closeM('m-pw');
+    doExport();
+  });
+}
+
+// กัน CSV/Formula injection: ค่าที่ขึ้นต้นด้วย = + - @ จะถูกนำหน้าด้วย ' ไม่ให้ Excel เอาไปรันเป็นสูตร
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function doExport(){
+  var branches = actBr.length ? actBr : BR;
+  var filtered = lastDashCloudLogs.filter(function(l){ return branches.indexOf(l.br) >= 0; });
+
+  if(!filtered.length) {
+    alert("❌ ไม่มีประวัติ Check-in/Check-out วันนี้ในสาขาที่เลือก จึงไม่สามารถ Export ได้ครับ");
+    return;
+  }
+
+  var csvContent = "﻿";
+  csvContent += "ชื่อ-นามสกุล,สาขา,แผนก,ตำแหน่ง,สถานะ,เวลาบันทึก,วันที่\n";
+  filtered.forEach(function(l) {
+    csvContent += [
+      csvCell(l.name), csvCell(l.br), csvCell(l.dp), csvCell(l.ps || 'Staff'),
+      csvCell(l.status), csvCell(l.time), csvCell(l.workDate || todayStr())
+    ].join(",") + "\n";
+  });
+
+  var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  var link = document.createElement("a");
+  var url = URL.createObjectURL(blob);
+  var brSuffix = actBr.length === 1 ? ('_' + actBr[0].split(' ')[0]) : (actBr.length > 1 ? '_filtered' : '_all');
+  link.setAttribute("href", url);
+  link.setAttribute("download", "SeeStaff_Report_" + todayStr() + brSuffix + ".csv");
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+}
+
+function lockStaffUI(){
+  staffUnlocked = false;
+  var l = document.getElementById('staff-locked'), u = document.getElementById('staff-unlocked');
+  if (l) l.style.display = 'block';
+  if (u) u.style.display = 'none';
+}
+function lockStaff(){ adminToken = null; lockStaffUI(); }
+
 function checkSpw(){
-  if(document.getElementById('spw-in').value===PW){
-    closeM('m-staff-pw');staffUnlocked=true;
-    document.getElementById('staff-locked').style.display='none';
-    document.getElementById('staff-unlocked').style.display='block';
-    renderStaff();
-  }else document.getElementById('spw-err').style.display='block';
+  loginWithPassword(document.getElementById('spw-in').value, 'spw-err', function(){
+    closeM('m-staff-pw');
+    staffUnlocked = true;
+    document.getElementById('staff-locked').style.display = 'none';
+    document.getElementById('staff-unlocked').style.display = 'block';
+    loadStaff(true).then(renderStaff);
+  });
 }
 function initReg(){
   var s=document.getElementById('r-br');s.innerHTML='<option value="">-- เลือกสาขา --</option>';
@@ -2125,6 +2318,20 @@ function renderPositionOptions(dept){
   document.getElementById('r-ps-c').value = '';
 }
 function onPos(){document.getElementById('r-ps-c').style.display=document.getElementById('r-ps').value==='other'?'block':'none';}
+// จัดรูปแบบข้อความที่กรอกเอง: ตัดช่องว่างซ้ำ และจับคู่กับค่ามาตรฐานแบบไม่สนตัวพิมพ์ (เช่น "operation" → "Operation")
+// กันแผนก/ตำแหน่งสะกดต่างกันจนยอดแยกออกจากกัน (Apps Script ทำซ้ำอีกชั้น)
+function canonValue(v, list){
+  var s = String(v||'').replace(/\s+/g,' ').trim();
+  var low = s.toLowerCase();
+  for (var i=0; i<list.length; i++){ if (list[i].toLowerCase() === low) return list[i]; }
+  return s;
+}
+function allKnownPositions(){
+  var out = [];
+  Object.keys(DEPT_POSITIONS).forEach(function(k){ DEPT_POSITIONS[k].forEach(function(p){ if (out.indexOf(p)<0) out.push(p); }); });
+  return out;
+}
+
 function doReg(){
   var fn=document.getElementById('r-fn').value.trim();var ln=document.getElementById('r-ln').value.trim();
   var br=document.getElementById('r-br').value;
@@ -2132,27 +2339,33 @@ function doReg(){
   var psS=document.getElementById('r-ps').value;var ps=psS==='other'?document.getElementById('r-ps-c').value.trim():psS;
   var et=document.getElementById('r-et').value;
   if(!fn||!ln||!br||!dp||!ps||!et){alert('กรุณากรอกข้อมูลที่มี * ให้ครบ');return;}
-  var uid='EMP'+String(Date.now()).slice(-6)+String(Math.floor(Math.random()*100)).padStart(2,'0');
+  dp = canonValue(dp, DEPTS);
+  ps = canonValue(ps, allKnownPositions());
 
   var overlay = document.getElementById('loading-overlay');
   if(overlay) overlay.style.display = 'flex';
 
-  fetch(SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action:'register', uid:uid, fn:fn, ln:ln, br:br, dp:dp, ps:ps, et:et })
-  }).then(function(){
+  // UID สร้างโดย Apps Script (กันซ้ำ/ชนกัน) หน้าเว็บรับค่ากลับมาแสดง
+  apiPost({ action:'registerStaff', token:adminToken||'', fn:fn, ln:ln, br:br, dp:dp, ps:ps, et:et }).then(function(res){
     if(overlay) overlay.style.display = 'none';
-    ['r-fn','r-ln'].forEach(function(id){document.getElementById(id).value='';});
-    ['r-br','r-dp','r-et'].forEach(function(id){document.getElementById(id).value='';});
-    renderPositionOptions(''); // รีเซ็ต dropdown ตำแหน่งกลับไปเป็น "เลือกแผนกก่อน"
-    document.getElementById('r-dp-c').style.display='none';document.getElementById('r-ps-c').style.display='none';
-    fetchStaffFromCloud(function(){ if(staffUnlocked) renderStaff(); });
-    alert('ลงทะเบียน '+fn+' '+ln+' สำเร็จ\nUID: '+uid);
+    if (res && res.ok){
+      ['r-fn','r-ln'].forEach(function(id){document.getElementById(id).value='';});
+      ['r-br','r-dp','r-et'].forEach(function(id){document.getElementById(id).value='';});
+      renderPositionOptions(''); // รีเซ็ต dropdown ตำแหน่งกลับไปเป็น "เลือกแผนกก่อน"
+      document.getElementById('r-dp-c').style.display='none';document.getElementById('r-ps-c').style.display='none';
+      loadStaff(true).then(function(){ if(staffUnlocked) renderStaff(); });
+      alert('ลงทะเบียน '+fn+' '+ln+' สำเร็จ\nUID: '+res.uid);
+      return;
+    }
+    var e = res && res.error;
+    if (e === 'duplicate') alert('มี '+fn+' '+ln+' ในสาขานี้อยู่แล้ว (UID: '+(res.uid||'-')+')\nหากเพิ่งกดลงทะเบียนไป แปลว่าบันทึกสำเร็จแล้วครับ');
+    else if (e === 'unauthorized'){ alert('การลงทะเบียนต้องปลดล็อกด้วยรหัสแอดมินก่อนครับ'); openM('m-staff-pw'); }
+    else if (e === 'invalid') alert('ข้อมูลไม่ถูกต้อง กรุณาตรวจชื่อ สาขา แผนก ตำแหน่ง และประเภทอีกครั้ง');
+    else if (e === 'busy') alert('ระบบกำลังรับคำสั่งจำนวนมาก กรุณากดอีกครั้งในอีกสักครู่ครับ');
+    else alert('ลงทะเบียนไม่สำเร็จ' + (e ? ' ('+e+')' : '') + ' กรุณาลองใหม่อีกครั้ง');
   }).catch(function(){
     if(overlay) overlay.style.display = 'none';
-    alert('ลงทะเบียนออนไลน์ล้มเหลว กรุณาเช็กอินเทอร์เน็ตหรือสิทธิ์เว็บแอปครับ');
+    alert('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ ไม่ทราบว่าบันทึกแล้วหรือยัง\nกรุณาเช็กรายชื่อก่อนลงทะเบียนซ้ำ (ระบบจะแจ้งเตือนถ้าชื่อซ้ำในสาขาเดียวกัน)');
   });
 }
 function showQR(uid){
@@ -2164,27 +2377,28 @@ function showQR(uid){
   new QRCode(container,{
     text:qrData,
     width:160,height:160,
-    colorDark:'#1E293B',colorLight:'#ffffff',
+    colorDark:'#18181B',colorLight:'#ffffff',
     correctLevel:QRCode.CorrectLevel.M
   });
   openM('m-qr');
 }
 function delStaff(uid){
-  if(!confirm('ยืนยันลบพนักงาน?')) return;
+  if(!adminToken){ openM('m-staff-pw'); return; }
+  var s = staff.find(function(x){ return x.uid === uid; });
+  var nm = s ? (s.fn+' '+s.ln) : uid;
+  // soft delete: ติดสถานะ inactive ใน Sheet — ประวัติ Check-in เดิมยังอยู่ครบ กู้คืนได้โดยแก้คอลัมน์ Status
+  if(!confirm('นำ "'+nm+'" ออกจากรายชื่อพนักงาน?\n(ประวัติ Check-in/out เดิมยังอยู่ครบ)')) return;
   var overlay = document.getElementById('loading-overlay');
   if(overlay) overlay.style.display = 'flex';
 
-  fetch(SCRIPT_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action:'deleteStaff', uid:uid })
-  }).then(function(){
+  apiPost({ action:'removeStaff', token:adminToken, uid:uid }).then(function(res){
     if(overlay) overlay.style.display = 'none';
-    fetchStaffFromCloud(renderStaff);
+    if (res && res.ok){ loadStaff(true).then(renderStaff); return; }
+    if (res && res.error === 'unauthorized'){ alert('หมดเวลาการปลดล็อก กรุณาใส่รหัสแอดมินใหม่ครับ'); openM('m-staff-pw'); return; }
+    alert('ลบไม่สำเร็จ' + (res && res.error ? ' ('+res.error+')' : '') + ' กรุณาลองใหม่');
   }).catch(function(){
     if(overlay) overlay.style.display = 'none';
-    alert('ลบข้อมูลออนไลน์ล้มเหลว กรุณาเช็กอินเทอร์เน็ต');
+    alert('เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ ไม่ทราบว่าลบแล้วหรือยัง กรุณารีเฟรชรายชื่อเพื่อตรวจสอบ');
   });
 }
 function renderStaff(){
@@ -2192,31 +2406,46 @@ function renderStaff(){
   var q=(document.getElementById('sl-q')||{}).value||'';
   var br=(document.getElementById('sl-br')||{}).value||'';
   var et=(document.getElementById('sl-et')||{}).value||'';
+
+  if(!staffLoaded && staffError){
+    el.innerHTML='<div style="text-align:center;padding:14px;color:var(--amber-tint-text);font-size:13px">⚠️ โหลดรายชื่อพนักงานไม่สำเร็จ<br><button class="btn btn-sm btn-primary" style="margin-top:8px" onclick="loadStaff(true).then(renderStaff)"><i class="ti ti-refresh" style="font-size:12px" aria-hidden="true"></i> ลองอีกครั้ง</button></div>';
+    return;
+  }
   var filtered=staff.filter(function(s){
     return(!q||(s.fn+' '+s.ln).toLowerCase().indexOf(q.toLowerCase())>=0)&&(!br||s.br===br)&&(!et||s.et===et);
   });
-  
+
   document.getElementById('r-cnt').textContent=staff.length;
   document.getElementById('r-filtered-cnt').textContent=filtered.length;
-  
-  if(!filtered.length){el.innerHTML='<div style="text-align:center;padding:14px;color:#94A3B8;font-size:13px">ไม่มีพนักงานในกลุ่มนี้</div>';return;}
+
+  if(!filtered.length){el.innerHTML='<div style="text-align:center;padding:14px;color:var(--text-muted);font-size:13px">ไม่มีพนักงานในกลุ่มนี้</div>';return;}
   el.innerHTML=filtered.map(function(s){
     return '<div class="staff-item">'+
-      '<div class="avatar" style="width:38px;height:38px;font-size:15px;background:linear-gradient(135deg,#667EEA,#764BA2);color:#fff">'+s.fn[0].toUpperCase()+'</div>'+
-      '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:#1E293B">'+s.fn+' '+s.ln+'</div>'+
-      '<div style="font-size:11px;color:#94A3B8;margin-top:1px">'+s.br+' · '+s.dp+' · '+s.ps+'</div>'+
-      '<div style="font-size:10px;color:#CBD5E1">UID: '+s.uid+'</div></div>'+
+      '<div class="avatar" style="width:38px;height:38px;font-size:15px;background:var(--accent);color:#fff">'+esc(String(s.fn||'?').charAt(0).toUpperCase())+'</div>'+
+      '<div style="flex:1"><div style="font-size:13px;font-weight:700;color:var(--text-primary)">'+esc(s.fn)+' '+esc(s.ln)+'</div>'+
+      '<div style="font-size:11px;color:var(--text-muted);margin-top:1px">'+esc(s.br)+' · '+esc(s.dp)+' · '+esc(s.ps)+'</div>'+
+      '<div style="font-size:10px;color:var(--border-strong)">UID: '+esc(s.uid)+'</div></div>'+
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">'+
-      '<span class="badge '+TC[s.et]+'">'+TL[s.et]+'</span>'+
+      '<span class="badge '+(TC[s.et]||'')+'">'+esc(TL[s.et]||s.et)+'</span>'+
       '<div style="display:flex;gap:4px">'+
-      '<button class="btn btn-sm" style="background:#EEF2FF;color:#667EEA;border-color:#C7D2FE" onclick="showQR(\''+s.uid+'\')" aria-label="QR"><i class="ti ti-qrcode" style="font-size:12px" aria-hidden="true"></i></button>'+
-      '<button class="btn btn-sm" style="background:#FEF2F2;color:#DC2626;border-color:#FECACA" onclick="delStaff(\''+s.uid+'\')" aria-label="ลบ"><i class="ti ti-trash" style="font-size:12px" aria-hidden="true"></i></button>'+
+      '<button class="btn btn-sm" style="background:#EEF2FF;color:var(--accent);border-color:#C7D2FE" data-act="qr" data-uid="'+esc(s.uid)+'" aria-label="QR"><i class="ti ti-qrcode" style="font-size:12px" aria-hidden="true"></i></button>'+
+      '<button class="btn btn-sm" style="background:#FEF2F2;color:var(--red-tint-text);border-color:#FECACA" data-act="del" data-uid="'+esc(s.uid)+'" aria-label="ลบ"><i class="ti ti-trash" style="font-size:12px" aria-hidden="true"></i></button>'+
       '</div></div></div>';
   }).join('');
 }
 
-loadLocalLogs();
-fetchStaffFromCloud();
+// คลิกจาก data-act/data-uid (แทน onclick="fn('uid')" ที่ต่อสตริงตรงๆ — uid แปลกๆ จะไม่ทำให้ HTML/JS พังหรือถูกแทรกโค้ด)
+document.addEventListener('click', function(e){
+  var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  var uid = el.getAttribute('data-uid');
+  var act = el.getAttribute('data-act');
+  if (act === 'sel') selSF(uid);
+  else if (act === 'qr') showQR(uid);
+  else if (act === 'del') delStaff(uid);
+});
+
+fetchStaffFromCloud(function(){ var i=document.getElementById('s-in'); if(i && i.value) doSearch(); });
 </script>
 </body>
 </html>
