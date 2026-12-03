@@ -490,10 +490,10 @@
         <i class="ti ti-history"></i> 4. ประวัติย้อนหลัง
       </button>
       <button class="nav-tab" id="nav-exc" onclick="switchPage('exc')">
-        <i class="ti ti-alert-triangle"></i> 6. ความผิดปกติ <span id="exc-badge" style="display:none;background:#DC2626;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 7px;margin-left:4px">0</span>
+        <i class="ti ti-alert-triangle"></i> 5. ความผิดปกติ <span id="exc-badge" style="display:none;background:#DC2626;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 7px;margin-left:4px">0</span>
       </button>
       <button class="nav-tab" id="nav-register" onclick="switchPage('register')">
-        <i class="ti ti-user-plus"></i> 5. ลงทะเบียนพนักงาน
+        <i class="ti ti-user-plus"></i> 6. ลงทะเบียนพนักงาน
       </button>
     </nav>
 
@@ -528,21 +528,21 @@
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Checked-In Today</div>
-            <div class="kpi-val" id="ci-kpi-in" style="color:var(--sage-dark)">0</div>
+            <div class="kpi-val" id="ci-kpi-in" style="color:var(--sage-dark)">-</div>
           </div>
           <div class="kpi-icon" style="background:var(--sage-soft);color:var(--sage-dark)"><i class="ti ti-login-2"></i></div>
         </div>
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Checked-Out Today</div>
-            <div class="kpi-val" id="ci-kpi-out" style="color:var(--orange)">0</div>
+            <div class="kpi-val" id="ci-kpi-out" style="color:var(--orange)">-</div>
           </div>
           <div class="kpi-icon" style="background:var(--orange-bg);color:var(--orange)"><i class="ti ti-logout-2"></i></div>
         </div>
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Active On-Floor</div>
-            <div class="kpi-val" id="ci-kpi-active" style="color:var(--blue)">0</div>
+            <div class="kpi-val" id="ci-kpi-active" style="color:var(--blue)">-</div>
           </div>
           <div class="kpi-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="ti ti-users"></i></div>
         </div>
@@ -689,31 +689,31 @@
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Scheduled / Registered</div>
-              <div class="kpi-val" id="dash-kpi-planned">0</div>
-              <div class="kpi-sub" style="color:var(--text-secondary)">Target Roster Headcount</div>
+              <div class="kpi-val" id="dash-kpi-planned">-</div>
+              <div class="kpi-sub" style="color:var(--text-secondary)">Registered Headcount (จำนวนในทะเบียน)</div>
             </div>
             <div class="kpi-icon" style="background:var(--accent-bg);color:var(--accent)"><i class="ti ti-calendar-user"></i></div>
           </div>
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Checked-In</div>
-              <div class="kpi-val" id="dash-kpi-in" style="color:var(--green)">0</div>
-              <div class="kpi-sub" id="dash-kpi-rate" style="color:var(--green);font-weight:600">0% Attendance Rate</div>
+              <div class="kpi-val" id="dash-kpi-in" style="color:var(--green)">-</div>
+              <div class="kpi-sub" id="dash-kpi-rate" style="color:var(--green);font-weight:600">กำลังโหลดข้อมูล...</div>
             </div>
             <div class="kpi-icon" style="background:var(--green-bg);color:var(--green)"><i class="ti ti-login-2"></i></div>
           </div>
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Checked-Out</div>
-              <div class="kpi-val" id="dash-kpi-out" style="color:var(--orange)">0</div>
-              <div class="kpi-sub" id="dash-kpi-active" style="color:var(--text-secondary)">0 Active On-Floor</div>
+              <div class="kpi-val" id="dash-kpi-out" style="color:var(--orange)">-</div>
+              <div class="kpi-sub" id="dash-kpi-active" style="color:var(--text-secondary)">กำลังโหลดข้อมูล...</div>
             </div>
             <div class="kpi-icon" style="background:var(--orange-bg);color:var(--orange)"><i class="ti ti-logout-2"></i></div>
           </div>
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Not Checked-In / Gap</div>
-              <div class="kpi-val" id="dash-kpi-gap" style="color:var(--red)">0</div>
+              <div class="kpi-val" id="dash-kpi-gap" style="color:var(--red)">-</div>
               <div class="kpi-sub" style="color:var(--red)">Manpower Variance</div>
             </div>
             <div class="kpi-icon" style="background:var(--red-bg);color:var(--red)"><i class="ti ti-user-exclamation"></i></div>
@@ -805,15 +805,15 @@
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Check-In & Check-Out</div>
-              <div class="kpi-val" id="an-kpi-cio">0 / 0</div>
-              <div class="kpi-sub" id="an-kpi-cio-sub" style="color:var(--green);font-weight:600">0% Check-Out Completion</div>
+              <div class="kpi-val" id="an-kpi-cio">-</div>
+              <div class="kpi-sub" id="an-kpi-cio-sub" style="color:var(--green);font-weight:600">กำลังโหลดข้อมูล...</div>
             </div>
             <div class="kpi-icon" style="background:var(--green-bg);color:var(--green)"><i class="ti ti-arrows-exchange"></i></div>
           </div>
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Average Work / Person</div>
-              <div class="kpi-val" id="an-kpi-hrs" style="color:var(--accent)">0.0 hrs</div>
+              <div class="kpi-val" id="an-kpi-hrs" style="color:var(--accent)">-</div>
               <div class="kpi-sub" id="an-kpi-hrs-sub" style="color:var(--text-secondary)"></div>
             </div>
             <div class="kpi-icon" style="background:var(--accent-bg);color:var(--accent)"><i class="ti ti-clock-hour-4"></i></div>
@@ -821,7 +821,7 @@
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Peak Check-In / Out Hour</div>
-              <div class="kpi-val" id="an-kpi-peak" style="font-size:21px">08:00 / 17:00</div>
+              <div class="kpi-val" id="an-kpi-peak" style="font-size:21px">-</div>
               <div class="kpi-sub" style="color:var(--orange)">Highest shift turnover</div>
             </div>
             <div class="kpi-icon" style="background:var(--orange-bg);color:var(--orange)"><i class="ti ti-flame"></i></div>
@@ -829,8 +829,8 @@
           <div class="kpi-card">
             <div>
               <div class="kpi-label">Attendance vs. Registered</div>
-              <div class="kpi-val" id="an-kpi-att" style="color:var(--blue)">0%</div>
-              <div class="kpi-sub" id="an-kpi-att-sub" style="color:var(--text-secondary)">0 / 0 Registered Staff</div>
+              <div class="kpi-val" id="an-kpi-att" style="color:var(--blue)">-</div>
+              <div class="kpi-sub" id="an-kpi-att-sub" style="color:var(--text-secondary)">กำลังโหลดข้อมูล...</div>
             </div>
             <div class="kpi-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="ti ti-user-check"></i></div>
           </div>
@@ -840,11 +840,13 @@
           <div class="panel">
             <div class="panel-header">
               <div>
-                <div class="panel-title"><i class="ti ti-chart-bar" style="color:var(--green)"></i> Check-In & Check-Out & Avg Work / Person</div>
-                <div class="panel-sub">Headcount volume & average shift hours per person</div>
+                <div class="panel-title"><i class="ti ti-chart-bar" style="color:var(--green)"></i> Check-In & Check-Out ต่อสาขา</div>
+                <div class="panel-sub">จำนวนคน Check-In / Check-Out (ผลรวมของช่วงที่เลือก) และชั่วโมงทำงานเฉลี่ยต่อกะด้านล่าง</div>
               </div>
             </div>
             <div class="chart-wrap"><canvas id="an-cio-chart"></canvas></div>
+            <div style="font-size:12px;font-weight:700;margin:14px 0 4px;color:var(--text-secondary)">ชั่วโมงทำงานเฉลี่ยต่อกะ (ชม.)</div>
+            <div class="chart-wrap" style="height:150px"><canvas id="an-hrs-chart"></canvas></div>
           </div>
 
           <div class="panel">
@@ -946,18 +948,18 @@
             <div>
               <div class="kpi-label">เทียบสัปดาห์นี้ vs สัปดาห์ที่แล้ว</div>
               <div style="display:flex;align-items:baseline;gap:8px">
-                <div class="kpi-val" id="hist-wow-curr">0%</div>
+                <div class="kpi-val" id="hist-wow-curr">-</div>
                 <span id="hist-wow-delta" style="font-size:12px;font-weight:700"></span>
               </div>
-              <div class="kpi-sub" id="hist-wow-prev" style="color:var(--text-secondary)">สัปดาห์ที่แล้ว: 0%</div>
+              <div class="kpi-sub" id="hist-wow-prev" style="color:var(--text-secondary)">กำลังโหลดข้อมูล...</div>
             </div>
             <div class="kpi-icon" style="background:var(--accent-bg);color:var(--accent)"><i class="ti ti-arrows-diff"></i></div>
           </div>
           <div class="kpi-card">
             <div>
               <div class="kpi-label">อัตราเข้างานเฉลี่ยช่วงนี้</div>
-              <div class="kpi-val" id="hist-avg-rate" style="color:var(--blue)">0%</div>
-              <div class="kpi-sub" id="hist-avg-sub" style="color:var(--text-secondary)">เฉลี่ย 0 / 0 คนต่อวัน</div>
+              <div class="kpi-val" id="hist-avg-rate" style="color:var(--blue)">-</div>
+              <div class="kpi-sub" id="hist-avg-sub" style="color:var(--text-secondary)">กำลังโหลดข้อมูล...</div>
             </div>
             <div class="kpi-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="ti ti-chart-line"></i></div>
           </div>
@@ -2022,30 +2024,32 @@
       const opts = (extra) => Object.assign({ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } } }, extra || {});
       if (days === 1) {
         chartNote('dash-cio-chart', S.rowsLoaded ? '' : 'กำลังโหลดข้อมูล...'); chartNote('dash-mp-chart', S.rowsLoaded ? '' : 'กำลังโหลดข้อมูล...');
-        const today = todayISO(), curH = nowHour();
+        const today = todayISO(), curH = nowHour(), curM = parseInt(nowHMS().slice(3, 5), 10);
         const rowsT = S.rows.filter(r => r.workDate === today && fulls[r.br]);
         const sess = sessionsAll().filter(s => fulls[s.br]);
-        const labels = [], ins = [], outs = [], present = [], byDept = {};
-        DEPT_GROUPS.forEach(g => { byDept[g] = []; });
-        for (let h = 0; h <= 23; h++) {
-          labels.push(pad2(h) + ':00');
-          if (h > curH) { ins.push(null); outs.push(null); present.push(null); DEPT_GROUPS.forEach(g => byDept[g].push(null)); continue; }
-          const cut = toTimestamp(today, pad2(h) + ':59');
-          ins.push(rowsT.filter(r => r.status === 'Check-in' && r.ts <= cut).length);
-          outs.push(rowsT.filter(r => r.status === 'Check-out' && r.ts <= cut).length);
-          // อยู่ในพื้นที่ ณ ชั่วโมงนั้น: เข้างานแล้วและยังไม่ออก (รอบที่ค้างไม่นับเกิน FORGOT_HOURS ชม.)
-          const here = sess.filter(s => s.checkIn.ts <= cut && (s.checkOut ? s.checkOut.ts > cut : s.checkIn.ts + FORGOT_HOURS * 60 > cut));
-          present.push(here.length);
+        // จุดข้อมูลทุก 2 ชั่วโมง (00:00, 02:00, ...) จนถึงเวลาปัจจุบัน + จุดสุดท้าย "ตอนนี้" — อ่านง่าย ป้ายเวลาไม่ซ้อนกัน
+        const ticks = [];
+        for (let h = 0; h <= curH; h += 2) ticks.push({ label: pad2(h) + ':00', cut: toTimestamp(today, pad2(h) + ':00') });
+        const nowLabel = pad2(curH) + ':' + pad2(curM);
+        { const nowMin = curH * 60 + curM; while (ticks.length > 1 && nowMin - (ticks.length - 1) * 120 < 150 && nowMin !== (ticks.length - 1) * 120) ticks.pop(); }
+        if (ticks[ticks.length - 1].label !== pad2(curH) + ':00' || curM > 0) ticks.push({ label: nowLabel, cut: nowTs() });
+        const labels = ticks.map(t => t.label);
+        const ins = ticks.map(t => rowsT.filter(r => r.status === 'Check-in' && r.ts <= t.cut).length);
+        const outs = ticks.map(t => rowsT.filter(r => r.status === 'Check-out' && r.ts <= t.cut).length);
+        const byDept = {}; DEPT_GROUPS.forEach(g => { byDept[g] = []; });
+        ticks.forEach(t => {
+          // อยู่ในพื้นที่ ณ เวลานั้น: เข้างานแล้วและยังไม่ออก (รอบที่ค้างไม่นับเกิน FORGOT_HOURS ชม.)
+          const here = sess.filter(s => s.checkIn.ts <= t.cut && (s.checkOut ? s.checkOut.ts > t.cut : s.checkIn.ts + FORGOT_HOURS * 60 > t.cut));
           DEPT_GROUPS.forEach(g => byDept[g].push(here.filter(s => deptGroup(s.dp) === g).length));
-        }
+        });
+        const pt = { tension: 0.3, borderWidth: 2.5, pointRadius: 4, pointHoverRadius: 6, spanGaps: false };
         drawChart('dashCio', 'dash-cio-chart', { type: 'line', data: { labels: labels, datasets: [
-          Object.assign({ label: 'Check-In สะสม', data: ins, borderColor: '#0F6E56', backgroundColor: 'rgba(15,110,86,0.1)', fill: true }, line),
-          Object.assign({ label: 'Check-Out สะสม', data: outs, borderColor: '#C2410C', backgroundColor: 'rgba(194,65,12,0.08)', fill: true }, line),
-          Object.assign({ label: 'อยู่ในพื้นที่', data: present, borderColor: '#6D5FE0', borderDash: [5, 4], fill: false }, line)
-        ] }, options: opts({ scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }) });
+          Object.assign({ label: 'Check-In สะสม', data: ins, borderColor: '#0F6E56', backgroundColor: 'rgba(15,110,86,0.1)', pointBackgroundColor: '#fff', fill: true }, pt),
+          Object.assign({ label: 'Check-Out สะสม', data: outs, borderColor: '#C2410C', backgroundColor: 'rgba(194,65,12,0.08)', pointBackgroundColor: '#fff', fill: true }, pt)
+        ] }, options: opts({ interaction: { mode: 'index', intersect: false }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { maxRotation: 0, autoSkip: false } } } }) });
         const ds = DEPT_GROUPS.map(g => ({ type: 'bar', label: g, data: byDept[g], backgroundColor: DEPT_COLORS[g], stack: 's' }));
-        ds.unshift({ type: 'line', label: 'ทะเบียน (Planned)', data: labels.map((_, h) => h > curH ? null : t.registered), borderColor: '#18181B', borderDash: [5, 5], borderWidth: 2, pointRadius: 0 });
-        drawChart('dashMp', 'dash-mp-chart', { data: { labels: labels, datasets: ds }, options: opts({ scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }) });
+        ds.unshift({ type: 'line', label: 'ทะเบียน (Planned)', data: ticks.map(() => t.registered), borderColor: '#18181B', borderDash: [5, 5], borderWidth: 2, pointRadius: 0 });
+        drawChart('dashMp', 'dash-mp-chart', { data: { labels: labels, datasets: ds }, options: opts({ interaction: { mode: 'index', intersect: false }, scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }) });
         return;
       }
       const an = S.an[HIST_DAYS];
@@ -2321,7 +2325,7 @@
       if (anSelected === 'ALL') { setText('an-scope-title', 'All Stores Performance Analysis'); setText('an-scope-pill', 'ALL ' + STORES.length + ' STORES'); $('an-reset-btn').style.display = 'none'; }
       else { setText('an-scope-title', anSelected); setText('an-scope-pill', STORE_BY_FULL[anSelected].code); $('an-reset-btn').style.display = 'inline-flex'; }
       const note = d.ready ? '' : (S.anError[d.n] ? 'โหลดข้อมูลย้อนหลังไม่สำเร็จ' : 'กำลังโหลดข้อมูล...');
-      chartNote('an-cio-chart', note); chartNote('an-pos-chart', note);
+      chartNote('an-cio-chart', note); chartNote('an-pos-chart', note); if (!d.ready) chartNote('an-hrs-chart', note); else if (anSelected === 'ALL') chartNote('an-hrs-chart', '');
       let ci = 0, co = 0, mins = 0, ses = 0, reg = 0, pd = 0;
       scoped.forEach(p => { ci += p.checkin; co += p.checkout; mins += p.mins; ses += p.ses; reg += p.registered; pd += Math.min(p.perDay, p.registered || 0); });
       const hrs = fmtHrs(mins, ses);
@@ -2338,18 +2342,23 @@
 
       if (d.ready) {
         const opt = (extra) => Object.assign({ responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } } }, extra || {});
+        const shortLbl = p => p.code.split(' ');   // ['001','SN1'] → ขึ้นสองบรรทัด ไม่ต้องหมุนตัวอักษร
         if (anSelected === 'ALL') {
-          drawChart('anCio', 'an-cio-chart', { data: { labels: scoped.map(p => p.code), datasets: [
-            { type: 'bar', label: 'Check-In', data: scoped.map(p => p.checkin), backgroundColor: '#0F6E56', borderRadius: 4, yAxisID: 'y' },
-            { type: 'bar', label: 'Check-Out', data: scoped.map(p => p.checkout), backgroundColor: '#C2410C', borderRadius: 4, yAxisID: 'y' },
-            { type: 'line', label: 'ชม.ทำงานเฉลี่ย/กะ', data: scoped.map(p => p.avgHours), borderColor: '#6D5FE0', backgroundColor: '#6D5FE0', borderWidth: 2, pointRadius: 3, spanGaps: false, yAxisID: 'y2' }
-          ] }, options: opt({ scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, y2: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false }, title: { display: true, text: 'ชม.' } } } }) });
+          drawChart('anCio', 'an-cio-chart', { type: 'bar', data: { labels: scoped.map(shortLbl), datasets: [
+            { label: 'Check-In', data: scoped.map(p => p.checkin), backgroundColor: '#0F6E56', borderRadius: 4 },
+            { label: 'Check-Out', data: scoped.map(p => p.checkout), backgroundColor: '#C2410C', borderRadius: 4 }
+          ] }, options: opt({ scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { maxRotation: 0, autoSkip: false, font: { size: 10 } } } } }) });
+          // ชั่วโมงทำงานเฉลี่ยต่อกะ แยกกราฟ (แท่ง) — สีตามเกณฑ์ 8 ชม.: ปกติ ≤ 9.5 / เกิน 9.5 เหลือง / เกิน 11 แดง / น้อยกว่า 6 ชม. เทา
+          const hc = v => v == null ? '#CBD5E1' : (v > 11 ? '#DC2626' : (v > 9.5 ? '#D97706' : (v < 6 ? '#94A3B8' : '#6D5FE0')));
+          drawChart('anHrs', 'an-hrs-chart', { type: 'bar', data: { labels: scoped.map(shortLbl), datasets: [{ label: 'ชม./กะ', data: scoped.map(p => p.avgHours), backgroundColor: scoped.map(p => hc(p.avgHours)), borderRadius: 4 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y == null ? 'ไม่มีข้อมูล' : c.parsed.y.toFixed(1) + ' ชม./กะ' } } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'ชม./กะ' } }, x: { ticks: { maxRotation: 0, autoSkip: false, font: { size: 10 } } } } } });
         } else {
           const labels = []; for (let h = 0; h < 24; h++) labels.push(pad2(h));
           drawChart('anCio', 'an-cio-chart', { type: 'bar', data: { labels: labels, datasets: [
             { label: 'Check-In (รายชั่วโมง)', data: hi, backgroundColor: '#0F6E56', borderRadius: 3 },
             { label: 'Check-Out (รายชั่วโมง)', data: ho, backgroundColor: '#C2410C', borderRadius: 3 }
           ] }, options: opt({ scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }) });
+          destroyChart('anHrs'); chartNote('an-hrs-chart', 'เลือก All Stores เพื่อดูชั่วโมงเฉลี่ยเปรียบเทียบทุกสาขา');
         }
         // ชั่วโมงทำงานเฉลี่ยตามตำแหน่ง — รายการตำแหน่งมาจากข้อมูลจริง
         const pos = {};
@@ -2362,7 +2371,7 @@
             options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } } });
           setHTML('an-pos-cards', plist.slice(0, 6).map(x => '<div class="pos-card"><div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(x.ps) + '</div><div style="font-size:15px;font-weight:700">' + x.hrs.toFixed(1) + ' h</div><div style="font-size:10px;color:var(--text-muted)">' + x.ses + ' กะ</div></div>').join(''));
         }
-      } else { destroyChart('anCio'); destroyChart('anPos'); setHTML('an-pos-cards', ''); }
+      } else { destroyChart('anCio'); destroyChart('anHrs'); destroyChart('anPos'); setHTML('an-pos-cards', ''); }
 
       // แถบอัตราเข้างานต่อสาขา
       setHTML('an-att-bars', !d.ready ? loadingBox(note) : d.list.map(p => {
