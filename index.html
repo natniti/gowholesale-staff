@@ -2614,7 +2614,25 @@
           openGlobalModal('var(--red-bg)', 'var(--red)', 'ti-alert-triangle', 'ลงทะเบียนไม่สำเร็จ', v.fn + ' ' + v.ln, msg, '');
         }
       } catch (e) {
-        openGlobalModal('var(--red-bg)', 'var(--red)', 'ti-wifi-off', 'เชื่อมต่อไม่สำเร็จ', v.fn + ' ' + v.ln, 'ไม่ทราบว่าบันทึกแล้วหรือยัง — กด Sync แล้วตรวจรายชื่อก่อนลงทะเบียนซ้ำ', '');
+        // ผลตอบกลับหาย แต่ server อาจบันทึกไปแล้ว → ตรวจรายชื่อจริงจากชีตเองก่อนแจ้งผู้ใช้
+        btn.textContent = '⏳ กำลังตรวจสอบว่าบันทึกแล้วหรือยัง...';
+        let found = null;
+        for (let i = 0; i < 3 && !found; i++) {
+          await new Promise(r => setTimeout(r, i === 0 ? 1500 : 2500));
+          S.staffAt = 0; S.staffLoaded = false;
+          await loadStaff(true);
+          if (S.staffLoaded) found = S.staff.find(x => normName(x.fn, x.ln) === normName(v.fn, v.ln) && x.br === v.br);
+          if (S.staffLoaded && !found && i >= 1) break;
+        }
+        if (found) {
+          setText('reg-total-badge', S.staff.length);
+          resetRegForm();
+          openGlobalModal('var(--teal-soft)', 'var(--teal)', 'ti-circle-check', 'ลงทะเบียนพนักงานสำเร็จ!', v.fn + ' ' + v.ln, v.br + ' • ' + v.dp + ' (' + v.ps + ')', 'UID: ' + found.uid + ' • ' + TYPE_LABELS[v.et], found.uid + '|' + v.fn + ' ' + v.ln + '|' + v.br);
+        } else if (S.staffLoaded) {
+          openGlobalModal('var(--red-bg)', 'var(--red)', 'ti-wifi-off', 'ยังไม่ได้บันทึก', v.fn + ' ' + v.ln, 'ตรวจแล้วไม่พบรายชื่อนี้ในระบบ — ข้อมูลในฟอร์มยังอยู่ กดลงทะเบียนอีกครั้งได้เลย', '');
+        } else {
+          openGlobalModal('var(--red-bg)', 'var(--red)', 'ti-wifi-off', 'เชื่อมต่อไม่สำเร็จ', v.fn + ' ' + v.ln, 'ตรวจสอบสถานะไม่ได้ — รอสักครู่ กด Sync แล้วดูรายชื่อก่อนลงทะเบียนซ้ำ', '');
+        }
       } finally { regBusy = false; btn.disabled = false; btn.innerHTML = old; }
     }
 
