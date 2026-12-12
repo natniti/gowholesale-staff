@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GO WHOLESALE • O2O Staff Attendance & Manpower System (v22)</title>
+  <title>GO WHOLESALE • O2O Staff Attendance & Manpower System (v23)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -458,6 +458,12 @@
       .dept-pills { grid-template-columns: repeat(2, 1fr); }
     }
   
+/* ===== active tab green ===== */
+.nav-tab{gap:7px}
+.nav-tab .nav-no{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.14);color:#CBD5E1;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.nav-tab.active{background:rgba(52,168,130,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(52,211,153,.55)}
+.nav-tab.active .nav-no{background:#10B981;color:#fff}
+
     .st-warn { background: #FEF3C7; color: #B45309; }
     .b-none { background: #F1F5F9; color: #64748B; }
     .chart-note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12.5px; color: #94A3B8; text-align: center; padding: 12px; }
@@ -478,22 +484,22 @@
 
     <nav class="nav-tabs">
       <button class="nav-tab active" id="nav-checkin" onclick="switchPage('checkin')">
-        <i class="ti ti-clock-check"></i> 1. Check-in / Check-out
+        <span class="nav-no">1</span><i class="ti ti-clock-check"></i> Check-in / Check-out
       </button>
       <button class="nav-tab" id="nav-dash" onclick="switchPage('dash')">
-        <i class="ti ti-layout-dashboard"></i> 2. Dashboard
+        <span class="nav-no">2</span><i class="ti ti-layout-dashboard"></i> Dashboard
       </button>
       <button class="nav-tab" id="nav-analysis" onclick="switchPage('analysis')">
-        <i class="ti ti-chart-bar"></i> 3. Analysis by Store
+        <span class="nav-no">3</span><i class="ti ti-chart-bar"></i> Analysis by Store
       </button>
       <button class="nav-tab" id="nav-history" onclick="switchPage('history')">
-        <i class="ti ti-history"></i> 4. ประวัติย้อนหลัง
+        <span class="nav-no">4</span><i class="ti ti-history"></i> ประวัติย้อนหลัง
       </button>
       <button class="nav-tab" id="nav-exc" onclick="switchPage('exc')">
-        <i class="ti ti-alert-triangle"></i> 5. ความผิดปกติ <span id="exc-badge" style="display:none;background:#DC2626;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 7px;margin-left:4px">0</span>
+        <span class="nav-no">5</span><i class="ti ti-alert-triangle"></i> ความผิดปกติ <span id="exc-badge" style="display:none;background:#DC2626;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:1px 7px;margin-left:4px">0</span>
       </button>
       <button class="nav-tab" id="nav-register" onclick="switchPage('register')">
-        <i class="ti ti-user-plus"></i> 6. ลงทะเบียนพนักงาน
+        <span class="nav-no">6</span><i class="ti ti-user-plus"></i> ลงทะเบียนพนักงาน
       </button>
     </nav>
 
@@ -1286,7 +1292,7 @@
     // ชื่อสาขาแบบเก่า (ST01…) → แบบใหม่ — กันข้อมูลเก่าในชีตที่ยังไม่ได้รัน migrateV21() ไม่หายจากหน้าจอ
     const BR_ALIAS = {'ST01 ศรีนครินทร์':BRANCHES[0],'ST02 เชียงใหม่':BRANCHES[1],'ST03 อมตะ':BRANCHES[2],'ST04 พัทยา':BRANCHES[3],'ST05 พระราม 2':BRANCHES[4],'ST06 รังสิต':BRANCHES[5],'ST07 รามคำแหง':BRANCHES[6],'ST08 ภูเก็ต (ราไวย์)':BRANCHES[7],'ST09 เมืองภูเก็ต':BRANCHES[8],'ST10 เจริญราษฎร์':BRANCHES[9],'ST11 อุดรธานี':BRANCHES[10],'ST12 ขอนแก่น':BRANCHES[11],'ST13 หาดใหญ่':BRANCHES[12],'ST14 ระยอง':BRANCHES[13]};
     // พิกัดสาขา (ตรงกับ Code.gs) — ใช้แสดงระยะให้พนักงานเห็นทันที การตัดสินจริงทำที่ server
-    const BRANCH_GEO = {'001':[13.61059878,100.6170521],'002':[18.76706376,98.97340139],'003':[13.5980449,101.0375066],'004':[12.91471119,100.893931],'005':[13.66529332,100.4369719],'006':[13.99755676,100.6165701],'007':[13.7720724,100.6627416],'008':[7.81587,98.33984],'009':[7.877259661,98.39561099],'010':[13.700637,100.51505],'011':[16.43624,102.842793],'012':[17.432324,102.802835],'013':[7.011085,100.493863],'014':[12.68298643,101.2412161],'015':[13.82100743,100.5912834]};
+    const BRANCH_GEO = {'001':[13.61059878,100.6170521],'002':[18.76706376,98.97340139],'003':[13.400042209428452,101.02736559817131],'004':[12.91471119,100.893931],'005':[13.66529332,100.4369719],'006':[13.99755676,100.6165701],'007':[13.7720724,100.6627416],'008':[7.81587,98.33984],'009':[7.877259661,98.39561099],'010':[13.700637,100.51505],'011':[17.432164839112946,102.80265128966016],'012':[16.436208602115833,102.84246229318155],'013':[7.011085,100.493863],'014':[12.68298643,101.2412161],'015':[13.82100743,100.5912834]};
     const GEO_ACC_TOLERANCE_M = 150;
     const SHORT_SHIFT_MIN = 4 * 60, LONG_SHIFT_MIN = 12 * 60, QUIET_AFTER_HOUR = 10, MULTI_IN_PER_DAY = 3;
     function brId(full) { const m = String(full || '').match(/^(?:ST)?0*(\d{1,3})/i); return m ? ('000' + m[1]).slice(-3) : ''; }
